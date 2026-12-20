@@ -1,0 +1,123 @@
+* {
+	box-sizing: border-box;
+}
+
+body {
+	--logo-width: clamp(80px, 7vw, 128px);
+	margin: 0;
+	font-family: "Geist", system-ui, sans-serif;
+	height: 100vh;
+	display: grid;
+	grid-template-columns: clamp(320px, 26vw, 460px) minmax(0, 1fr) clamp(18px, 2.6vw, 48px);
+}
+
+.left-panel,
+.canvas,
+.right-panel {
+	overflow: auto;
+}
+
+/* Panels sit above the canvas so their shadows fall on it.
+   4px blur + 2px spread fades from 20% at the panel edge to 0 at 4px. */
+.left-panel,
+.right-panel {
+	position: relative;
+	z-index: 1;
+	box-shadow: 0 0 4px 2px rgb(0 0 0 / 20%);
+}
+
+.left-panel {
+	border-right: 1px solid rgb(96 80 99 / 60%);
+	padding-top: calc(var(--logo-width) * 174 / 256 + 20px); /* clears the fixed logo and title */
+	background: #B2D5BA;
+}
+
+.canvas {
+	padding: 24px;
+	background: #EFF3CD;
+}
+
+.prompt-form {
+	position: relative;
+	max-width: 720px;
+	margin: 0 auto;
+}
+
+.prompt {
+	--line: 24px;
+	--extra: 26px; /* vertical padding + borders */
+	display: block;
+	width: 100%;
+	margin: 0;
+	padding: 12px 50px 12px 16px; /* right side leaves room for the send button */
+	border: 1px solid rgb(96 80 99 / 60%);
+	border-radius: 12px;
+	background: #ffffff;
+	font: inherit;
+	font-size: 16px;
+	line-height: var(--line);
+	field-sizing: content;
+	min-height: calc(var(--line) + var(--extra));
+	max-height: calc(var(--line) * 10 + var(--extra));
+	overflow-y: auto;
+	overflow-wrap: break-word;
+	resize: none;
+}
+
+.prompt:focus {
+	outline: none;
+	border: 2px solid rgb(46 107 74 / 70%);
+	padding: 11px 49px 11px 15px; /* 1px less, so the thicker border does not shift the text */
+}
+
+.send {
+	position: absolute;
+	right: 8px;
+	bottom: 8px;
+	display: grid;
+	place-items: center;
+	width: 34px;
+	height: 34px;
+	padding: 0;
+	border: 0;
+	border-radius: 8px;
+	background: none;
+	color: #2E6B4A;
+	cursor: pointer;
+}
+
+.send[hidden] {
+	display: none;
+}
+
+.send:hover,
+.send:focus-visible {
+	background: rgb(46 107 74 / 12%);
+}
+
+.right-panel {
+	border-left: 1px solid rgb(96 80 99 / 60%);
+	background: #B2D5BA;
+}
+
+.brand {
+	position: fixed;
+	top: 8px;
+	left: 12px;
+	display: flex;
+	align-items: center;
+	gap: 12px;
+}
+
+.brand h1 {
+	margin: 0;
+	font-size: clamp(24px, 2vw, 36px);
+	font-weight: 600;
+	line-height: 1;
+	color: #605063;
+}
+
+.logo {
+	width: var(--logo-width);
+	height: auto;
+}

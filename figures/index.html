@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+	<head>
+		<meta charset="utf-8">
+		<meta name="viewport" content="width=device-width, initial-scale=1">
+		<title>Figures</title>
+		<link rel="preconnect" href="https://fonts.googleapis.com">
+		<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+		<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@100..900&display=swap">
+		<link rel="stylesheet" href="figures.css">
+		<link rel="stylesheet" href="styles.css">
+		<script src="figures.js" defer></script>
+	</head>
+	<body>
+		<aside class="left-panel">
+			<header class="brand">
+				<img class="logo" src="globe-eye.svg" width="256" height="174" alt="Animated rotating gridded globe behind an eyeball">
+				<h1>Figures</h1>
+			</header>
+		</aside>
+		<main class="canvas">
+			<form class="prompt-form">
+				<textarea class="prompt" id="prompt" name="prompt" rows="1" maxlength="2000" placeholder="Describe a figure" aria-label="Prompt"></textarea>
+				<button class="send" type="submit" aria-label="Send" title="Send" hidden>
+					<svg viewBox="0 0 24 24" width="24" height="24" fill="currentColor" aria-hidden="true"><path d="M3,20V14l8-2L3,10V4l19,8L3,20Z"/></svg>
+				</button>
+			</form>
+			<div class="output" id="output" aria-live="polite"></div>
+		</main>
+		<aside class="right-panel">
+		</aside>
+	</body>
+</html>

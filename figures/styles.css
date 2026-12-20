@@ -1,0 +1,42 @@
+/* Styles for the reply area and the waiting state. The page layout is in figures.css. */
+
+.output {
+	max-width: 720px;
+	margin: 20px auto 0;
+	font-size: 16px;
+	line-height: 1.6;
+	color: #2b2530;
+	white-space: pre-wrap; /* keep the reply's line breaks */
+	overflow-wrap: break-word;
+}
+
+.output:empty {
+	display: none;
+}
+
+.output:not(:empty) {
+	padding: 16px 20px;
+	border: 1px solid rgb(96 80 99 / 25%);
+	border-radius: 12px;
+	background: #ffffff;
+}
+
+.output[data-state="busy"] {
+	color: #605063;
+	font-style: italic;
+}
+
+.output[data-state="error"] {
+	border-color: rgb(160 40 40 / 45%);
+	background: #fdf3f2;
+	color: #8a1f1f;
+}
+
+.send:disabled {
+	opacity: 0.4;
+	cursor: wait;
+}
+
+.send:disabled:hover {
+	background: none;
+}
