@@ -209,6 +209,7 @@ body {
 
 .welcome-text {
 	margin: 0;
+	text-wrap: balance; /* even lines instead of a 1–2 word last line */
 	font-size: 18px;
 	line-height: 1.5;
 	color: var(--color-muted);
