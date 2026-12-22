@@ -1,85 +1,82 @@
 {
   "schema_version": 1,
   "id": "city-water-risk",
-  "prompt": "Which major cities are most at risk of running out of water?",
+  "prompt": "Cities over 5 million people with the most severe water stress",
   "capture": {
-    "captured_at": "2026-12-22T21:01:23Z",
+    "captured_at": "2026-12-22T23:00:45Z",
     "model": "gpt-5.5-2026-04-23",
-    "openai_response_id": "resp_089768699a49a324006b2ae5140bc887d08f88a67ea5c61b22",
+    "openai_response_id": "resp_07a37eb3806fc6f7006b2b010ebc8087d1af34dd6f44ff8883",
     "instructions_sha256": "52dfea3f900dae3fafeb4f4369ffd42895d2c64e902c0656910fc92850e8d1be",
     "instructions_date": "2026-12-22",
     "usage": {
-      "input_tokens": 2169,
-      "output_tokens": 873
+      "input_tokens": 2168,
+      "output_tokens": 1027
     }
   },
   "intake": {
     "intent": "illustrate",
     "reply": null,
     "prologue": {
-      "title": "Major Cities Facing the Highest Water-Shortage Risk",
-      "restatement": "I’ll identify large urban areas most exposed to severe water scarcity, treating “running out of water” as high combined exposure to water stress, drought, seasonal variability and large urban demand. I’ll focus on the world’s major urban agglomerations, using the latest public risk data and near-term projections where available.",
+      "title": "Megacities Facing the Most Severe Water Stress",
+      "restatement": "I’ll identify urban agglomerations with populations over 5 million and rank those facing the highest water stress, using a standard baseline water-stress measure. I’ll treat “cities” as metropolitan/urban agglomerations rather than municipal boundaries.",
       "approach": [
-        "Define the city set as major urban agglomerations with populations of at least 5 million, then match each city to country/subnational water-risk indicators where possible.",
-        "Compile comparable water-risk measures: baseline water stress, drought risk, seasonal variability, projected change in water demand, and recent urban population.",
-        "Rank cities using a transparent composite score and show the underlying indicators so the ranking is auditable.",
-        "Highlight geographic patterns and the main drivers behind the highest-risk cities."
+        "Compile the latest population estimates for global urban agglomerations and keep those above 5 million people.",
+        "Match each large urban agglomeration to water-stress indicators from a reputable global water-risk dataset.",
+        "Rank cities by baseline water stress severity and group them into standard risk categories such as high and extremely high.",
+        "Show where the most stressed megacities are located and compare their population exposed to severe stress."
       ],
       "figures": [
         {
           "kind": "table",
-          "purpose": "Rank the 20 highest-risk major cities, showing population, country, composite water-shortage risk score, baseline water stress, drought risk and seasonal variability."
+          "purpose": "Ranked list of the 20 large urban agglomerations with the highest baseline water stress, including country, population, water-stress score/category, and data year."
         },
         {
           "kind": "map",
-          "purpose": "Plot major cities worldwide, sized by urban population and colored by water-shortage risk category, to show regional clusters of risk."
+          "purpose": "World point map of urban agglomerations over 5 million people, colored by water-stress category and sized by population."
         },
         {
           "kind": "chart",
-          "purpose": "Scatter chart of urban population versus composite water-shortage risk for all major cities, labeling the highest-risk outliers."
+          "purpose": "Horizontal bar chart comparing the highest-stress megacities by water-stress score, with population shown as labels or secondary encoding."
         },
         {
-          "kind": "diagram",
-          "purpose": "Cause-and-effect diagram summarizing how climate variability, overuse of groundwater/surface water, population growth, infrastructure leakage and governance constraints contribute to urban ‘Day Zero’ risk."
+          "kind": "chart",
+          "purpose": "Scatter chart of city population versus water-stress score for all urban agglomerations over 5 million, highlighting the most stressed cities."
         }
       ],
       "assumptions": [
         {
-          "about": "Definition of major city",
-          "assumption": "Urban agglomerations with at least 5 million residents.",
-          "reason": "This captures globally significant cities while keeping the comparison manageable."
+          "about": "City definition",
+          "assumption": "Use UN-style urban agglomerations or metropolitan areas, not narrow administrative city limits.",
+          "reason": "This better reflects the population actually exposed to urban water stress."
         },
         {
-          "about": "Definition of running out of water",
-          "assumption": "Risk is treated as exposure to severe scarcity rather than a literal forecast that taps will go dry.",
-          "reason": "Actual municipal failure depends on infrastructure and policy decisions that are not globally comparable."
+          "about": "Population threshold",
+          "assumption": "Include cities whose latest available urban-agglomeration population estimate exceeds 5 million.",
+          "reason": "The prompt sets a size cutoff but not a specific census year."
         },
         {
-          "about": "Time horizon",
-          "assumption": "Use the latest available current-risk indicators, supplemented with 2030 projections if comparable data are available.",
-          "reason": "Near-term risk is most relevant for city planning and has better data coverage than longer-range forecasts."
+          "about": "Water-stress definition",
+          "assumption": "Use baseline water stress: total water withdrawals as a share of available renewable surface and groundwater supply, following WRI Aqueduct categories.",
+          "reason": "This is a widely used public definition of water stress."
         },
         {
-          "about": "Geographic precision",
-          "assumption": "City risk will be approximated using the best available basin, grid-cell, country or subnational indicators matched to each urban area.",
-          "reason": "Global water-risk datasets are not always published at municipal utility boundaries."
+          "about": "Time range",
+          "assumption": "Use the most recent available baseline water-stress and population data rather than future projections.",
+          "reason": "The prompt asks for current severity, not a forecast."
         },
         {
-          "about": "Weighting",
-          "assumption": "A simple, transparent composite will weight water stress and drought risk most heavily, with seasonal variability and demand pressure as secondary factors.",
-          "reason": "These measures best represent the chance of acute urban water shortage in globally comparable data."
+          "about": "Ranking scope",
+          "assumption": "Rank globally and show the top 20 most severe cases.",
+          "reason": "No region was specified, and a top-20 ranking is readable while still broad."
         }
       ],
       "likely_sources": [
         "World Resources Institute Aqueduct Water Risk Atlas",
-        "UN DESA World Urbanization Prospects",
-        "World Bank World Development Indicators",
-        "Global Human Settlement Layer (European Commission Joint Research Centre)",
-        "FAO AQUASTAT",
-        "NASA GRACE groundwater and drought-related datasets, if needed"
+        "United Nations World Urbanization Prospects",
+        "WorldPop or Global Human Settlement Layer for supplemental urban population/location data"
       ]
     },
-    "example_score": 9,
-    "example_score_reason": "Strongest criterion is visual payoff because rankings, maps and driver diagrams all fit naturally; weakest is that the definition of ‘running out of water’ requires assumptions."
+    "example_score": 8,
+    "example_score_reason": "Strongest criteria are importance and visual payoff because urban water stress affects millions and maps/rankings fit well; weakest is specificity because city boundaries and stress definitions require assumptions."
   }
 }

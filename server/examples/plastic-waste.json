@@ -1,73 +1,68 @@
 {
   "schema_version": 1,
   "id": "plastic-waste",
-  "prompt": "What happens to the plastic the world throws away?",
+  "prompt": "Where does the world's plastic waste end up?",
   "capture": {
-    "captured_at": "2026-12-22T21:01:07Z",
+    "captured_at": "2026-12-22T22:59:22Z",
     "model": "gpt-5.5-2026-04-23",
-    "openai_response_id": "resp_09340eaf97fdb57e006b2ae503867087d08f58e10088652ca8",
+    "openai_response_id": "resp_082440b95e43a010006b2b00bd406487d1b9751cceaf2d96da",
     "instructions_sha256": "52dfea3f900dae3fafeb4f4369ffd42895d2c64e902c0656910fc92850e8d1be",
     "instructions_date": "2026-12-22",
     "usage": {
-      "input_tokens": 2166,
-      "output_tokens": 976
+      "input_tokens": 2165,
+      "output_tokens": 881
     }
   },
   "intake": {
     "intent": "illustrate",
     "reply": null,
     "prologue": {
-      "title": "Where the World’s Plastic Waste Goes",
-      "restatement": "I’ll explain what happens to global post-consumer plastic waste after it is discarded, using the latest complete global data and recent historical trends. I’ll break waste into major fates such as recycling, incineration, landfilling, mismanaged disposal, and leakage to the environment.",
+      "title": "Where the World’s Plastic Waste Ends Up",
+      "restatement": "I’ll trace global plastic waste from generation to its main end points: recycling, incineration, landfill, mismanagement, and leakage into the environment. I’ll treat this as all plastic waste worldwide, using the latest complete global estimates and recent trends where available.",
       "approach": [
-        "Compile global plastic waste estimates by disposal route and year from reputable public sources.",
-        "Harmonize categories so recycling, incineration, sanitary landfill, mismanaged waste, and environmental leakage are comparable across sources.",
-        "Calculate shares of total plastic waste by fate, recent changes over time, and country-level differences in mismanaged plastic waste where data allow.",
-        "Illustrate the global flow of discarded plastic, the trend in waste treatment, and the geographic concentration of mismanaged waste."
+        "Gather global and country-level estimates of plastic waste generation and disposal routes from reputable public sources.",
+        "Group disposal outcomes into comparable categories: recycled, incinerated, landfilled, mismanaged/openly dumped, and leaked to aquatic environments where data allow.",
+        "Calculate global shares, recent changes over time, and country or regional contributions to mismanaged plastic waste.",
+        "Illustrate the waste flows, geographic hotspots, and the scale of each destination."
       ],
       "figures": [
         {
           "kind": "diagram",
-          "purpose": "A flow diagram showing global plastic waste moving from discard into recycling, incineration, landfilling, mismanaged disposal, and estimated leakage to rivers and oceans for the latest complete year."
+          "purpose": "A flow diagram showing global plastic waste generated in the latest complete year and how it is split among recycling, incineration, landfill, mismanaged disposal, and environmental leakage."
         },
         {
           "kind": "chart",
-          "purpose": "A stacked area chart of global plastic waste by disposal route over time, showing how recycling, incineration, landfilling, and mismanaged disposal have changed since around 2000."
+          "purpose": "A stacked area or stacked bar chart showing how global plastic waste disposal routes have changed over the most recent 10 years of available data."
         },
         {
           "kind": "map",
-          "purpose": "A world choropleth map of mismanaged plastic waste per capita or share of total plastic waste by country for the latest comparable year."
+          "purpose": "A world map showing mismanaged plastic waste by country, normalized per person and/or shown as total volume for the latest comparable year."
         },
         {
           "kind": "table",
-          "purpose": "A summary table with the latest global totals and percentages for each plastic-waste fate, plus notes on what each category means."
+          "purpose": "A ranked table of the largest contributors to mismanaged plastic waste and estimated aquatic or ocean leakage, with totals and shares of the global amount."
         }
       ],
       "assumptions": [
         {
-          "about": "Scope",
-          "assumption": "Focus on post-consumer plastic waste after discard, rather than industrial production scrap or all plastics ever produced.",
-          "reason": "This best matches the phrase 'throws away'."
-        },
-        {
-          "about": "Geography",
-          "assumption": "Use global totals and country-level comparisons where available.",
-          "reason": "The prompt asks about the world as a whole."
+          "about": "Waste scope",
+          "assumption": "Use all plastic waste, not only packaging or municipal plastic waste, unless a source’s definition is narrower and clearly labeled.",
+          "reason": "The prompt asks about the world’s plastic waste broadly."
         },
         {
           "about": "Time range",
-          "assumption": "Use the latest complete global year for the main snapshot and include historical trends from around 2000 onward where consistent data exist.",
-          "reason": "A snapshot answers where plastic goes now, while the trend shows how treatment has changed."
+          "assumption": "Use the most recent 10 years of available data for trends and the latest year with complete global coverage for current shares.",
+          "reason": "Global waste datasets often lag by several years and are not updated annually for every country."
         },
         {
-          "about": "Waste categories",
-          "assumption": "Use the source’s standard definitions for recycling, incineration, landfill, mismanaged disposal, and leakage to the environment.",
-          "reason": "Definitions vary, so using the main source’s categories keeps the comparison consistent."
+          "about": "Disposal categories",
+          "assumption": "Use standard source categories and harmonize them into recycled, incinerated, landfilled, mismanaged, and leaked to the environment.",
+          "reason": "Different datasets use slightly different labels, so grouping is needed for a clear global picture."
         },
         {
-          "about": "Country comparison metric",
-          "assumption": "Map mismanaged plastic waste per person where possible, with total amounts noted separately if useful.",
-          "reason": "Per-capita values make countries of different population sizes more comparable."
+          "about": "Geography",
+          "assumption": "Cover the world overall, then highlight countries and regions with the largest totals or highest per-capita mismanaged waste.",
+          "reason": "Both total impact and normalized burden matter for comparing places of different size."
         }
       ],
       "likely_sources": [
@@ -75,10 +70,10 @@
         "Our World in Data plastic pollution datasets",
         "UNEP plastic pollution reports",
         "World Bank What a Waste database",
-        "Jambeck et al. and related peer-reviewed plastic leakage datasets"
+        "Jambeck et al. estimates of plastic waste inputs from land into the ocean"
       ]
     },
     "example_score": 10,
-    "example_score_reason": "Strongest: the topic is globally important and highly visual; weakest: it needs a few definitional assumptions because plastic-waste fate categories vary by source."
+    "example_score_reason": "Strongest: it has high public importance and excellent visual payoff through flows, maps, and rankings; weakest: the broad wording requires a few definitional assumptions about waste scope and disposal categories."
   }
 }

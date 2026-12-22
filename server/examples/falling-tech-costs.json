@@ -1,81 +1,79 @@
 {
   "schema_version": 1,
   "id": "falling-tech-costs",
-  "prompt": "How much has the cost of computing, storage and solar power fallen since 1980?",
+  "prompt": "Cost of computing power, hard drive storage and solar panels since 1980",
   "capture": {
-    "captured_at": "2026-12-22T21:01:42Z",
+    "captured_at": "2026-12-22T23:01:03Z",
     "model": "gpt-5.5-2026-04-23",
-    "openai_response_id": "resp_05ee6263f0397dc7006b2ae524525c87d0991077c022bc6840",
+    "openai_response_id": "resp_0bac23e8cd15a0ab006b2b011e06f487d0b3b10f4837e48394",
     "instructions_sha256": "52dfea3f900dae3fafeb4f4369ffd42895d2c64e902c0656910fc92850e8d1be",
     "instructions_date": "2026-12-22",
     "usage": {
-      "input_tokens": 2174,
-      "output_tokens": 1097
+      "input_tokens": 2171,
+      "output_tokens": 1174
     }
   },
   "intake": {
     "intent": "illustrate",
     "reply": null,
     "prologue": {
-      "title": "How Fast Have Computing, Storage and Solar Costs Fallen Since 1980?",
-      "restatement": "I’ll compare the long-run decline in the real unit cost of computation, digital storage and solar photovoltaics from about 1980 to the latest available year. I’ll treat “computing” as cost per unit of computation, “storage” as cost per gigabyte of hard-disk storage, and “solar power” as solar PV module price per watt.",
+      "title": "How Three Technology Costs Have Fallen Since 1980",
+      "restatement": "I’ll compare the long-run cost declines for computing power, hard-drive storage, and solar photovoltaic panels from 1980 to the latest available year. I’ll use inflation-adjusted U.S. dollars and standard unit measures: dollars per unit of compute performance, dollars per gigabyte of hard-drive storage, and dollars per watt of solar module capacity.",
       "approach": [
-        "Find long-run public datasets for computer price-performance, hard-drive storage prices, and solar PV module prices covering 1980 to the latest available year.",
-        "Convert each series to inflation-adjusted US dollars where needed, align annual observations, and index each cost series to 1980 = 100.",
-        "Calculate the total percentage decline and fold-change improvement since 1980, plus average annual rate of decline for each technology.",
-        "Illustrate the indexed cost paths on a log scale and summarize the headline declines in a table and bar chart."
+        "Find historical annual price-performance series for computing, hard-drive storage, and solar PV modules from public datasets.",
+        "Convert all prices to real U.S. dollars and align the series from 1980 onward where data are available.",
+        "Compute index values with 1980 = 100, plus cumulative cost declines and approximate average annual decline rates.",
+        "Illustrate both the comparable indexed trend and the original unit-cost trends on logarithmic scales, because the declines span many orders of magnitude."
       ],
       "figures": [
         {
           "kind": "chart",
-          "purpose": "Log-scale line chart of indexed real unit costs for computing, hard-disk storage and solar PV modules from 1980 to the latest available year, with 1980 = 100."
-        },
-        {
-          "kind": "table",
-          "purpose": "Summary table showing 1980 cost, latest cost, total percentage decline, fold-change cost reduction, and average annual decline for each technology."
+          "purpose": "Indexed real cost of computing power, hard-drive storage, and solar PV modules from 1980 to the latest available year, with 1980 = 100 on a logarithmic y-axis."
         },
         {
           "kind": "chart",
-          "purpose": "Bar chart comparing the total cost reduction since 1980 for computing, storage and solar PV, expressed as orders of magnitude or fold-change declines."
+          "purpose": "Actual real unit costs over time in three small multiples: dollars per compute-performance unit, dollars per GB of hard-drive storage, and dollars per watt of solar PV module capacity."
+        },
+        {
+          "kind": "table",
+          "purpose": "Summary of each technology’s 1980 cost, latest available cost, total percentage decline, and approximate average annual cost decline."
         }
       ],
       "assumptions": [
         {
-          "about": "Computing metric",
-          "assumption": "Use cost per unit of computation, such as dollars per MIPS or FLOP, rather than the retail price of computers.",
-          "reason": "This captures the technological cost of computing power rather than changes in product mix."
-        },
-        {
-          "about": "Storage metric",
-          "assumption": "Use hard-disk-drive cost per gigabyte as the main storage measure.",
-          "reason": "It has the longest consistent public history back to 1980."
-        },
-        {
-          "about": "Solar metric",
-          "assumption": "Use solar photovoltaic module price per watt, not full installed system cost or electricity LCOE.",
-          "reason": "PV module prices have a long historical series back to 1980, while comparable global LCOE data are shorter."
+          "about": "Time range",
+          "assumption": "1980 through the latest year with comparable public data for each technology.",
+          "reason": "The prompt specifies the starting year but not an end year."
         },
         {
           "about": "Currency and inflation",
-          "assumption": "Report costs in real US dollars and use indexed values for cross-technology comparison.",
-          "reason": "The three technologies use different units, so indexing and inflation adjustment make the trends comparable."
+          "assumption": "Use real U.S. dollars, adjusted to the latest available CPI base year.",
+          "reason": "Inflation adjustment makes multi-decade price declines comparable."
         },
         {
-          "about": "Time range",
-          "assumption": "Use 1980 through the latest year with available data for each series.",
-          "reason": "The prompt asks for change since 1980, and latest complete observations may differ by dataset."
+          "about": "Computing power measure",
+          "assumption": "Use a standard price-performance measure such as dollars per FLOP or equivalent compute-performance unit, depending on the best available historical dataset.",
+          "reason": "“Cost of computing power” needs a concrete unit to compare over time."
+        },
+        {
+          "about": "Storage measure",
+          "assumption": "Use hard-disk-drive cost per gigabyte, not solid-state storage.",
+          "reason": "The prompt says hard drive storage, which conventionally refers to HDDs."
+        },
+        {
+          "about": "Solar measure",
+          "assumption": "Use solar photovoltaic module price per watt, not full installed system cost.",
+          "reason": "The prompt says solar panels, which most closely matches module prices."
         }
       ],
       "likely_sources": [
-        "Our World in Data technology cost datasets",
-        "William Nordhaus historical computing cost / computer performance data",
-        "John C. McCallum disk drive price history",
-        "Nemet solar PV module price data",
-        "International Renewable Energy Agency (IRENA) renewable power generation costs",
-        "US Bureau of Labor Statistics CPI or Federal Reserve FRED inflation data"
+        "Our World in Data Grapher datasets on technology prices and solar PV module prices",
+        "International Renewable Energy Agency (IRENA) renewable power generation cost datasets",
+        "National Renewable Energy Laboratory (NREL) solar PV cost benchmark reports",
+        "Historical disk-drive price datasets compiled by John C. McCallum or similar public historical storage-price series"
       ]
     },
-    "example_score": 9,
-    "example_score_reason": "Strongest: it is an important, highly visual comparison with dramatic log-scale trends; weakest: the terms “computing” and “solar power” require metric assumptions that affect the exact answer."
+    "example_score": 8,
+    "example_score_reason": "Strongest criterion is visual payoff because the answer is naturally a multi-line log-scale comparison; weakest is prompting specificity because the units for computing power and storage require assumptions."
   }
 }

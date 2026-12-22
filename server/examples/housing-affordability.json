@@ -1,96 +1,83 @@
 {
   "schema_version": 1,
   "id": "housing-affordability",
-  "prompt": "How much more expensive have homes become relative to incomes in major cities since 2000?",
+  "prompt": "House prices vs incomes in OECD countries since 2000",
   "capture": {
-    "captured_at": "2026-12-22T21:00:24Z",
+    "captured_at": "2026-12-22T22:58:42Z",
     "model": "gpt-5.5-2026-04-23",
-    "openai_response_id": "resp_0a8132453772d685006b2ae4d30eb087d0aca6196d5fd6423f",
+    "openai_response_id": "resp_0473f91f548f3aa6006b2b0096243087d1aece78495e166b6c",
     "instructions_sha256": "52dfea3f900dae3fafeb4f4369ffd42895d2c64e902c0656910fc92850e8d1be",
     "instructions_date": "2026-12-22",
     "usage": {
-      "input_tokens": 2174,
-      "output_tokens": 1261
+      "input_tokens": 2167,
+      "output_tokens": 834
     }
   },
   "intake": {
     "intent": "illustrate",
     "reply": null,
     "prologue": {
-      "title": "Home Prices vs. Incomes in Major Cities Since 2000",
-      "restatement": "I’ll compare how home purchase prices have changed relative to local incomes in a set of major global cities since 2000. I’ll treat affordability as the home-price-to-income ratio, indexed to 2000 and shown through the latest year with reasonably complete public data.",
+      "title": "House Prices vs Incomes Across OECD Countries Since 2000",
+      "restatement": "I’ll compare how house prices have moved relative to household incomes across OECD member countries from 2000 to the latest broadly available year. I’ll use OECD-standard measures, especially price-to-income ratios and indexed real house prices/incomes, so countries are comparable over time.",
       "approach": [
-        "Select a representative group of major cities with long-running, comparable public data on home prices and incomes.",
-        "Collect annual median or average home prices and annual household income or earnings for each city or nearest metropolitan area.",
-        "Compute a home-price-to-income ratio for each city and index it to 2000 = 100 to show how affordability has changed over time.",
-        "Compare the latest available ratio with the 2000 ratio to rank where homes became most and least expensive relative to incomes."
+        "Collect OECD country-level housing price, household income, and price-to-income ratio series from 2000 onward.",
+        "Standardize each country’s series to an index where 2000 equals 100, using annual values or annual averages where the source is quarterly.",
+        "Compute cumulative changes through the latest year with broad coverage, including house price growth, income growth, and the change in the price-to-income ratio.",
+        "Highlight countries where affordability has worsened or improved the most, and show the relationship between income growth and house price growth."
       ],
       "figures": [
         {
           "kind": "chart",
-          "purpose": "Line chart of home-price-to-income index, 2000 = 100, for selected major cities from 2000 to the latest available year."
+          "purpose": "Line chart of the OECD aggregate price-to-income ratio index from 2000 to the latest available year, showing whether housing has become more or less expensive relative to incomes over time."
         },
         {
           "kind": "chart",
-          "purpose": "Bar chart ranking selected cities by percentage increase in the home-price-to-income ratio since 2000."
+          "purpose": "Bar chart ranking OECD countries by percentage change in the price-to-income ratio from 2000 to the latest available year."
+        },
+        {
+          "kind": "chart",
+          "purpose": "Scatter chart of cumulative house price growth versus cumulative household income growth since 2000 for OECD countries, with a 45-degree reference line to show where prices outpaced incomes."
         },
         {
           "kind": "table",
-          "purpose": "Table showing each city’s 2000 ratio, latest available ratio, percent change, latest data year, and source definition used."
+          "purpose": "Country table with 2000-to-latest changes in real house prices, household incomes, and price-to-income ratios, plus the latest available year for each country."
         }
       ],
       "assumptions": [
         {
-          "about": "City selection",
-          "assumption": "Use a representative set of major high-income global cities with adequate public data, such as New York, Los Angeles, London, Paris, Toronto, Sydney, Tokyo, and Berlin, adjusted if data coverage is insufficient.",
-          "reason": "The prompt does not name cities, and long city-level series are not equally available everywhere."
-        },
-        {
-          "about": "Affordability measure",
-          "assumption": "Measure affordability as home purchase price divided by annual local income, not mortgage payments or rents.",
-          "reason": "This directly answers how expensive homes are relative to incomes and is more comparable over time than mortgage costs."
-        },
-        {
-          "about": "Home price definition",
-          "assumption": "Use median sale price or official house price index levels where median prices are unavailable, matched to the city or metropolitan area.",
-          "reason": "Public sources use different housing-price measures, so the closest consistent local measure is needed."
-        },
-        {
-          "about": "Income definition",
-          "assumption": "Use median household income where available; otherwise use median full-time earnings or disposable income for the closest local geography.",
-          "reason": "City-level income series since 2000 vary by country and source."
+          "about": "Country coverage",
+          "assumption": "Use current OECD member countries with sufficient data from 2000 onward.",
+          "reason": "The prompt names OECD countries but does not specify a fixed membership year or country list."
         },
         {
           "about": "Time range",
-          "assumption": "Use annual data from 2000 through the most recent year with complete coverage, likely 2024 or 2025 for many cities.",
-          "reason": "The request specifies since 2000, and the latest complete year differs by source."
+          "assumption": "Use 2000 through the most recent year with broad comparable coverage, likely 2025 or 2026 depending on OECD releases.",
+          "reason": "The prompt says since 2000 but does not specify an end date."
         },
         {
-          "about": "Currency and inflation",
-          "assumption": "Use nominal local-currency prices and incomes within each city, then compare ratios and indexes rather than converting currencies.",
-          "reason": "Because each ratio divides prices by local incomes, currency conversion and inflation adjustment are not needed for the main comparison."
+          "about": "Income measure",
+          "assumption": "Use the OECD’s standard household income measure underlying its price-to-income indicators, supplemented by household disposable income where needed.",
+          "reason": "This is the most comparable public measure for house prices versus incomes across OECD countries."
+        },
+        {
+          "about": "House price measure",
+          "assumption": "Use OECD residential property price indices, adjusted according to the OECD’s published real house price and price-to-income series where available.",
+          "reason": "These series are designed for cross-country housing affordability comparisons."
+        },
+        {
+          "about": "Frequency",
+          "assumption": "Convert quarterly series to annual averages for cleaner cross-country comparison.",
+          "reason": "OECD housing data are often quarterly, while annual trends are easier to compare across many countries."
         }
       ],
       "likely_sources": [
-        "OECD Affordable Housing Database",
-        "OECD Metropolitan Database",
-        "UK Office for National Statistics house price to workplace earnings ratios",
-        "HM Land Registry UK House Price Index",
-        "U.S. Census Bureau American Community Survey",
-        "Federal Reserve Bank of St. Louis FRED",
-        "Zillow Home Value Index",
-        "Statistics Canada Canadian Housing Statistics Program",
-        "Australian Bureau of Statistics",
-        "Australian Property Monitors or CoreLogic public summaries where available",
-        "INSEE France",
-        "Notaires de France property price statistics",
-        "Statistics Bureau of Japan",
-        "Tokyo Metropolitan Government statistics",
-        "Destatis Germany",
-        "Berlin-Brandenburg Statistics Office"
+        "OECD Analytical House Price Indicators",
+        "OECD Data Explorer",
+        "OECD National Accounts household disposable income data",
+        "Bank for International Settlements residential property price statistics, if OECD coverage needs supplementation"
       ]
     },
-    "example_score": 5,
-    "example_score_reason": "Strongest criterion is visual payoff because the answer naturally needs trend lines, rankings, and a table; weakest is specificity because 'major cities' and data definitions require assumptions that materially affect the result."
+    "example_score": 9,
+    "example_score_reason": "Strongest criterion is visual payoff because trends, rankings, and scatter comparisons all fit the question well; weakest is novelty because housing affordability is a familiar topic even though it remains important."
   }
 }

@@ -1,72 +1,72 @@
 {
   "schema_version": 1,
   "id": "world-food-producers",
-  "prompt": "Where does the world's food come from? Show the top producers of wheat, rice, maize and soybeans.",
+  "prompt": "Top producers of wheat, rice, maize and soybeans",
   "capture": {
-    "captured_at": "2026-12-22T21:01:55Z",
+    "captured_at": "2026-12-22T23:00:05Z",
     "model": "gpt-5.5-2026-04-23",
-    "openai_response_id": "resp_0b026c3eb18b8eee006b2ae537a72c87d1992f27d3505c6e4d",
+    "openai_response_id": "resp_014972ee1215339e006b2b00eca2e487d1874c59d2af7e3223",
     "instructions_sha256": "52dfea3f900dae3fafeb4f4369ffd42895d2c64e902c0656910fc92850e8d1be",
     "instructions_date": "2026-12-22",
     "usage": {
-      "input_tokens": 2178,
-      "output_tokens": 686
+      "input_tokens": 2167,
+      "output_tokens": 613
     }
   },
   "intake": {
     "intent": "illustrate",
     "reply": null,
     "prologue": {
-      "title": "Top Producers of Wheat, Rice, Maize and Soybeans",
-      "restatement": "I’ll identify which countries produce the most wheat, rice, maize and soybeans worldwide, using the latest complete country-level production data available. The focus will be production volume, with each country’s share of global output shown where useful.",
+      "title": "Top Global Producers of Wheat, Rice, Maize and Soybeans",
+      "restatement": "I’ll identify and compare the leading country producers of wheat, rice, maize and soybeans, using the most recent complete global crop-production data. I’ll treat “top producers” as the top 10 countries by annual production volume for each crop.",
       "approach": [
-        "Fetch recent country-level crop production data for wheat, rice, maize and soybeans from a reputable global agricultural database.",
-        "Standardize crop names, countries and units, and keep the latest year with broad global coverage.",
-        "Rank countries by production volume for each crop and calculate each country’s percentage of global production.",
-        "Illustrate the rankings and geographic concentration of production across the four crops."
+        "Fetch country-level production quantities for wheat, rice, maize and soybeans from a reputable global agricultural database.",
+        "Use the latest year with complete country coverage and standardize units to million metric tonnes.",
+        "Rank countries separately for each crop and calculate each country’s share of global production.",
+        "Illustrate the rankings with comparable bar charts and a summary table."
       ],
       "figures": [
         {
           "kind": "table",
-          "purpose": "Top 10 producing countries for wheat, rice, maize and soybeans, showing production volume in tonnes and share of global output for the latest complete year."
+          "purpose": "Top 10 producing countries for wheat, rice, maize and soybeans, showing production in million tonnes and share of world production for the latest complete year."
         },
         {
           "kind": "chart",
-          "purpose": "Faceted horizontal bar chart ranking the top producers for each crop by production volume, one panel each for wheat, rice, maize and soybeans."
+          "purpose": "Four side-by-side horizontal bar charts ranking the top 10 countries by production volume for wheat, rice, maize and soybeans."
         },
         {
-          "kind": "map",
-          "purpose": "World choropleth maps showing country-level production volumes for each of the four crops, highlighting geographic production clusters."
+          "kind": "chart",
+          "purpose": "Stacked share chart showing how concentrated global production is among the top 3, top 10 and all other producers for each crop."
         }
       ],
       "assumptions": [
         {
-          "about": "Measure",
-          "assumption": "Use total harvested production volume in tonnes, not exports, calories, crop value or harvested area.",
-          "reason": "The prompt asks where food comes from and top producers, which most directly means physical production."
+          "about": "Definition of producer",
+          "assumption": "Countries are ranked by harvested production quantity, not export volume, planted area or yield.",
+          "reason": "Production volume is the standard meaning of agricultural “top producers.”"
+        },
+        {
+          "about": "Number of producers shown",
+          "assumption": "Show the top 10 countries for each crop.",
+          "reason": "Top 10 gives enough detail without overcrowding the figures."
         },
         {
           "about": "Time period",
-          "assumption": "Use the most recent year with complete FAOSTAT country coverage.",
-          "reason": "Latest complete data gives the most current comparable global ranking."
+          "assumption": "Use the most recent year with complete global coverage.",
+          "reason": "Latest complete data provides the most current comparable ranking."
         },
         {
-          "about": "Geography",
-          "assumption": "Rank sovereign countries and comparable reporting territories as listed in the source database.",
-          "reason": "Global agricultural databases report production at country or territory level."
-        },
-        {
-          "about": "Crop definitions",
-          "assumption": "Use the standard FAOSTAT crop categories for wheat, rice/paddy, maize and soybeans.",
-          "reason": "These are widely used internationally and allow consistent comparisons."
+          "about": "Units",
+          "assumption": "Report production in million metric tonnes.",
+          "reason": "This is the standard comparable unit for global crop production."
         }
       ],
       "likely_sources": [
         "FAOSTAT Crops and Livestock Products",
-        "Our World in Data agricultural production datasets, where derived from FAOSTAT"
+        "USDA Production, Supply and Distribution database"
       ]
     },
     "example_score": 9,
-    "example_score_reason": "Strongest criterion is visual payoff because the answer naturally combines rankings and maps; weakest is novelty because top crop producers are a familiar global-food question."
+    "example_score_reason": "Strongest: it has high visual payoff and broad food-supply importance; weakest: the question is familiar rather than especially novel."
   }
 }

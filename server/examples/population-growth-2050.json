@@ -1,16 +1,16 @@
 {
   "schema_version": 1,
   "id": "population-growth-2050",
-  "prompt": "Where will the world's population growth come from between now and 2050?",
+  "prompt": "Where world population growth will come from by 2050",
   "capture": {
-    "captured_at": "2026-12-22T21:00:36Z",
+    "captured_at": "2026-12-22T22:58:53Z",
     "model": "gpt-5.5-2026-04-23",
-    "openai_response_id": "resp_0717c5f1139e2a7f006b2ae4e925d087d0a04603430294b7a5",
+    "openai_response_id": "resp_08567fd01dea88b0006b2b00a301ec87d1a427ec4c5d80deba",
     "instructions_sha256": "52dfea3f900dae3fafeb4f4369ffd42895d2c64e902c0656910fc92850e8d1be",
     "instructions_date": "2026-12-22",
     "usage": {
-      "input_tokens": 2171,
-      "output_tokens": 672
+      "input_tokens": 2167,
+      "output_tokens": 747
     }
   },
   "intake": {
@@ -18,60 +18,64 @@
     "reply": null,
     "prologue": {
       "title": "Where Global Population Growth Will Come From by 2050",
-      "restatement": "I’ll show which regions and countries are projected to account for the world’s population increase from roughly today to 2050, using the UN’s central population projection. I’ll focus on absolute population change, with growth measured from the latest available baseline year around 2026 to 2050.",
+      "restatement": "I’ll show which regions and countries are projected to account for the world’s population increase between the mid-2020s and 2050, using the UN’s central population projection. The focus will be absolute added population and each place’s share of net global growth.",
       "approach": [
-        "Use UN population projections to collect country and regional population estimates for the baseline year and 2050.",
-        "Compute absolute population change and each country’s and region’s share of total global growth over the period.",
-        "Rank the largest country contributors and separate positive growth from countries projected to shrink.",
-        "Illustrate the regional sources of growth, country-level contributors, and geographic pattern of projected change."
+        "Collect country and regional population projections for 2025 and 2050 from the UN World Population Prospects.",
+        "Calculate population change for each country and region, separating places projected to grow from those projected to decline.",
+        "Rank countries by projected population increase and compute their contribution to total net world growth.",
+        "Illustrate the geographic concentration of growth with a map and compare regional and country contributions with charts and a table."
       ],
       "figures": [
         {
           "kind": "chart",
-          "purpose": "Stacked area or line chart of projected population by major world region from the baseline year to 2050, showing where the net increase accumulates over time."
+          "purpose": "Bar chart ranking the top 15 countries by projected population increase from 2025 to 2050, in millions of people."
         },
         {
           "kind": "chart",
-          "purpose": "Bar chart ranking the top 15 countries by projected absolute population increase between the baseline year and 2050, with each country’s contribution to global growth."
+          "purpose": "Stacked bar or column chart showing each major world region’s share of projected net global population growth from 2025 to 2050."
         },
         {
           "kind": "map",
-          "purpose": "World choropleth map of projected percentage population change by country between the baseline year and 2050, highlighting fast-growing and shrinking countries."
+          "purpose": "World choropleth map of projected population change by country from 2025 to 2050, using absolute change or percent change with declining countries distinguished."
         },
         {
           "kind": "table",
-          "purpose": "Summary table of projected population change by region: baseline population, 2050 population, absolute change, percentage change, and share of global net growth."
+          "purpose": "Summary table listing world, major regions, and top contributing countries with 2025 population, 2050 projected population, absolute change, and share of net global growth."
         }
       ],
       "assumptions": [
         {
-          "about": "Baseline year",
-          "assumption": "Use 2026 or the closest available UN projection year as “now.”",
-          "reason": "Population projections are usually published in annual or five-year steps, so the closest available year is the most consistent baseline."
+          "about": "Projection variant",
+          "assumption": "Use the UN medium variant projection.",
+          "reason": "It is the standard central scenario for global population comparisons."
         },
         {
-          "about": "Projection scenario",
-          "assumption": "Use the UN World Population Prospects medium-variant projection.",
-          "reason": "The medium variant is the standard central scenario for global demographic comparisons."
+          "about": "Time range",
+          "assumption": "Measure growth from 2025 to 2050.",
+          "reason": "2025 is the nearest clean baseline year for a forward-looking 2050 comparison."
         },
         {
           "about": "Growth measure",
-          "assumption": "Emphasize absolute population increase, while also showing percentage change on the map.",
-          "reason": "The phrase “where growth will come from” is best answered by contributions to the global headcount increase."
+          "assumption": "Rank places by absolute population increase, not growth rate.",
+          "reason": "The question asks where total world population growth will come from."
         },
         {
-          "about": "Geographic grouping",
-          "assumption": "Use UN regional groupings and country/area definitions.",
-          "reason": "This keeps regional totals consistent with the projection source."
+          "about": "Geography",
+          "assumption": "Use UN countries/areas and UN major regions for a global view.",
+          "reason": "These classifications align with the projection source and cover the world consistently."
+        },
+        {
+          "about": "Population definition",
+          "assumption": "Use total resident population, all ages and sexes combined.",
+          "reason": "This is the standard headline population measure."
         }
       ],
       "likely_sources": [
         "UN DESA World Population Prospects",
-        "World Bank population metadata for country names and regions, if needed",
-        "Natural Earth country boundaries for mapping"
+        "World Bank World Development Indicators"
       ]
     },
     "example_score": 9,
-    "example_score_reason": "Strongest criterion is visual payoff because the answer naturally combines regional trends, country rankings and a world map; weakest is novelty because the broad pattern is familiar even though the decomposition is useful."
+    "example_score_reason": "Strongest: it is globally important and highly visual with rankings, regional shares, and a map; weakest: the wording needs assumptions about baseline year and projection variant."
   }
 }

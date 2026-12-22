@@ -1,75 +1,76 @@
 {
   "schema_version": 1,
   "id": "medicine-pipeline",
-  "prompt": "How does a new medicine get from lab discovery to pharmacy shelf, and how long does each stage take?",
+  "prompt": "Stages of drug development from lab to pharmacy, and how long each takes",
   "capture": {
-    "captured_at": "2026-12-22T21:00:50Z",
+    "captured_at": "2026-12-22T22:59:08Z",
     "model": "gpt-5.5-2026-04-23",
-    "openai_response_id": "resp_062523c128bb8ec2006b2ae4f57fb087d0a1d7591dbfcc0278",
+    "openai_response_id": "resp_0766af5bc4bb5535006b2b00ae909087d09ff555c6b2e395e4",
     "instructions_sha256": "52dfea3f900dae3fafeb4f4369ffd42895d2c64e902c0656910fc92850e8d1be",
     "instructions_date": "2026-12-22",
     "usage": {
-      "input_tokens": 2177,
-      "output_tokens": 788
+      "input_tokens": 2170,
+      "output_tokens": 780
     }
   },
   "intake": {
     "intent": "illustrate",
     "reply": null,
     "prologue": {
-      "title": "From Lab Discovery to Pharmacy Shelf: Drug Development Timeline",
-      "restatement": "I’ll explain the typical path for a new prescription medicine from initial discovery through preclinical testing, clinical trials, regulatory review, approval, manufacturing, and pharmacy availability. I’ll assume the U.S. FDA pathway for a novel drug or biologic and show typical stage durations as ranges, since timelines vary widely by therapy area and trial results.",
+      "title": "Drug Development Timeline: From Lab Discovery to Pharmacy",
+      "restatement": "I’ll explain the standard path a new prescription drug typically follows from laboratory discovery through clinical trials, regulatory approval, manufacturing, and pharmacy availability. I’ll assume the U.S. FDA pathway for a new small-molecule or biologic medicine, with typical duration ranges rather than guarantees for any one drug.",
       "approach": [
-        "Use regulator and public health sources to define the main stages of drug development and approval.",
-        "Compile typical duration ranges for discovery, preclinical testing, Phase 1, Phase 2, Phase 3, FDA review, and post-approval launch activities.",
-        "Summarize what happens at each stage, who is involved, and what decision determines whether the medicine advances.",
-        "Illustrate the full sequence as a timeline/process diagram and compare stage lengths in a compact table or chart."
+        "Identify the main development stages: discovery, preclinical testing, IND submission, Phase 1, Phase 2, Phase 3, NDA/BLA review, approval, manufacturing scale-up, and market launch.",
+        "Summarize the purpose, participants or test systems, key decision points, and typical duration of each stage.",
+        "Show the full sequence as a timeline-style process diagram and pair it with a table of stage-by-stage time ranges.",
+        "Include notes on why timelines vary, such as disease area, trial size, accelerated programs, safety findings, and regulatory review type."
       ],
       "figures": [
         {
           "kind": "diagram",
-          "purpose": "A left-to-right process timeline showing each stage from lab discovery to pharmacy shelf, with typical duration ranges and key go/no-go decisions."
+          "purpose": "A left-to-right process timeline showing each stage from lab discovery to pharmacy availability, with typical duration ranges and major regulatory milestones."
         },
         {
           "kind": "table",
-          "purpose": "A stage-by-stage summary listing purpose, main evidence produced, typical participants or scale, approximate duration, and outcome needed to proceed."
+          "purpose": "Stage-by-stage summary listing purpose, usual evidence generated, typical duration, and whether the stage involves lab work, animal studies, human trials, FDA review, or commercial launch."
         },
         {
-          "kind": "chart",
-          "purpose": "A horizontal bar chart comparing typical duration ranges for discovery, preclinical testing, clinical trial phases, regulatory review, and launch preparation."
+          "kind": "diagram",
+          "purpose": "A simplified attrition funnel showing how many candidate compounds typically narrow down from discovery through approval."
         }
       ],
       "assumptions": [
         {
-          "about": "Regulatory system",
-          "assumption": "Use the U.S. FDA pathway for a new prescription drug or biologic.",
-          "reason": "The phrase “pharmacy shelf” fits the FDA approval-to-market process and public FDA sources are detailed."
+          "about": "Regulatory setting",
+          "assumption": "Use the U.S. FDA pathway for new prescription drugs.",
+          "reason": "The prompt does not name a country, and FDA materials are detailed and widely referenced."
         },
         {
-          "about": "Medicine type",
-          "assumption": "Focus on novel medicines, not generics, biosimilars, vaccines, over-the-counter switches, or medical devices.",
-          "reason": "Those products follow different development and approval timelines."
+          "about": "Drug type",
+          "assumption": "Cover novel small-molecule and biologic drugs, not generics, biosimilars, medical devices, or over-the-counter switches.",
+          "reason": "These follow different development and approval pathways."
         },
         {
-          "about": "Timeline values",
-          "assumption": "Report typical ranges rather than a single average duration.",
-          "reason": "Development time varies substantially by disease area, trial design, safety findings, and review pathway."
+          "about": "Time estimates",
+          "assumption": "Use typical ranges and medians from public industry and regulator sources, not exact timelines for a specific product.",
+          "reason": "Actual development time varies widely by therapy area, trial design, and regulatory pathway."
         },
         {
-          "about": "Post-approval endpoint",
-          "assumption": "Treat “pharmacy shelf” as U.S. approval followed by commercial launch and distribution readiness.",
-          "reason": "A medicine is not usually available to patients the same day it is approved."
+          "about": "Launch endpoint",
+          "assumption": "Treat “pharmacy” as post-approval commercial availability after manufacturing, labeling, distribution, and payer access begin.",
+          "reason": "Approval and actual patient availability are related but not identical steps."
         }
       ],
       "likely_sources": [
-        "U.S. Food and Drug Administration drug development and review process materials",
-        "FDA Center for Drug Evaluation and Research annual reports",
-        "National Institutes of Health / National Center for Advancing Translational Sciences drug development resources",
-        "Congressional Budget Office reports on drug development costs and timelines",
-        "Tufts Center for the Study of Drug Development published estimates, where publicly available"
+        "U.S. Food and Drug Administration (FDA) drug development and approval process materials",
+        "FDA Center for Drug Evaluation and Research (CDER) reports",
+        "Congressional Research Service reports on FDA drug approval",
+        "Tufts Center for the Study of Drug Development publications",
+        "PhRMA drug discovery and development summaries",
+        "National Institutes of Health (NIH) clinical trials information"
       ]
     },
     "example_score": 9,
-    "example_score_reason": "Strongest: it has excellent visual payoff as a timeline/process diagram with supporting table and chart; weakest: timing estimates require broad assumptions because development varies by medicine type and disease area."
+    "example_score_reason": "Strongest criterion is visual payoff because the answer naturally becomes a timeline, table, and funnel; weakest is novelty because the topic is familiar even though broadly important."
   }
 }

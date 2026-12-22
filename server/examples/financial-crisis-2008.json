@@ -1,84 +1,83 @@
 {
   "schema_version": 1,
   "id": "financial-crisis-2008",
-  "prompt": "What happened in the 2008 financial crisis, from subprime mortgages to the global recession?",
+  "prompt": "2008 financial crisis: from subprime mortgages to global recession",
   "capture": {
-    "captured_at": "2026-12-22T21:02:10Z",
+    "captured_at": "2026-12-22T23:00:19Z",
     "model": "gpt-5.5-2026-04-23",
-    "openai_response_id": "resp_0a0dbf6594c7d3ac006b2ae543fabc87d0a5deea2c5161a9c3",
+    "openai_response_id": "resp_040609667e10be25006b2b00f67a0487d096edc72281c7f94c",
     "instructions_sha256": "52dfea3f900dae3fafeb4f4369ffd42895d2c64e902c0656910fc92850e8d1be",
     "instructions_date": "2026-12-22",
     "usage": {
-      "input_tokens": 2175,
-      "output_tokens": 941
+      "input_tokens": 2168,
+      "output_tokens": 915
     }
   },
   "intake": {
     "intent": "illustrate",
     "reply": null,
     "prologue": {
-      "title": "The 2008 Financial Crisis: From Subprime Lending to Global Recession",
-      "restatement": "I’ll explain the sequence of the 2008 financial crisis, focusing on how U.S. subprime mortgage lending and housing-market losses spread through banks, credit markets, and the real economy into a global recession. I’ll cover roughly 2000–2010, with emphasis on the 2007–2009 crisis period.",
+      "title": "How the 2008 Financial Crisis Became a Global Recession",
+      "restatement": "I’ll explain the 2008 financial crisis as a chain of events from the U.S. subprime mortgage boom and housing bust to bank failures, credit-market seizure, and the worldwide recession. I’ll focus on the period roughly 2000–2010, with emphasis on the United States and major global spillovers.",
       "approach": [
-        "Build a timeline of the main phases: housing boom, rising subprime defaults, securitized mortgage losses, bank and shadow-bank stress, policy interventions, and recession.",
-        "Trace the transmission mechanism from household mortgages to mortgage-backed securities, bank balance sheets, credit freezes, trade, employment, and GDP.",
-        "Use key indicators to show the scale and timing of the shock: U.S. house prices, mortgage delinquencies, credit spreads, unemployment, GDP growth, and stock-market losses.",
-        "Compare the recession’s spread across major economies using GDP contractions and unemployment changes where comparable data are available."
+        "Trace the causal pathway from mortgage lending and securitization to losses in mortgage-backed securities, bank balance-sheet stress, credit contraction, and recession.",
+        "Compile key indicators: U.S. home prices, mortgage delinquency/foreclosure stress, financial-market stress, unemployment, GDP growth, and global trade or output measures.",
+        "Place major events in chronological order, including Bear Stearns, Lehman Brothers, AIG, TARP, coordinated central-bank actions, and the 2008–09 recession trough.",
+        "Illustrate both the mechanism and the macroeconomic consequences using a causal diagram, timeline, and trend charts."
       ],
       "figures": [
         {
           "kind": "diagram",
-          "purpose": "A cause-and-effect flow diagram showing how subprime mortgage lending led to mortgage-backed securities losses, financial-institution distress, frozen credit markets, falling demand, job losses, and global recession."
+          "purpose": "Causal flow from subprime mortgage expansion to securitization, falling house prices, mortgage defaults, financial-institution losses, credit freeze, layoffs, and global recession."
         },
         {
           "kind": "diagram",
-          "purpose": "A timeline of major events from the U.S. housing boom through Bear Stearns, Lehman Brothers, TARP, central-bank interventions, and the 2009 recession trough."
+          "purpose": "Timeline of major crisis milestones from the housing-price peak through 2010, including Bear Stearns, Lehman Brothers, AIG, TARP, Federal Reserve emergency facilities, and the recession end date."
         },
         {
           "kind": "chart",
-          "purpose": "A multi-line chart of key U.S. crisis indicators from 2000 to 2010: house-price index, mortgage delinquency rate, unemployment rate, and a credit-stress measure."
+          "purpose": "Line chart of U.S. housing and mortgage stress indicators from 2000 to 2010, such as Case-Shiller home prices and mortgage delinquency or foreclosure rates."
         },
         {
-          "kind": "table",
-          "purpose": "A comparison of selected major economies showing peak-to-trough real GDP decline, unemployment change, and recession timing during 2007–2010."
+          "kind": "chart",
+          "purpose": "Line chart comparing real GDP growth and unemployment in the United States, euro area, and world economy from 2000 to 2010."
         }
       ],
       "assumptions": [
         {
-          "about": "Geographic focus",
-          "assumption": "The report will focus on the United States as the origin of the crisis and include major advanced economies for the global recession comparison.",
-          "reason": "The subprime mortgage shock began in the U.S. but became global through financial and trade channels."
-        },
-        {
           "about": "Time range",
-          "assumption": "The main period will be 2000–2010, with the crisis narrative centered on 2007–2009.",
-          "reason": "This captures the housing boom, financial panic, recession, and initial recovery."
+          "assumption": "Use 2000–2010 to show the pre-crisis buildup, the 2007–09 crisis, and the immediate aftermath.",
+          "reason": "The crisis cannot be understood from 2008 alone because the housing and credit boom began earlier."
         },
         {
-          "about": "Level of detail",
-          "assumption": "The explanation will be written for a general informed reader, avoiding technical modeling but defining key terms such as securitization and credit spreads.",
-          "reason": "The prompt asks for a narrative overview rather than a specialist econometric study."
+          "about": "Geographic focus",
+          "assumption": "Center the story on the United States, then show spillovers to the euro area and world economy.",
+          "reason": "The subprime shock originated mainly in U.S. housing finance but became global through banks, capital markets, and trade."
         },
         {
-          "about": "Country comparison",
-          "assumption": "The global comparison will use a representative set of large advanced economies, such as the U.S., U.K., Germany, France, Japan, Canada, and selected euro-area countries, subject to comparable data availability.",
-          "reason": "These economies were central to the financial transmission and have reliable comparable public data."
+          "about": "Definitions",
+          "assumption": "Use standard recession dating and macroeconomic definitions from official or widely used sources such as NBER, IMF, and national statistics agencies.",
+          "reason": "These definitions make the chronology and indicators comparable and reproducible."
+        },
+        {
+          "about": "Audience",
+          "assumption": "Write for a general informed reader, avoiding technical finance jargon where possible.",
+          "reason": "The prompt asks for an explanatory overview rather than a specialist modeling exercise."
         }
       ],
       "likely_sources": [
         "Federal Reserve Economic Data (FRED)",
-        "Federal Reserve Board",
+        "S&P CoreLogic Case-Shiller Home Price Index",
+        "Mortgage Bankers Association delinquency and foreclosure data",
         "Bureau of Labor Statistics",
         "Bureau of Economic Analysis",
-        "S&P CoreLogic Case-Shiller Home Price Indices",
-        "Mortgage Bankers Association delinquency data, where publicly available",
+        "National Bureau of Economic Research",
         "IMF World Economic Outlook",
-        "OECD data",
-        "Bank for International Settlements",
-        "National Bureau of Economic Research recession dates"
+        "World Bank World Development Indicators",
+        "Bank for International Settlements"
       ]
     },
     "example_score": 9,
-    "example_score_reason": "Strongest criterion is visual payoff because the crisis is well suited to a timeline, causal diagram, and indicator charts; weakest is novelty because the 2008 crisis is a familiar topic."
+    "example_score_reason": "The prompt is highly important and very visual, especially for diagrams and trend charts, while its weakest point is novelty because the crisis narrative is familiar."
   }
 }

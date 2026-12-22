@@ -1,83 +1,93 @@
 {
   "schema_version": 1,
   "id": "energy-transition",
-  "prompt": "How fast are the world's biggest electricity producers switching from coal to solar and wind?",
+  "prompt": "Coal vs solar and wind power in the top 10 electricity producers since 2010",
   "capture": {
-    "captured_at": "2026-12-22T20:59:48Z",
+    "captured_at": "2026-12-22T22:58:15Z",
     "model": "gpt-5.5-2026-04-23",
-    "openai_response_id": "resp_07ee6a2c16652ef6006b2ae4b8e9b887d0acbf59a9d3f3c8f8",
+    "openai_response_id": "resp_0c2020e2a4ae381f006b2b0077157487d18a2382eda6b8c333",
     "instructions_sha256": "52dfea3f900dae3fafeb4f4369ffd42895d2c64e902c0656910fc92850e8d1be",
     "instructions_date": "2026-12-22",
     "usage": {
-      "input_tokens": 2172,
-      "output_tokens": 760
+      "input_tokens": 2173,
+      "output_tokens": 1181
     }
   },
   "intake": {
     "intent": "illustrate",
     "reply": null,
     "prologue": {
-      "title": "Coal-to-Wind-and-Solar Shift Among the Biggest Power Producers",
-      "restatement": "I’ll compare how quickly the world’s largest electricity-generating countries are reducing coal’s share of power generation while increasing wind and solar. I’ll treat “biggest electricity producers” as the top 10 countries by total electricity generation in the latest year with complete comparable data.",
+      "title": "Coal vs. Wind and Solar in the Top Electricity-Producing Countries Since 2010",
+      "restatement": "I’ll compare coal-fired electricity generation with combined wind and solar generation for the 10 countries that produce the most electricity, using annual data from 2010 through the latest complete year available. The comparison will show both generation volumes and how each source’s share of total electricity has changed.",
       "approach": [
-        "Identify the top 10 electricity-producing countries using the latest complete annual generation data.",
-        "Calculate each country’s electricity generation share from coal and from wind plus solar for each year in the recent historical period.",
-        "Measure the speed of the switch using percentage-point change in generation share and absolute change in terawatt-hours.",
-        "Compare countries visually to show both who is changing fastest and who still relies most on coal."
+        "Identify the top 10 electricity-producing countries by the latest available annual total electricity generation and keep that country set fixed for the full period.",
+        "Collect annual electricity generation by source, separating coal and combining wind plus solar, from 2010 onward.",
+        "Calculate terawatt-hours generated and each source’s share of total national electricity generation for every country and year.",
+        "Illustrate the long-run trends, country-by-country differences, and the latest-year ranking of coal versus wind and solar."
       ],
       "figures": [
         {
-          "kind": "chart",
-          "purpose": "Line chart showing coal share and wind-plus-solar share of electricity generation for each top electricity-producing country over the most recent 10 years of available data."
-        },
-        {
-          "kind": "chart",
-          "purpose": "Bar chart ranking the top producers by annualized percentage-point change: decline in coal share versus increase in wind-plus-solar share over the period."
-        },
-        {
-          "kind": "chart",
-          "purpose": "Scatter chart plotting each country’s coal-share decline against its wind-plus-solar share increase, with bubble size showing total electricity generation."
-        },
-        {
           "kind": "table",
-          "purpose": "Summary table for the top 10 producers: latest total generation, latest coal share, latest wind-plus-solar share, 10-year change in each, and absolute TWh change."
+          "purpose": "List the top 10 electricity-producing countries, their latest total electricity generation, coal generation, wind-plus-solar generation, and each source’s share of total generation."
+        },
+        {
+          "kind": "chart",
+          "purpose": "Line chart showing aggregate coal generation versus aggregate wind-plus-solar generation, in TWh, for the top 10 countries from 2010 to the latest complete year."
+        },
+        {
+          "kind": "chart",
+          "purpose": "Small-multiple line charts by country showing coal share and wind-plus-solar share of electricity generation from 2010 onward."
+        },
+        {
+          "kind": "chart",
+          "purpose": "Bar chart ranking the top 10 countries by the latest-year gap between coal’s share and wind-plus-solar’s share of electricity generation."
         }
       ],
       "assumptions": [
         {
-          "about": "Country set",
-          "assumption": "Use the top 10 countries by total electricity generation in the latest year with complete comparable data.",
-          "reason": "This captures the largest producers while keeping the comparison readable."
-        },
-        {
-          "about": "Time range",
-          "assumption": "Use the most recent 10 years of annual data available.",
-          "reason": "A decade is long enough to show structural change while staying current."
-        },
-        {
-          "about": "Switching metric",
-          "assumption": "Measure switching mainly by electricity-generation shares, supplemented with TWh changes.",
-          "reason": "Shares show the mix transition, while TWh shows the scale of change."
-        },
-        {
-          "about": "Technologies",
-          "assumption": "Treat solar as solar photovoltaic plus solar thermal where reported, and wind as onshore plus offshore wind.",
-          "reason": "These are the standard aggregate categories in global electricity datasets."
+          "about": "Top 10 definition",
+          "assumption": "The top 10 are selected by total electricity generation in the latest year with complete data, not by cumulative generation since 2010.",
+          "reason": "This matches the usual meaning of “top electricity producers” and keeps the comparison current."
         },
         {
           "about": "Geography",
-          "assumption": "Use countries rather than companies or power plants.",
-          "reason": "Public comparable data are strongest at the country level, and the prompt says “world’s biggest electricity producers.”"
+          "assumption": "The analysis compares countries, not companies, power plants, or regions.",
+          "reason": "Public international electricity datasets are standardized at the country level."
+        },
+        {
+          "about": "Time range",
+          "assumption": "Use annual data from 2010 through the most recent complete public year available.",
+          "reason": "The prompt says “since 2010,” and annual data are the standard frequency for global electricity comparisons."
+        },
+        {
+          "about": "Power measure",
+          "assumption": "Use electricity generation in terawatt-hours, not installed capacity.",
+          "reason": "The phrase “electricity producers” is best interpreted as actual power produced."
+        },
+        {
+          "about": "Renewables grouping",
+          "assumption": "Combine wind and solar generation; exclude hydro, biomass, geothermal, and other renewables from that combined figure.",
+          "reason": "The prompt specifically asks for solar and wind."
+        },
+        {
+          "about": "Coal definition",
+          "assumption": "Use the main source’s coal generation category, including hard coal and lignite where reported together.",
+          "reason": "This is the standard comparable definition in global electricity datasets."
+        },
+        {
+          "about": "Scale",
+          "assumption": "Show both absolute generation in TWh and shares of total electricity generation.",
+          "reason": "TWh shows system size, while shares make countries of different sizes comparable."
         }
       ],
       "likely_sources": [
-        "Ember Global Electricity Review Data",
-        "Our World in Data Energy dataset",
+        "Ember Yearly Electricity Data",
         "Energy Institute Statistical Review of World Energy",
+        "Our World in Data Energy dataset",
         "International Energy Agency electricity statistics"
       ]
     },
     "example_score": 9,
-    "example_score_reason": "Strongest: it has excellent visual payoff with trends, rankings, and scale comparisons; weakest: it requires a modest assumption about whether “producers” means countries rather than companies."
+    "example_score_reason": "Strongest: it is highly visual and globally important, with clear trend and ranking figures; weakest: the exact definition of the top 10 requires an assumption."
   }
 }
