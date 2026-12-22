@@ -156,14 +156,22 @@ body {
 	cursor: pointer;
 }
 
+/* Prompt bar: holds the prompt box. Invisible before the first prompt; a green
+   bar along the bottom of the canvas after it (see .is-started > .prompt-bar). */
+
+.prompt-bar {
+	position: relative; /* paints its shadow over the thread; the panels (z-index 1) still paint over it */
+	flex: none;
+	padding-bottom: 24px;
+}
+
 /* Prompt box with the send button overlaid in its bottom-right corner. */
 
 .prompt-form {
 	position: relative;
-	flex: none;
 	/* Width, not padding, keeps the gutter: the send button is positioned against the form's edges. */
 	width: min(var(--content-width), 100% - 48px);
-	margin: 0 auto 24px;
+	margin: 0 auto;
 }
 
 .prompt {
@@ -419,6 +427,15 @@ body {
 
 .is-started > .thread {
 	flex-grow: 1;
+}
+
+/* Same green, edge and shadow as the side panels, with the shadow cast upward. */
+.is-started > .prompt-bar {
+	padding-top: 16px;
+	padding-bottom: 16px;
+	border-top: var(--border-strong);
+	background: var(--color-panel);
+	box-shadow: 0 -2px 4px rgb(0 0 0 / 20%);
 }
 
 .output[data-state="busy"] {
