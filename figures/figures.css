@@ -67,9 +67,19 @@ body {
 	background: var(--color-panel);
 }
 
+/* The brand and examples sit in the vertical middle when they fit. The spacers
+   share any spare height and shrink to nothing when the content is taller, so
+   the panel still scrolls from the top (centering would cut the top off). */
 .left-panel {
+	display: flex;
+	flex-direction: column;
 	border-right: var(--border-strong);
-	padding-top: calc(var(--logo-width) * 174 / 256 + 20px); /* clears the fixed logo and title */
+}
+
+.left-panel::before,
+.left-panel::after {
+	content: "";
+	flex: 1 1 0;
 }
 
 .right-panel {
@@ -98,14 +108,15 @@ body {
    Components
    ========================================================================== */
 
-/* Brand: fixed so it stays put while the left panel scrolls. A fixed element
-   does not size to the panel, so it takes the panel's width to center in it. */
+/* Brand: sticks to the top while the left panel scrolls, with the panel's
+   background so the examples pass underneath it. */
 
 .brand {
-	position: fixed;
-	top: 8px;
-	left: 0;
-	width: var(--left-panel-width);
+	position: sticky;
+	top: 0;
+	z-index: 1;
+	padding: 8px 0 12px;
+	background: var(--color-panel);
 	display: flex;
 	align-items: center;
 	justify-content: center;
@@ -128,7 +139,7 @@ body {
 /* Examples list in the left panel, inset to line up with the logo. */
 
 .examples {
-	padding: 0 12px 24px;
+	padding: 0 12px 8px; /* bottom matches the brand's top padding, so centering looks even */
 	text-align: center;
 }
 
