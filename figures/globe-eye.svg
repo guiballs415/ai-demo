@@ -140,6 +140,6 @@
     <!-- Iris -->
     <ellipse cx="90.92" cy="96.87" rx="42.04" ry="43.80" transform="rotate(44.86, 90.92, 96.87)" fill="url(#irisGrad)" />
     <!-- Pupil -->
-    <ellipse cx="93.22" cy="99.16" rx="24.24" ry="25.26" transform="rotate(44.86, 93.22, 99.16)" fill="#111111" />
+    <ellipse cx="93.22" cy="99.16" rx="21.82" ry="22.73" transform="rotate(44.86, 93.22, 99.16)" fill="#111111" />
   </g>
 </svg>
