@@ -64,7 +64,8 @@ async def main() -> int:
         if args.quiet and ok:
             continue
         mark = "ok  " if ok else "MISS"
-        print(f"{mark}  {case['prompt']!r}\n      expected {case['intent']}, got {intake.intent}")
+        print(f"{mark}  {case['prompt']!r}\n      expected {case['intent']}, got {intake.intent}"
+              f"; example score {intake.example_score}: {intake.example_score_reason}")
         if intake.prologue:
             p = intake.prologue
             print(f"      title: {p.title}")

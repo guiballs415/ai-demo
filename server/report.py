@@ -38,6 +38,17 @@ class Intake(BaseModel):
     intent: Intent
     reply: Optional[str] = Field(description="Plain-text answer. Null when intent is illustrate.")
     prologue: Optional[Prologue] = Field(description="The report prologue. Null unless intent is illustrate.")
+    # Last, so the model scores after it has planned the figures.
+    example_score: int = Field(description="0-10: how good this prompt is as a featured example (see Example score).")
+    example_score_reason: str = Field(description="One sentence naming the strongest and weakest criterion.")
+
+
+EXAMPLE_SCORE_MAX = 10
+
+
+def clamp_score(score: int) -> int:
+    """Keeps a model-given score in 0-10; the strict schema cannot enforce a range."""
+    return max(0, min(EXAMPLE_SCORE_MAX, score))
 
 
 class IntakeMismatch(ValueError):

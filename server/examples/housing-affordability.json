@@ -1,0 +1,96 @@
+{
+  "schema_version": 1,
+  "id": "housing-affordability",
+  "prompt": "How much more expensive have homes become relative to incomes in major cities since 2000?",
+  "capture": {
+    "captured_at": "2026-12-22T21:00:24Z",
+    "model": "gpt-5.5-2026-04-23",
+    "openai_response_id": "resp_0a8132453772d685006b2ae4d30eb087d0aca6196d5fd6423f",
+    "instructions_sha256": "52dfea3f900dae3fafeb4f4369ffd42895d2c64e902c0656910fc92850e8d1be",
+    "instructions_date": "2026-12-22",
+    "usage": {
+      "input_tokens": 2174,
+      "output_tokens": 1261
+    }
+  },
+  "intake": {
+    "intent": "illustrate",
+    "reply": null,
+    "prologue": {
+      "title": "Home Prices vs. Incomes in Major Cities Since 2000",
+      "restatement": "I’ll compare how home purchase prices have changed relative to local incomes in a set of major global cities since 2000. I’ll treat affordability as the home-price-to-income ratio, indexed to 2000 and shown through the latest year with reasonably complete public data.",
+      "approach": [
+        "Select a representative group of major cities with long-running, comparable public data on home prices and incomes.",
+        "Collect annual median or average home prices and annual household income or earnings for each city or nearest metropolitan area.",
+        "Compute a home-price-to-income ratio for each city and index it to 2000 = 100 to show how affordability has changed over time.",
+        "Compare the latest available ratio with the 2000 ratio to rank where homes became most and least expensive relative to incomes."
+      ],
+      "figures": [
+        {
+          "kind": "chart",
+          "purpose": "Line chart of home-price-to-income index, 2000 = 100, for selected major cities from 2000 to the latest available year."
+        },
+        {
+          "kind": "chart",
+          "purpose": "Bar chart ranking selected cities by percentage increase in the home-price-to-income ratio since 2000."
+        },
+        {
+          "kind": "table",
+          "purpose": "Table showing each city’s 2000 ratio, latest available ratio, percent change, latest data year, and source definition used."
+        }
+      ],
+      "assumptions": [
+        {
+          "about": "City selection",
+          "assumption": "Use a representative set of major high-income global cities with adequate public data, such as New York, Los Angeles, London, Paris, Toronto, Sydney, Tokyo, and Berlin, adjusted if data coverage is insufficient.",
+          "reason": "The prompt does not name cities, and long city-level series are not equally available everywhere."
+        },
+        {
+          "about": "Affordability measure",
+          "assumption": "Measure affordability as home purchase price divided by annual local income, not mortgage payments or rents.",
+          "reason": "This directly answers how expensive homes are relative to incomes and is more comparable over time than mortgage costs."
+        },
+        {
+          "about": "Home price definition",
+          "assumption": "Use median sale price or official house price index levels where median prices are unavailable, matched to the city or metropolitan area.",
+          "reason": "Public sources use different housing-price measures, so the closest consistent local measure is needed."
+        },
+        {
+          "about": "Income definition",
+          "assumption": "Use median household income where available; otherwise use median full-time earnings or disposable income for the closest local geography.",
+          "reason": "City-level income series since 2000 vary by country and source."
+        },
+        {
+          "about": "Time range",
+          "assumption": "Use annual data from 2000 through the most recent year with complete coverage, likely 2024 or 2025 for many cities.",
+          "reason": "The request specifies since 2000, and the latest complete year differs by source."
+        },
+        {
+          "about": "Currency and inflation",
+          "assumption": "Use nominal local-currency prices and incomes within each city, then compare ratios and indexes rather than converting currencies.",
+          "reason": "Because each ratio divides prices by local incomes, currency conversion and inflation adjustment are not needed for the main comparison."
+        }
+      ],
+      "likely_sources": [
+        "OECD Affordable Housing Database",
+        "OECD Metropolitan Database",
+        "UK Office for National Statistics house price to workplace earnings ratios",
+        "HM Land Registry UK House Price Index",
+        "U.S. Census Bureau American Community Survey",
+        "Federal Reserve Bank of St. Louis FRED",
+        "Zillow Home Value Index",
+        "Statistics Canada Canadian Housing Statistics Program",
+        "Australian Bureau of Statistics",
+        "Australian Property Monitors or CoreLogic public summaries where available",
+        "INSEE France",
+        "Notaires de France property price statistics",
+        "Statistics Bureau of Japan",
+        "Tokyo Metropolitan Government statistics",
+        "Destatis Germany",
+        "Berlin-Brandenburg Statistics Office"
+      ]
+    },
+    "example_score": 5,
+    "example_score_reason": "Strongest criterion is visual payoff because the answer naturally needs trend lines, rankings, and a table; weakest is specificity because 'major cities' and data definitions require assumptions that materially affect the result."
+  }
+}

@@ -1,0 +1,81 @@
+{
+  "schema_version": 1,
+  "id": "falling-tech-costs",
+  "prompt": "How much has the cost of computing, storage and solar power fallen since 1980?",
+  "capture": {
+    "captured_at": "2026-12-22T21:01:42Z",
+    "model": "gpt-5.5-2026-04-23",
+    "openai_response_id": "resp_05ee6263f0397dc7006b2ae524525c87d0991077c022bc6840",
+    "instructions_sha256": "52dfea3f900dae3fafeb4f4369ffd42895d2c64e902c0656910fc92850e8d1be",
+    "instructions_date": "2026-12-22",
+    "usage": {
+      "input_tokens": 2174,
+      "output_tokens": 1097
+    }
+  },
+  "intake": {
+    "intent": "illustrate",
+    "reply": null,
+    "prologue": {
+      "title": "How Fast Have Computing, Storage and Solar Costs Fallen Since 1980?",
+      "restatement": "I’ll compare the long-run decline in the real unit cost of computation, digital storage and solar photovoltaics from about 1980 to the latest available year. I’ll treat “computing” as cost per unit of computation, “storage” as cost per gigabyte of hard-disk storage, and “solar power” as solar PV module price per watt.",
+      "approach": [
+        "Find long-run public datasets for computer price-performance, hard-drive storage prices, and solar PV module prices covering 1980 to the latest available year.",
+        "Convert each series to inflation-adjusted US dollars where needed, align annual observations, and index each cost series to 1980 = 100.",
+        "Calculate the total percentage decline and fold-change improvement since 1980, plus average annual rate of decline for each technology.",
+        "Illustrate the indexed cost paths on a log scale and summarize the headline declines in a table and bar chart."
+      ],
+      "figures": [
+        {
+          "kind": "chart",
+          "purpose": "Log-scale line chart of indexed real unit costs for computing, hard-disk storage and solar PV modules from 1980 to the latest available year, with 1980 = 100."
+        },
+        {
+          "kind": "table",
+          "purpose": "Summary table showing 1980 cost, latest cost, total percentage decline, fold-change cost reduction, and average annual decline for each technology."
+        },
+        {
+          "kind": "chart",
+          "purpose": "Bar chart comparing the total cost reduction since 1980 for computing, storage and solar PV, expressed as orders of magnitude or fold-change declines."
+        }
+      ],
+      "assumptions": [
+        {
+          "about": "Computing metric",
+          "assumption": "Use cost per unit of computation, such as dollars per MIPS or FLOP, rather than the retail price of computers.",
+          "reason": "This captures the technological cost of computing power rather than changes in product mix."
+        },
+        {
+          "about": "Storage metric",
+          "assumption": "Use hard-disk-drive cost per gigabyte as the main storage measure.",
+          "reason": "It has the longest consistent public history back to 1980."
+        },
+        {
+          "about": "Solar metric",
+          "assumption": "Use solar photovoltaic module price per watt, not full installed system cost or electricity LCOE.",
+          "reason": "PV module prices have a long historical series back to 1980, while comparable global LCOE data are shorter."
+        },
+        {
+          "about": "Currency and inflation",
+          "assumption": "Report costs in real US dollars and use indexed values for cross-technology comparison.",
+          "reason": "The three technologies use different units, so indexing and inflation adjustment make the trends comparable."
+        },
+        {
+          "about": "Time range",
+          "assumption": "Use 1980 through the latest year with available data for each series.",
+          "reason": "The prompt asks for change since 1980, and latest complete observations may differ by dataset."
+        }
+      ],
+      "likely_sources": [
+        "Our World in Data technology cost datasets",
+        "William Nordhaus historical computing cost / computer performance data",
+        "John C. McCallum disk drive price history",
+        "Nemet solar PV module price data",
+        "International Renewable Energy Agency (IRENA) renewable power generation costs",
+        "US Bureau of Labor Statistics CPI or Federal Reserve FRED inflation data"
+      ]
+    },
+    "example_score": 9,
+    "example_score_reason": "Strongest: it is an important, highly visual comparison with dramatic log-scale trends; weakest: the terms “computing” and “solar power” require metric assumptions that affect the exact answer."
+  }
+}

@@ -1,0 +1,85 @@
+{
+  "schema_version": 1,
+  "id": "life-expectancy-gains",
+  "prompt": "Which countries have gained the most life expectancy since 1990, and why?",
+  "capture": {
+    "captured_at": "2026-12-22T21:00:02Z",
+    "model": "gpt-5.5-2026-04-23",
+    "openai_response_id": "resp_01aed06d09aa8535006b2ae4c5435087d09037729b12cd529c",
+    "instructions_sha256": "52dfea3f900dae3fafeb4f4369ffd42895d2c64e902c0656910fc92850e8d1be",
+    "instructions_date": "2026-12-22",
+    "usage": {
+      "input_tokens": 2172,
+      "output_tokens": 794
+    }
+  },
+  "intake": {
+    "intent": "illustrate",
+    "reply": null,
+    "prologue": {
+      "title": "Countries With the Largest Life Expectancy Gains Since 1990",
+      "restatement": "I’ll identify the countries with the biggest increases in life expectancy at birth from 1990 to the latest year with broad coverage, then examine plausible drivers of those gains. I’ll treat “why” as a data-based explanation using changes in mortality, income, health coverage and living conditions rather than as a single causal proof.",
+      "approach": [
+        "Collect country-level life expectancy at birth for 1990 and the latest comparable year, and calculate the absolute gain in years.",
+        "Rank countries by life expectancy gain and check whether results differ for small countries or countries with missing data.",
+        "Compare the top gainers with changes in likely drivers such as under-5 mortality, HIV/TB/malaria mortality where available, GDP per capita, vaccination, fertility, sanitation and health spending.",
+        "Summarize the most common pathways behind large gains, distinguishing recovery from conflict or epidemics, child-survival improvements, and broader development gains."
+      ],
+      "figures": [
+        {
+          "kind": "table",
+          "purpose": "Rank the top 20 countries by increase in life expectancy at birth from 1990 to the latest complete year, showing 1990 value, latest value and gain in years."
+        },
+        {
+          "kind": "map",
+          "purpose": "World choropleth of life expectancy gain in years by country from 1990 to the latest complete year."
+        },
+        {
+          "kind": "chart",
+          "purpose": "Bar chart of the top 15 country gains in life expectancy, with bars split or annotated by broad explanatory context such as child mortality decline, epidemic recovery, conflict recovery or broad development."
+        },
+        {
+          "kind": "chart",
+          "purpose": "Scatter chart comparing each country’s life expectancy gain with its reduction in under-5 mortality since 1990, highlighting the biggest gainers."
+        }
+      ],
+      "assumptions": [
+        {
+          "about": "Life expectancy measure",
+          "assumption": "Use life expectancy at birth for both sexes combined.",
+          "reason": "It is the standard headline measure available consistently across countries."
+        },
+        {
+          "about": "Time range",
+          "assumption": "Measure change from 1990 to the most recent year with broad country coverage, likely 2022 or 2023 depending on the source.",
+          "reason": "The prompt fixes the start year but not the end year."
+        },
+        {
+          "about": "Ranking metric",
+          "assumption": "Rank countries by absolute increase in years, not percentage increase.",
+          "reason": "Life expectancy is normally compared in added years, and this matches the wording “gained the most.”"
+        },
+        {
+          "about": "Geography",
+          "assumption": "Include sovereign countries with comparable data in both years; exclude territories if the source treats them inconsistently.",
+          "reason": "Comparable country rankings require a consistent universe."
+        },
+        {
+          "about": "Explanation standard",
+          "assumption": "Use descriptive evidence and established public-health context, not a formal causal model.",
+          "reason": "The prompt asks “why,” but country-level causal attribution would require stronger assumptions than a ranking report can support."
+        }
+      ],
+      "likely_sources": [
+        "World Bank World Development Indicators",
+        "UN World Population Prospects",
+        "WHO Global Health Observatory",
+        "UNICEF Data Warehouse",
+        "Our World in Data",
+        "IHME Global Burden of Disease Results"
+      ]
+    },
+    "example_score": 9,
+    "example_score_reason": "Strongest criterion is visual payoff because rankings, a world map and driver comparisons fit the question naturally; weakest is causal precision because the “why” part requires careful assumptions rather than direct proof."
+  }
+}

@@ -20,10 +20,11 @@ from typing import Optional
 
 from pydantic import BaseModel, ValidationError
 
-from report import Intake
+from report import Intake, clamp_score
 
 EXAMPLES_DIR = Path(__file__).resolve().parent / "examples"
 SCHEMA_VERSION = 1
+FEATURED_COUNT = 10  # how many examples the page lists
 ID_PATTERN = re.compile(r"^[a-z0-9][a-z0-9-]{0,63}$")
 
 
@@ -75,6 +76,16 @@ def list_examples() -> list[Example]:
         except (ValidationError, ValueError):
             continue
     return examples
+
+
+def featured_examples(count: int = FEATURED_COUNT) -> list[Example]:
+    """The best examples for the page: highest example_score first, newest first on ties."""
+    ranked = sorted(
+        list_examples(),
+        key=lambda ex: (clamp_score(ex.intake.example_score), ex.capture.captured_at),
+        reverse=True,
+    )
+    return ranked[:count]
 
 
 def save_example(example: Example, overwrite: bool = False) -> Path:

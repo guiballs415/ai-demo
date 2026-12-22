@@ -67,7 +67,8 @@ async def main() -> int:
     )
     saved = save_example(example, overwrite=args.force)
     tokens = f"{usage.input_tokens} in, {usage.output_tokens} out" if usage else "usage unknown"
-    print(f"Saved {saved.relative_to(SERVER_DIR)}: intent {intake.intent}, {tokens}")
+    print(f"Saved {saved.relative_to(SERVER_DIR)}: intent {intake.intent}, "
+          f"score {intake.example_score} ({intake.example_score_reason}), {tokens}")
     return 0
 
 

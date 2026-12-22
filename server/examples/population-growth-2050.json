@@ -1,0 +1,77 @@
+{
+  "schema_version": 1,
+  "id": "population-growth-2050",
+  "prompt": "Where will the world's population growth come from between now and 2050?",
+  "capture": {
+    "captured_at": "2026-12-22T21:00:36Z",
+    "model": "gpt-5.5-2026-04-23",
+    "openai_response_id": "resp_0717c5f1139e2a7f006b2ae4e925d087d0a04603430294b7a5",
+    "instructions_sha256": "52dfea3f900dae3fafeb4f4369ffd42895d2c64e902c0656910fc92850e8d1be",
+    "instructions_date": "2026-12-22",
+    "usage": {
+      "input_tokens": 2171,
+      "output_tokens": 672
+    }
+  },
+  "intake": {
+    "intent": "illustrate",
+    "reply": null,
+    "prologue": {
+      "title": "Where Global Population Growth Will Come From by 2050",
+      "restatement": "I’ll show which regions and countries are projected to account for the world’s population increase from roughly today to 2050, using the UN’s central population projection. I’ll focus on absolute population change, with growth measured from the latest available baseline year around 2026 to 2050.",
+      "approach": [
+        "Use UN population projections to collect country and regional population estimates for the baseline year and 2050.",
+        "Compute absolute population change and each country’s and region’s share of total global growth over the period.",
+        "Rank the largest country contributors and separate positive growth from countries projected to shrink.",
+        "Illustrate the regional sources of growth, country-level contributors, and geographic pattern of projected change."
+      ],
+      "figures": [
+        {
+          "kind": "chart",
+          "purpose": "Stacked area or line chart of projected population by major world region from the baseline year to 2050, showing where the net increase accumulates over time."
+        },
+        {
+          "kind": "chart",
+          "purpose": "Bar chart ranking the top 15 countries by projected absolute population increase between the baseline year and 2050, with each country’s contribution to global growth."
+        },
+        {
+          "kind": "map",
+          "purpose": "World choropleth map of projected percentage population change by country between the baseline year and 2050, highlighting fast-growing and shrinking countries."
+        },
+        {
+          "kind": "table",
+          "purpose": "Summary table of projected population change by region: baseline population, 2050 population, absolute change, percentage change, and share of global net growth."
+        }
+      ],
+      "assumptions": [
+        {
+          "about": "Baseline year",
+          "assumption": "Use 2026 or the closest available UN projection year as “now.”",
+          "reason": "Population projections are usually published in annual or five-year steps, so the closest available year is the most consistent baseline."
+        },
+        {
+          "about": "Projection scenario",
+          "assumption": "Use the UN World Population Prospects medium-variant projection.",
+          "reason": "The medium variant is the standard central scenario for global demographic comparisons."
+        },
+        {
+          "about": "Growth measure",
+          "assumption": "Emphasize absolute population increase, while also showing percentage change on the map.",
+          "reason": "The phrase “where growth will come from” is best answered by contributions to the global headcount increase."
+        },
+        {
+          "about": "Geographic grouping",
+          "assumption": "Use UN regional groupings and country/area definitions.",
+          "reason": "This keeps regional totals consistent with the projection source."
+        }
+      ],
+      "likely_sources": [
+        "UN DESA World Population Prospects",
+        "World Bank population metadata for country names and regions, if needed",
+        "Natural Earth country boundaries for mapping"
+      ]
+    },
+    "example_score": 9,
+    "example_score_reason": "Strongest criterion is visual payoff because the answer naturally combines regional trends, country rankings and a world map; weakest is novelty because the broad pattern is familiar even though the decomposition is useful."
+  }
+}

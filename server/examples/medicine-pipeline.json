@@ -1,0 +1,75 @@
+{
+  "schema_version": 1,
+  "id": "medicine-pipeline",
+  "prompt": "How does a new medicine get from lab discovery to pharmacy shelf, and how long does each stage take?",
+  "capture": {
+    "captured_at": "2026-12-22T21:00:50Z",
+    "model": "gpt-5.5-2026-04-23",
+    "openai_response_id": "resp_062523c128bb8ec2006b2ae4f57fb087d0a1d7591dbfcc0278",
+    "instructions_sha256": "52dfea3f900dae3fafeb4f4369ffd42895d2c64e902c0656910fc92850e8d1be",
+    "instructions_date": "2026-12-22",
+    "usage": {
+      "input_tokens": 2177,
+      "output_tokens": 788
+    }
+  },
+  "intake": {
+    "intent": "illustrate",
+    "reply": null,
+    "prologue": {
+      "title": "From Lab Discovery to Pharmacy Shelf: Drug Development Timeline",
+      "restatement": "I’ll explain the typical path for a new prescription medicine from initial discovery through preclinical testing, clinical trials, regulatory review, approval, manufacturing, and pharmacy availability. I’ll assume the U.S. FDA pathway for a novel drug or biologic and show typical stage durations as ranges, since timelines vary widely by therapy area and trial results.",
+      "approach": [
+        "Use regulator and public health sources to define the main stages of drug development and approval.",
+        "Compile typical duration ranges for discovery, preclinical testing, Phase 1, Phase 2, Phase 3, FDA review, and post-approval launch activities.",
+        "Summarize what happens at each stage, who is involved, and what decision determines whether the medicine advances.",
+        "Illustrate the full sequence as a timeline/process diagram and compare stage lengths in a compact table or chart."
+      ],
+      "figures": [
+        {
+          "kind": "diagram",
+          "purpose": "A left-to-right process timeline showing each stage from lab discovery to pharmacy shelf, with typical duration ranges and key go/no-go decisions."
+        },
+        {
+          "kind": "table",
+          "purpose": "A stage-by-stage summary listing purpose, main evidence produced, typical participants or scale, approximate duration, and outcome needed to proceed."
+        },
+        {
+          "kind": "chart",
+          "purpose": "A horizontal bar chart comparing typical duration ranges for discovery, preclinical testing, clinical trial phases, regulatory review, and launch preparation."
+        }
+      ],
+      "assumptions": [
+        {
+          "about": "Regulatory system",
+          "assumption": "Use the U.S. FDA pathway for a new prescription drug or biologic.",
+          "reason": "The phrase “pharmacy shelf” fits the FDA approval-to-market process and public FDA sources are detailed."
+        },
+        {
+          "about": "Medicine type",
+          "assumption": "Focus on novel medicines, not generics, biosimilars, vaccines, over-the-counter switches, or medical devices.",
+          "reason": "Those products follow different development and approval timelines."
+        },
+        {
+          "about": "Timeline values",
+          "assumption": "Report typical ranges rather than a single average duration.",
+          "reason": "Development time varies substantially by disease area, trial design, safety findings, and review pathway."
+        },
+        {
+          "about": "Post-approval endpoint",
+          "assumption": "Treat “pharmacy shelf” as U.S. approval followed by commercial launch and distribution readiness.",
+          "reason": "A medicine is not usually available to patients the same day it is approved."
+        }
+      ],
+      "likely_sources": [
+        "U.S. Food and Drug Administration drug development and review process materials",
+        "FDA Center for Drug Evaluation and Research annual reports",
+        "National Institutes of Health / National Center for Advancing Translational Sciences drug development resources",
+        "Congressional Budget Office reports on drug development costs and timelines",
+        "Tufts Center for the Study of Drug Development published estimates, where publicly available"
+      ]
+    },
+    "example_score": 9,
+    "example_score_reason": "Strongest: it has excellent visual payoff as a timeline/process diagram with supporting table and chart; weakest: timing estimates require broad assumptions because development varies by medicine type and disease area."
+  }
+}

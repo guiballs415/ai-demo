@@ -20,7 +20,7 @@ from slowapi import Limiter
 from slowapi.errors import RateLimitExceeded
 from slowapi.util import get_remote_address
 
-from examples import list_examples, load_example
+from examples import featured_examples, load_example
 from fake_agent import fake_intake
 from intake import IntakeFailed, run_intake
 from report import IntakeMismatch, to_response
@@ -182,8 +182,11 @@ async def chat(request: Request):
 
 @app.get("/api/examples")
 async def examples_index():
-    """Saved example prompts for the page to list. Never calls OpenAI."""
-    return {"examples": [{"id": ex.id, "prompt": ex.prompt} for ex in list_examples()]}
+    """The top saved examples by example_score, for the page to list. Never calls OpenAI."""
+    return {"examples": [
+        {"id": ex.id, "prompt": ex.prompt, "score": ex.intake.example_score}
+        for ex in featured_examples()
+    ]}
 
 
 @app.get("/api/examples/{example_id}")

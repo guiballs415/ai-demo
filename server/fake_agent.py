@@ -29,7 +29,8 @@ _PREFIXES = {"?": "question", "!": "unclear", "~": "out_of_scope"}
 def fake_intake(prompt: str) -> Intake:
     intent = _PREFIXES.get(prompt[:1])
     if intent:
-        return Intake(intent=intent, reply=_REPLIES[intent], prologue=None)
+        return Intake(intent=intent, reply=_REPLIES[intent], prologue=None,
+                      example_score=0, example_score_reason="Not an illustrated analysis.")
 
     return Intake(
         intent="illustrate",
@@ -58,4 +59,6 @@ def fake_intake(prompt: str) -> Intake:
             ],
             likely_sources=["IMF World Economic Outlook", "OECD Main Economic Indicators"],
         ),
+        example_score=7,
+        example_score_reason="Important and very visual, but a familiar question.",
     )

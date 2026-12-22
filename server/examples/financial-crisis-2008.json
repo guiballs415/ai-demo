@@ -1,0 +1,84 @@
+{
+  "schema_version": 1,
+  "id": "financial-crisis-2008",
+  "prompt": "What happened in the 2008 financial crisis, from subprime mortgages to the global recession?",
+  "capture": {
+    "captured_at": "2026-12-22T21:02:10Z",
+    "model": "gpt-5.5-2026-04-23",
+    "openai_response_id": "resp_0a0dbf6594c7d3ac006b2ae543fabc87d0a5deea2c5161a9c3",
+    "instructions_sha256": "52dfea3f900dae3fafeb4f4369ffd42895d2c64e902c0656910fc92850e8d1be",
+    "instructions_date": "2026-12-22",
+    "usage": {
+      "input_tokens": 2175,
+      "output_tokens": 941
+    }
+  },
+  "intake": {
+    "intent": "illustrate",
+    "reply": null,
+    "prologue": {
+      "title": "The 2008 Financial Crisis: From Subprime Lending to Global Recession",
+      "restatement": "I’ll explain the sequence of the 2008 financial crisis, focusing on how U.S. subprime mortgage lending and housing-market losses spread through banks, credit markets, and the real economy into a global recession. I’ll cover roughly 2000–2010, with emphasis on the 2007–2009 crisis period.",
+      "approach": [
+        "Build a timeline of the main phases: housing boom, rising subprime defaults, securitized mortgage losses, bank and shadow-bank stress, policy interventions, and recession.",
+        "Trace the transmission mechanism from household mortgages to mortgage-backed securities, bank balance sheets, credit freezes, trade, employment, and GDP.",
+        "Use key indicators to show the scale and timing of the shock: U.S. house prices, mortgage delinquencies, credit spreads, unemployment, GDP growth, and stock-market losses.",
+        "Compare the recession’s spread across major economies using GDP contractions and unemployment changes where comparable data are available."
+      ],
+      "figures": [
+        {
+          "kind": "diagram",
+          "purpose": "A cause-and-effect flow diagram showing how subprime mortgage lending led to mortgage-backed securities losses, financial-institution distress, frozen credit markets, falling demand, job losses, and global recession."
+        },
+        {
+          "kind": "diagram",
+          "purpose": "A timeline of major events from the U.S. housing boom through Bear Stearns, Lehman Brothers, TARP, central-bank interventions, and the 2009 recession trough."
+        },
+        {
+          "kind": "chart",
+          "purpose": "A multi-line chart of key U.S. crisis indicators from 2000 to 2010: house-price index, mortgage delinquency rate, unemployment rate, and a credit-stress measure."
+        },
+        {
+          "kind": "table",
+          "purpose": "A comparison of selected major economies showing peak-to-trough real GDP decline, unemployment change, and recession timing during 2007–2010."
+        }
+      ],
+      "assumptions": [
+        {
+          "about": "Geographic focus",
+          "assumption": "The report will focus on the United States as the origin of the crisis and include major advanced economies for the global recession comparison.",
+          "reason": "The subprime mortgage shock began in the U.S. but became global through financial and trade channels."
+        },
+        {
+          "about": "Time range",
+          "assumption": "The main period will be 2000–2010, with the crisis narrative centered on 2007–2009.",
+          "reason": "This captures the housing boom, financial panic, recession, and initial recovery."
+        },
+        {
+          "about": "Level of detail",
+          "assumption": "The explanation will be written for a general informed reader, avoiding technical modeling but defining key terms such as securitization and credit spreads.",
+          "reason": "The prompt asks for a narrative overview rather than a specialist econometric study."
+        },
+        {
+          "about": "Country comparison",
+          "assumption": "The global comparison will use a representative set of large advanced economies, such as the U.S., U.K., Germany, France, Japan, Canada, and selected euro-area countries, subject to comparable data availability.",
+          "reason": "These economies were central to the financial transmission and have reliable comparable public data."
+        }
+      ],
+      "likely_sources": [
+        "Federal Reserve Economic Data (FRED)",
+        "Federal Reserve Board",
+        "Bureau of Labor Statistics",
+        "Bureau of Economic Analysis",
+        "S&P CoreLogic Case-Shiller Home Price Indices",
+        "Mortgage Bankers Association delinquency data, where publicly available",
+        "IMF World Economic Outlook",
+        "OECD data",
+        "Bank for International Settlements",
+        "National Bureau of Economic Research recession dates"
+      ]
+    },
+    "example_score": 9,
+    "example_score_reason": "Strongest criterion is visual payoff because the crisis is well suited to a timeline, causal diagram, and indicator charts; weakest is novelty because the 2008 crisis is a familiar topic."
+  }
+}

@@ -38,7 +38,8 @@ This saves the model's output and what produced it (model, instructions hash, da
 tokens) to `examples/<id>.json`. The server replays it with no OpenAI call, in fake
 mode too:
 
-- `GET /api/examples` lists `{id, prompt}` for each saved example.
+- `GET /api/examples` lists `{id, prompt, score}` for the 10 saved examples with the
+  highest `example_score` (the rubric in `prompts/intake.md`), newest first on ties.
 - `GET /api/examples/<id>` returns the same body as `/api/chat`, plus `prompt`.
 
 The file stores the model's output rather than the `/api/chat` body, so changing the
