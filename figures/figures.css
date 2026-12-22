@@ -140,7 +140,7 @@ body {
 .example {
 	display: block;
 	width: 100%;
-	padding: 14px 12px; /* the hover fill reaches from rule to rule */
+	padding: 12px; /* the hover fill reaches from rule to rule */
 	border: 0;
 	background: none;
 	color: var(--color-text);
