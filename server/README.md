@@ -26,6 +26,25 @@ FIGURES_FAKE_AGENT=1 uvicorn main:app --reload
 The first character of the prompt picks the canned result: `?` question, `!` unclear,
 `~` out of scope, anything else a sample report prologue.
 
+### Saved examples (one OpenAI call, then free)
+
+Capture a prompt once:
+
+```sh
+.venv/bin/python capture_example.py --id g7-inflation "How has inflation changed across the G7 since 2015?"
+```
+
+This saves the model's output and what produced it (model, instructions hash, date,
+tokens) to `examples/<id>.json`. The server replays it with no OpenAI call, in fake
+mode too:
+
+- `GET /api/examples` lists `{id, prompt}` for each saved example.
+- `GET /api/examples/<id>` returns the same body as `/api/chat`, plus `prompt`.
+
+The file stores the model's output rather than the `/api/chat` body, so changing the
+response format doesn't require recapturing. Recapture with `--force` after changing
+`prompts/intake.md`; a different `instructions_sha256` shows an example is stale.
+
 ## What `/api/chat` returns
 
 The intake step ([intake.py](intake.py), prompt in [prompts/intake.md](prompts/intake.md))

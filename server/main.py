@@ -20,6 +20,7 @@ from slowapi import Limiter
 from slowapi.errors import RateLimitExceeded
 from slowapi.util import get_remote_address
 
+from examples import list_examples, load_example
 from fake_agent import fake_intake
 from intake import IntakeFailed, run_intake
 from report import IntakeMismatch, to_response
@@ -177,6 +178,30 @@ async def chat(request: Request):
     except Exception:
         logger.exception("OpenAI request failed")
         return JSONResponse(AI_FAILED, status_code=502)
+
+
+@app.get("/api/examples")
+async def examples_index():
+    """Saved example prompts for the page to list. Never calls OpenAI."""
+    return {"examples": [{"id": ex.id, "prompt": ex.prompt} for ex in list_examples()]}
+
+
+@app.get("/api/examples/{example_id}")
+async def example_detail(example_id: str):
+    """A saved example in the same shape /api/chat returns, plus its prompt."""
+    try:
+        example = load_example(example_id)
+    except ValueError:
+        logger.exception("Example %s is not valid", example_id)
+        return JSONResponse({"error": "This example is damaged."}, status_code=500)
+    if example is None:
+        return JSONResponse({"error": "No such example."}, status_code=404)
+    try:
+        body = to_response(example.intake)
+    except IntakeMismatch:
+        logger.exception("Example %s cannot be shown", example_id)
+        return JSONResponse({"error": "This example is damaged."}, status_code=500)
+    return {"prompt": example.prompt, **body}
 
 
 @app.get("/healthz", response_class=PlainTextResponse)

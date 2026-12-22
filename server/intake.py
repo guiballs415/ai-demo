@@ -22,13 +22,19 @@ def instructions(today: Optional[date] = None) -> str:
     return INTAKE_INSTRUCTIONS.replace("{today}", (today or date.today()).isoformat())
 
 
-async def run_intake(client: AsyncOpenAI, model: str, prompt: str) -> Intake:
+async def request_intake(client: AsyncOpenAI, model: str, prompt: str, instructions_text: str):
+    """Calls the model and returns the whole parsed response, for callers that
+    also need its id and token usage (see capture_example.py)."""
     response = await client.responses.parse(
         model=model,
-        instructions=instructions(),
+        instructions=instructions_text,
         input=prompt,
         text_format=Intake,
     )
     if response.output_parsed is None:
         raise IntakeFailed("no parsed output")
-    return response.output_parsed
+    return response
+
+
+async def run_intake(client: AsyncOpenAI, model: str, prompt: str) -> Intake:
+    return (await request_intake(client, model, prompt, instructions())).output_parsed
