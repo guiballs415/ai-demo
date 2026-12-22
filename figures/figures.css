@@ -125,12 +125,17 @@ body {
 	text-align: center;
 }
 
+/* Thin rules above the first example, between examples and below the last. */
 .example-list {
-	display: grid;
-	gap: 6px;
 	margin: 0;
 	padding: 0;
+	border-top: var(--border-faint);
 	list-style: none;
+}
+
+.example-item {
+	padding: 4px 0; /* keeps the hover fill clear of the rules */
+	border-bottom: var(--border-faint);
 }
 
 .example {
@@ -139,7 +144,7 @@ body {
 	padding: 10px 12px;
 	border: 0;
 	border-radius: var(--radius-md);
-	background: rgb(255 255 255 / 55%);
+	background: none;
 	color: var(--color-text);
 	font: inherit;
 	font-size: var(--font-size-small);
@@ -394,8 +399,9 @@ body {
 	background: none;
 }
 
+/* The fill appears only under the pointer. */
 .example:hover {
-	background: var(--color-surface);
+	background: rgb(255 255 255 / 55%);
 }
 
 .example:focus-visible {

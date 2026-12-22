@@ -365,7 +365,7 @@ const renderExample = (example) => {
 	const button = el('button', 'example', example.prompt);
 	button.type = 'button';
 	button.dataset.exampleId = example.id;
-	return el('li', null, null, button);
+	return el('li', 'example-item', null, button);
 };
 
 /**
