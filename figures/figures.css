@@ -15,7 +15,7 @@
 	--color-canvas: #EFF3CD;
 	--color-card: #f7f9ec;
 	--color-highlight: #DCECE0;         /* white at 55% over the panel green: example hover */
-	--prompt-bar-rgb: 97 173 160;       /* #61ADA0: the bottom prompt bar */
+	--prompt-bar-rgb: 36 143 141;       /* #248F8D: the bottom prompt bar */
 	--border-strong: 1px solid rgb(var(--muted-rgb) / 60%);
 	--border-faint: 1px solid rgb(var(--muted-rgb) / 20%);
 
