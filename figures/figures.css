@@ -20,6 +20,8 @@
 	--radius-lg: 12px;
 	--radius-md: 8px;
 	--content-width: 720px;             /* prompt and output column */
+	--left-panel-width: clamp(320px, 26vw, 460px);
+	--bubble-width: 680px;              /* longest a prompt bubble gets */
 	--logo-width: clamp(80px, 7vw, 128px);
 
 	--font-size-body: 16px;
@@ -40,7 +42,7 @@ body {
 	font-family: "Geist", system-ui, sans-serif;
 	height: 100vh;
 	display: grid;
-	grid-template-columns: clamp(320px, 26vw, 460px) minmax(0, 1fr) clamp(18px, 2.6vw, 48px);
+	grid-template-columns: var(--left-panel-width) minmax(0, 1fr) clamp(18px, 2.6vw, 48px);
 }
 
 .left-panel,
@@ -89,14 +91,17 @@ body {
    Components
    ========================================================================== */
 
-/* Brand: fixed so it stays put while the left panel scrolls. */
+/* Brand: fixed so it stays put while the left panel scrolls. A fixed element
+   does not size to the panel, so it takes the panel's width to center in it. */
 
 .brand {
 	position: fixed;
 	top: 8px;
-	left: 12px;
+	left: 0;
+	width: var(--left-panel-width);
 	display: flex;
 	align-items: center;
+	justify-content: center;
 	gap: 12px;
 }
 
@@ -215,7 +220,7 @@ body {
 	color: var(--color-muted);
 }
 
-/* Exchange: the prompt in a bubble on the right, its answer below. */
+/* Exchange: the prompt in a bubble, its answer below. */
 
 .exchange {
 	display: flex;
@@ -228,11 +233,11 @@ body {
 }
 
 .prompt-bubble {
-	align-self: flex-end;
-	max-width: 85%;
+	align-self: flex-start;
+	max-width: var(--bubble-width);
 	margin: 0;
 	padding: 10px 16px;
-	border-radius: 18px 18px 4px 18px; /* square corner points at the sender's side */
+	border-radius: 18px;
 	background: rgb(var(--accent-rgb) / 14%);
 	color: var(--color-text);
 	font-size: var(--font-size-body);
