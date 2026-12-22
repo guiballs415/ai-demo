@@ -15,7 +15,7 @@
 	--color-canvas: #EFF3CD;
 	--color-card: #f7f9ec;
 	--color-highlight: #DCECE0;         /* white at 55% over the panel green: example hover */
-	--color-prompt-bar: #61ADA0;        /* the bottom prompt bar */
+	--prompt-bar-rgb: 97 173 160;       /* #61ADA0: the bottom prompt bar */
 	--border-strong: 1px solid rgb(var(--muted-rgb) / 60%);
 	--border-faint: 1px solid rgb(var(--muted-rgb) / 20%);
 
@@ -95,12 +95,25 @@ body {
 	background: var(--color-canvas);
 }
 
+/* Thread: the scrolling column holding the welcome header, the exchanges and,
+   last, the prompt bar, which sticks to the bottom so answers scroll behind it. */
 .thread {
 	display: flex;
 	flex-direction: column;
-	gap: 32px;
-	padding: 24px 24px 20px;
+	gap: 20px;
+	padding: 24px 24px 0;
 	overflow-y: auto;
+}
+
+.exchanges {
+	display: flex;
+	flex-direction: column;
+	gap: 32px;
+}
+
+/* Before the first prompt it would still add a gap above the prompt bar. */
+.exchanges:empty {
+	display: none;
 }
 
 /* ==========================================================================
@@ -169,11 +182,15 @@ body {
 }
 
 /* Prompt bar: holds the prompt box. Invisible before the first prompt; a
-   bar along the bottom of the canvas after it (see .is-started > .prompt-bar). */
+   frosted bar along the bottom of the canvas after it (see .is-started .prompt-bar).
+   Sticky rather than fixed: it keeps its own space at the end of the thread, so
+   the last answer stops above it however tall the prompt box grows. */
 
 .prompt-bar {
-	position: relative; /* paints its shadow over the thread; the panels (z-index 1) still paint over it */
+	position: sticky;
+	bottom: 0;
 	flex: none;
+	margin: 0 -24px; /* spans the thread's side padding: the full canvas width */
 	padding-bottom: 24px;
 }
 
@@ -439,13 +456,28 @@ body {
 	flex-grow: 1;
 }
 
-/* The side panels' edge and shadow, the shadow cast upward. */
-.is-started > .prompt-bar {
+/* Fills spare height so the prompt bar sits at the bottom even before the thread scrolls. */
+.is-started .exchanges {
+	flex-grow: 1;
+}
+
+/* Frosted: answers scroll behind it, blurred. The side panels' edge and shadow,
+   the shadow cast upward. */
+.is-started .prompt-bar {
 	padding-top: 16px;
 	padding-bottom: 16px;
 	border-top: var(--border-strong);
-	background: var(--color-prompt-bar);
+	background: rgb(var(--prompt-bar-rgb) / 70%);
+	-webkit-backdrop-filter: blur(12px); /* Safari before 18 */
+	backdrop-filter: blur(12px);
 	box-shadow: 0 -2px 4px rgb(0 0 0 / 20%);
+}
+
+/* Without blur, see-through text behind the bar would be hard to read. */
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+	.is-started .prompt-bar {
+		background: rgb(var(--prompt-bar-rgb));
+	}
 }
 
 .output[data-state="busy"] {

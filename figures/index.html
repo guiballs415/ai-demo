@@ -25,19 +25,20 @@
 			</nav>
 		</aside>
 		<main class="canvas">
-			<div class="thread" aria-live="polite">
+			<div class="thread">
 				<header class="welcome">
 					<h2 class="welcome-title">What would you like to see?</h2>
 					<p class="welcome-text">Ask a question or describe a topic, and see numbers, charts, maps or diagrams that explain it.</p>
 				</header>
-			</div>
-			<div class="prompt-bar">
-				<form class="prompt-form">
-					<textarea class="prompt" id="prompt" name="prompt" rows="1" maxlength="2000" placeholder="What's your question or topic?" aria-label="Prompt"></textarea>
-					<button class="send" type="submit" aria-label="Send" title="Send" hidden>
-						<svg viewBox="0 0 24 24" width="24" height="24" fill="currentColor" aria-hidden="true"><path d="M3,20V14l8-2L3,10V4l19,8L3,20Z"/></svg>
-					</button>
-				</form>
+				<div class="exchanges" aria-live="polite"></div>
+				<div class="prompt-bar">
+					<form class="prompt-form">
+						<textarea class="prompt" id="prompt" name="prompt" rows="1" maxlength="2000" placeholder="What's your question or topic?" aria-label="Prompt"></textarea>
+						<button class="send" type="submit" aria-label="Send" title="Send" hidden>
+							<svg viewBox="0 0 24 24" width="24" height="24" fill="currentColor" aria-hidden="true"><path d="M3,20V14l8-2L3,10V4l19,8L3,20Z"/></svg>
+						</button>
+					</form>
+				</div>
 			</div>
 		</main>
 		<aside class="right-panel">

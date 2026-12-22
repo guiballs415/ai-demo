@@ -4,7 +4,7 @@ const ui = {
 	prompt: document.getElementById('prompt'),
 	send: document.querySelector('.prompt-form .send'),
 	canvas: document.querySelector('.canvas'),
-	thread: document.querySelector('.thread'),
+	exchanges: document.querySelector('.exchanges'),
 	welcome: document.querySelector('.welcome'),
 	examples: document.querySelector('.examples'),
 	exampleList: document.querySelector('.example-list'),
@@ -280,7 +280,7 @@ const startExchange = (prompt, busyMessage) => {
 	const exchange = el('section', 'exchange', null, el('p', 'prompt-bubble', prompt), output);
 	ui.welcome.hidden = true;
 	ui.canvas.classList.add(STARTED_CLASS);
-	ui.thread.append(exchange);
+	ui.exchanges.append(exchange);
 	revealExchange(output);
 	return output;
 };
