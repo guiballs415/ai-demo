@@ -1,7 +1,9 @@
-"""Figures web server: serves the figures/ page and proxies prompts to OpenAI.
+"""Figures web server: serves the figures/ page and runs the agent's intake step.
 
 The OpenAI API key stays on this server. This server never runs code that an AI
 generates; code execution belongs in a separate, isolated service.
+
+Set FIGURES_FAKE_AGENT=1 to answer with canned results instead of calling OpenAI.
 """
 
 import json
@@ -17,6 +19,10 @@ from openai import AsyncOpenAI
 from slowapi import Limiter
 from slowapi.errors import RateLimitExceeded
 from slowapi.util import get_remote_address
+
+from fake_agent import fake_intake
+from intake import IntakeFailed, run_intake
+from report import IntakeMismatch, to_response
 
 logging.basicConfig(level=logging.INFO, format="%(levelname)s %(name)s: %(message)s")
 logger = logging.getLogger("figures")
@@ -42,10 +48,16 @@ def _required_env(*names: str) -> dict:
     return values
 
 
-_env = _required_env("OPENAI_API_KEY", "OPENAI_MODEL")
-OPENAI_MODEL = _env["OPENAI_MODEL"]
-client = AsyncOpenAI(api_key=_env["OPENAI_API_KEY"], timeout=60.0)
-del _env
+FAKE_AGENT = os.environ.get("FIGURES_FAKE_AGENT", "").strip() == "1"
+
+if FAKE_AGENT:
+    logger.warning("FIGURES_FAKE_AGENT=1: answering with canned results, not OpenAI.")
+    OPENAI_MODEL = client = None
+else:
+    _env = _required_env("OPENAI_API_KEY", "OPENAI_MODEL")
+    OPENAI_MODEL = _env["OPENAI_MODEL"]
+    client = AsyncOpenAI(api_key=_env["OPENAI_API_KEY"], timeout=60.0)
+    del _env
 
 if not (FIGURES_DIR / "index.html").is_file():
     sys.exit(f"Cannot find the web page at {FIGURES_DIR / 'index.html'}.")
@@ -153,13 +165,18 @@ async def chat(request: Request):
     if not prompt:
         return JSONResponse({"error": "The prompt is empty."}, status_code=400)
 
+    if FAKE_AGENT:
+        return to_response(fake_intake(prompt))
+
     try:
-        response = await client.responses.create(model=OPENAI_MODEL, input=prompt)
+        intake = await run_intake(client, OPENAI_MODEL, prompt)
+        return to_response(intake)
+    except (IntakeFailed, IntakeMismatch) as exc:
+        logger.warning("Intake returned an unusable result: %s", exc)
+        return JSONResponse(AI_FAILED, status_code=502)
     except Exception:
         logger.exception("OpenAI request failed")
         return JSONResponse(AI_FAILED, status_code=502)
-
-    return {"text": response.output_text}
 
 
 @app.get("/healthz", response_class=PlainTextResponse)

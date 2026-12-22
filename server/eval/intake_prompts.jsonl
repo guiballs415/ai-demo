@@ -1,0 +1,25 @@
+{"prompt": "How has inflation changed across the G7 since 2015?", "intent": "illustrate"}
+{"prompt": "Compare unemployment in Spain and Italy", "intent": "illustrate"}
+{"prompt": "Map the share of electricity from renewables in each EU country", "intent": "illustrate"}
+{"prompt": "Which US states have grown fastest in population over the last decade?", "intent": "illustrate"}
+{"prompt": "Is there a relationship between GDP per capita and life expectancy?", "intent": "illustrate"}
+{"prompt": "Show me how a bill becomes law in the United States", "intent": "illustrate"}
+{"prompt": "What were the causes and consequences of the 2008 financial crisis?", "intent": "illustrate"}
+{"prompt": "Flow chart for deciding whether to refinance a mortgage", "intent": "illustrate"}
+{"prompt": "Top 10 countries by CO2 emissions per person", "intent": "illustrate"}
+{"prompt": "How has rent changed in Berlin?", "intent": "illustrate"}
+{"prompt": "Timeline of the Apollo program", "intent": "illustrate"}
+{"prompt": "coffee production by country", "intent": "illustrate"}
+{"prompt": "What kinds of figures can you make?", "intent": "question"}
+{"prompt": "Where do you get your data from?", "intent": "question"}
+{"prompt": "How would you go about measuring income inequality between regions?", "intent": "question"}
+{"prompt": "Can you make maps?", "intent": "question"}
+{"prompt": "show me the data", "intent": "unclear"}
+{"prompt": "compare them", "intent": "unclear"}
+{"prompt": "asdf qwer", "intent": "unclear"}
+{"prompt": "trends", "intent": "unclear"}
+{"prompt": "Write a poem about autumn", "intent": "out_of_scope"}
+{"prompt": "Book me a flight to Lisbon next Tuesday", "intent": "out_of_scope"}
+{"prompt": "Why does my Python script throw a KeyError?", "intent": "out_of_scope"}
+{"prompt": "hi, how are you?", "intent": "out_of_scope"}
+{"prompt": "Should I sell my Tesla shares?", "intent": "out_of_scope"}

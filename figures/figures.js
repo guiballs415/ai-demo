@@ -27,6 +27,63 @@ const show = (text, state) => {
 	output.dataset.state = state;
 };
 
+// Build an element whose text is set with textContent. Children are appended in order.
+const el = (tag, className, text, ...children) => {
+	const node = document.createElement(tag);
+	if (className) node.className = className;
+	if (text != null) node.textContent = text;
+	node.append(...children);
+	return node;
+};
+
+const strings = (value) => (Array.isArray(value) ? value.filter((item) => typeof item === 'string') : []);
+const objects = (value) => (Array.isArray(value) ? value.filter((item) => item && typeof item === 'object') : []);
+
+const FIGURE_LABELS = { table: 'Table', chart: 'Chart', map: 'Map', diagram: 'Diagram' };
+
+const section = (heading, ...content) => el('section', 'prologue-section', null, el('h3', null, heading), ...content);
+
+const renderPrologue = (prologue) => {
+	const article = el('article', 'prologue');
+	article.append(el('h2', 'prologue-title', String(prologue.title ?? 'Report')));
+	if (prologue.restatement) article.append(el('p', 'prologue-restatement', String(prologue.restatement)));
+
+	const steps = strings(prologue.approach);
+	if (steps.length) {
+		article.append(section("What I'll do", el('ol', 'prologue-steps', null, ...steps.map((step) => el('li', null, step)))));
+	}
+
+	const figures = objects(prologue.figures);
+	if (figures.length) {
+		article.append(section('Planned figures', el('ul', 'prologue-figures', null, ...figures.map((figure) => {
+			const kind = FIGURE_LABELS[figure.kind] ?? 'Figure';
+			const card = el('li', 'figure-card', null, el('span', 'figure-kind', kind), el('span', 'figure-purpose', String(figure.purpose ?? '')));
+			card.dataset.kind = FIGURE_LABELS[figure.kind] ? figure.kind : 'other';
+			return card;
+		}))));
+	}
+
+	const assumptions = objects(prologue.assumptions);
+	if (assumptions.length) {
+		article.append(section('Assumptions', el('dl', 'prologue-assumptions', null, ...assumptions.map((item) => el('div', 'assumption', null,
+			el('dt', null, String(item.about ?? '')),
+			el('dd', 'assumption-value', String(item.assumption ?? '')),
+			el('dd', 'assumption-reason', String(item.reason ?? '')),
+		)))));
+	}
+
+	const sources = strings(prologue.likely_sources);
+	if (sources.length) article.append(section('Likely sources', el('p', 'prologue-sources', sources.join(' · '))));
+
+	article.append(el('p', 'prologue-note', 'This is the plan only. Analysis and figures are not produced yet.'));
+	return article;
+};
+
+const showReport = (report) => {
+	output.replaceChildren(renderPrologue(report.prologue));
+	output.dataset.state = 'report';
+};
+
 promptForm.addEventListener('submit', async (event) => {
 	event.preventDefault();
 	if (sendButton.disabled) return;
@@ -55,7 +112,9 @@ promptForm.addEventListener('submit', async (event) => {
 			// Not JSON, for example a proxy error page. Handled below.
 		}
 
-		if (response.ok && data && typeof data.text === 'string') {
+		if (response.ok && data?.type === 'report' && data.report?.prologue && typeof data.report.prologue === 'object') {
+			showReport(data.report);
+		} else if (response.ok && data && typeof data.text === 'string') {
 			show(data.text, 'reply');
 		} else if (data && typeof data.error === 'string') {
 			show(`Error: ${data.error}`, 'error');
