@@ -102,7 +102,7 @@ body {
 	display: flex;
 	align-items: center;
 	justify-content: center;
-	gap: 12px;
+	gap: 8px;
 }
 
 .brand h1 {
@@ -122,6 +122,7 @@ body {
 
 .examples {
 	padding: 0 12px 24px;
+	text-align: center;
 }
 
 .example-list {
@@ -143,7 +144,7 @@ body {
 	font: inherit;
 	font-size: var(--font-size-small);
 	line-height: 1.4;
-	text-align: left;
+	text-align: center;
 	cursor: pointer;
 }
 
