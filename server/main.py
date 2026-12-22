@@ -214,4 +214,18 @@ async def root():
     return RedirectResponse("/figures/")
 
 
-app.mount("/figures", StaticFiles(directory=FIGURES_DIR, html=True), name="figures")
+class RevalidatingStaticFiles(StaticFiles):
+    """StaticFiles that tells browsers to check with the server before reusing a cached file.
+
+    Without Cache-Control, browsers guess how long a file stays fresh from its age, so
+    an edited logo or script can stay stale for hours. no-cache still lets them reuse
+    the cached copy; unchanged files cost a 304 with no body.
+    """
+
+    async def get_response(self, path, scope):
+        response = await super().get_response(path, scope)
+        response.headers["Cache-Control"] = "no-cache"
+        return response
+
+
+app.mount("/figures", RevalidatingStaticFiles(directory=FIGURES_DIR, html=True), name="figures")
