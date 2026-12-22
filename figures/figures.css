@@ -467,7 +467,7 @@ body {
 	padding-top: 16px;
 	padding-bottom: 16px;
 	border-top: var(--border-strong);
-	background: rgb(var(--prompt-bar-rgb) / 70%);
+	background: rgb(var(--prompt-bar-rgb) / 50%);
 	-webkit-backdrop-filter: blur(12px); /* Safari before 18 */
 	backdrop-filter: blur(12px);
 	box-shadow: 0 -2px 4px rgb(0 0 0 / 20%);
