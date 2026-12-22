@@ -31,7 +31,7 @@ The first character of the prompt picks the canned result: `?` question, `!` unc
 Capture a prompt once:
 
 ```sh
-.venv/bin/python capture_example.py --id g7-inflation "How has inflation changed across the G7 since 2015?"
+.venv/bin/python capture_example.py --id plastic-waste "What happens to the plastic the world throws away?"
 ```
 
 This saves the model's output and what produced it (model, instructions hash, date,

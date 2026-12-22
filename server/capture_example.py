@@ -1,7 +1,7 @@
 """Runs one prompt through the intake step (one OpenAI call) and saves the
 result as server/examples/<id>.json, so the page can replay it for free.
 
-    cd server && .venv/bin/python capture_example.py --id g7-inflation "How has inflation changed across the G7 since 2015?"
+    cd server && .venv/bin/python capture_example.py --id plastic-waste "What happens to the plastic the world throws away?"
 
 Uses OPENAI_API_KEY and OPENAI_MODEL from server/.env. Refuses to replace an
 existing example unless --force is given.
