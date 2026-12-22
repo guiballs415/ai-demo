@@ -28,7 +28,6 @@
 	   column and its gutters, so the canvas never has wide empty margins.
 	   It stays between a comfortable 320px and 520px. */
 	--left-panel-width: clamp(320px, 100vw - var(--content-width) - 2 * var(--canvas-gutter) - var(--right-panel-width), 520px);
-	--bubble-width: 680px;              /* longest a prompt bubble gets */
 	--logo-width: clamp(80px, 7vw, 128px);
 
 	--font-size-body: 16px;
@@ -263,9 +262,7 @@ body {
 }
 
 .prompt-bubble {
-	align-self: flex-start;
-	max-width: var(--bubble-width);
-	margin: 0;
+	margin: 0; /* stretches to the exchange's width, like the answer card */
 	padding: 10px 16px;
 	border-radius: 18px;
 	background: rgb(var(--accent-rgb) / 14%);
