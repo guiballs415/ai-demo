@@ -1,9 +1,41 @@
+/* ==========================================================================
+   Variables
+   Colors used with several opacities are stored as RGB channels so rules can
+   write rgb(var(--…-rgb) / 20%).
+   ========================================================================== */
+
+:root {
+	--accent-rgb: 46 107 74;            /* green: send icon, titles, focus ring */
+	--muted-rgb: 96 80 99;              /* plum: borders, labels, secondary text */
+	--color-accent: rgb(var(--accent-rgb));
+	--color-muted: rgb(var(--muted-rgb));
+	--color-text: #2b2530;
+	--color-surface: #ffffff;
+	--color-panel: #B2D5BA;
+	--color-canvas: #EFF3CD;
+	--color-card: #f7f9ec;
+	--border-strong: 1px solid rgb(var(--muted-rgb) / 60%);
+	--border-faint: 1px solid rgb(var(--muted-rgb) / 20%);
+
+	--radius-lg: 12px;
+	--radius-md: 8px;
+	--content-width: 720px;             /* prompt and output column */
+	--logo-width: clamp(80px, 7vw, 128px);
+
+	--font-size-body: 16px;
+	--font-size-small: 14px;
+	--font-size-label: 13px;
+}
+
+/* ==========================================================================
+   Layout: three columns (left panel, canvas, right panel) filling the window
+   ========================================================================== */
+
 * {
 	box-sizing: border-box;
 }
 
 body {
-	--logo-width: clamp(80px, 7vw, 128px);
 	margin: 0;
 	font-family: "Geist", system-ui, sans-serif;
 	height: 100vh;
@@ -24,82 +56,28 @@ body {
 	position: relative;
 	z-index: 1;
 	box-shadow: 0 0 4px 2px rgb(0 0 0 / 20%);
+	background: var(--color-panel);
 }
 
 .left-panel {
-	border-right: 1px solid rgb(96 80 99 / 60%);
+	border-right: var(--border-strong);
 	padding-top: calc(var(--logo-width) * 174 / 256 + 20px); /* clears the fixed logo and title */
-	background: #B2D5BA;
+}
+
+.right-panel {
+	border-left: var(--border-strong);
 }
 
 .canvas {
 	padding: 24px;
-	background: #EFF3CD;
+	background: var(--color-canvas);
 }
 
-.prompt-form {
-	position: relative;
-	max-width: 720px;
-	margin: 0 auto;
-}
+/* ==========================================================================
+   Components
+   ========================================================================== */
 
-.prompt {
-	--line: 24px;
-	--extra: 26px; /* vertical padding + borders */
-	display: block;
-	width: 100%;
-	margin: 0;
-	padding: 12px 50px 12px 16px; /* right side leaves room for the send button */
-	border: 1px solid rgb(96 80 99 / 60%);
-	border-radius: 12px;
-	background: #ffffff;
-	font: inherit;
-	font-size: 16px;
-	line-height: var(--line);
-	field-sizing: content;
-	height: var(--prompt-height, auto);
-	min-height: calc(var(--line) + var(--extra));
-	max-height: calc(var(--line) * 10 + var(--extra));
-	overflow-y: auto;
-	overflow-wrap: break-word;
-	resize: none;
-}
-
-.prompt:focus {
-	outline: none;
-	border: 2px solid rgb(46 107 74 / 70%);
-	padding: 11px 49px 11px 15px; /* 1px less, so the thicker border does not shift the text */
-}
-
-.send {
-	position: absolute;
-	right: 8px;
-	bottom: 8px;
-	display: grid;
-	place-items: center;
-	width: 34px;
-	height: 34px;
-	padding: 0;
-	border: 0;
-	border-radius: 8px;
-	background: none;
-	color: #2E6B4A;
-	cursor: pointer;
-}
-
-.send[hidden] {
-	display: none;
-}
-
-.send:hover,
-.send:focus-visible {
-	background: rgb(46 107 74 / 12%);
-}
-
-.right-panel {
-	border-left: 1px solid rgb(96 80 99 / 60%);
-	background: #B2D5BA;
-}
+/* Brand: fixed so it stays put while the left panel scrolls. */
 
 .brand {
 	position: fixed;
@@ -115,7 +93,7 @@ body {
 	font-size: clamp(24px, 2vw, 36px);
 	font-weight: 600;
 	line-height: 1;
-	color: #605063;
+	color: var(--color-muted);
 }
 
 .logo {
@@ -123,57 +101,82 @@ body {
 	height: auto;
 }
 
-/* Reply area and waiting state. */
+/* Prompt box with the send button overlaid in its bottom-right corner. */
+
+.prompt-form {
+	position: relative;
+	max-width: var(--content-width);
+	margin: 0 auto;
+}
+
+.prompt {
+	--line: 24px;
+	--extra: 26px; /* vertical padding + borders */
+	display: block;
+	width: 100%;
+	margin: 0;
+	padding: 12px 50px 12px 16px; /* right side leaves room for the send button */
+	border: var(--border-strong);
+	border-radius: var(--radius-lg);
+	background: var(--color-surface);
+	font: inherit;
+	font-size: var(--font-size-body);
+	line-height: var(--line);
+	field-sizing: content;
+	/* Set by figures.js only in browsers without field-sizing. */
+	height: var(--prompt-height, auto);
+	min-height: calc(var(--line) + var(--extra));
+	max-height: calc(var(--line) * 10 + var(--extra));
+	overflow-y: auto;
+	overflow-wrap: break-word;
+	resize: none;
+}
+
+.send {
+	position: absolute;
+	right: 8px;
+	bottom: 8px;
+	display: grid;
+	place-items: center;
+	width: 34px;
+	height: 34px;
+	padding: 0;
+	border: 0;
+	border-radius: var(--radius-md);
+	background: none;
+	color: var(--color-accent);
+	cursor: pointer;
+}
+
+/* Output: a text reply, a status message or a report. */
 
 .output {
-	max-width: 720px;
+	max-width: var(--content-width);
 	margin: 20px auto 0;
-	font-size: 16px;
+	padding: 16px 20px;
+	border: 1px solid rgb(var(--muted-rgb) / 25%);
+	border-radius: var(--radius-lg);
+	background: var(--color-surface);
+	font-size: var(--font-size-body);
 	line-height: 1.6;
-	color: #2b2530;
+	color: var(--color-text);
 	white-space: pre-wrap; /* keep the reply's line breaks */
 	overflow-wrap: break-word;
 }
 
-.output:empty {
-	display: none;
-}
-
-.output:not(:empty) {
-	padding: 16px 20px;
-	border: 1px solid rgb(96 80 99 / 25%);
-	border-radius: 12px;
-	background: #ffffff;
-}
-
-.output[data-state="busy"] {
-	color: #605063;
-	font-style: italic;
-}
-
-.output[data-state="error"] {
-	border-color: rgb(160 40 40 / 45%);
-	background: #fdf3f2;
-	color: #8a1f1f;
-}
-
 /* Report prologue. */
-
-.output[data-state="report"] {
-	white-space: normal;
-}
 
 .prologue-title {
 	margin: 0 0 8px;
 	font-size: 24px;
 	font-weight: 600;
 	line-height: 1.25;
-	color: #2E6B4A;
+	color: var(--color-accent);
 }
 
-.prologue-restatement {
+.prologue-restatement,
+.prologue-sources {
 	margin: 0;
-	color: #2b2530;
 }
 
 .prologue-section {
@@ -182,11 +185,11 @@ body {
 
 .prologue-section h3 {
 	margin: 0 0 8px;
-	font-size: 13px;
+	font-size: var(--font-size-label);
 	font-weight: 600;
 	letter-spacing: 0.06em;
 	text-transform: uppercase;
-	color: #605063;
+	color: var(--color-muted);
 }
 
 .prologue-steps {
@@ -211,19 +214,19 @@ body {
 	align-items: baseline;
 	gap: 12px;
 	padding: 10px 12px;
-	border: 1px solid rgb(96 80 99 / 20%);
-	border-radius: 8px;
-	background: #f7f9ec;
+	border: var(--border-faint);
+	border-radius: var(--radius-md);
+	background: var(--color-card);
 }
 
 .figure-kind {
 	flex: none;
 	min-width: 64px;
 	padding: 2px 8px;
-	border-radius: 999px;
-	background: rgb(46 107 74 / 14%);
-	color: #2E6B4A;
-	font-size: 13px;
+	border-radius: 999px; /* pill */
+	background: rgb(var(--accent-rgb) / 14%);
+	color: var(--color-accent);
+	font-size: var(--font-size-label);
 	font-weight: 600;
 	text-align: center;
 }
@@ -234,6 +237,7 @@ body {
 	margin: 0;
 }
 
+/* Term on the left spanning both rows; assumed value above its reason on the right. */
 .assumption {
 	display: grid;
 	grid-template-columns: minmax(96px, 22%) 1fr;
@@ -250,21 +254,37 @@ body {
 }
 
 .assumption-reason {
-	font-size: 14px;
-	color: #605063;
-}
-
-.prologue-sources {
-	margin: 0;
+	font-size: var(--font-size-small);
+	color: var(--color-muted);
 }
 
 .prologue-note {
 	margin: 24px 0 0;
 	padding-top: 12px;
-	border-top: 1px solid rgb(96 80 99 / 20%);
-	font-size: 14px;
+	border-top: var(--border-faint);
+	font-size: var(--font-size-small);
 	font-style: italic;
-	color: #605063;
+	color: var(--color-muted);
+}
+
+/* ==========================================================================
+   States
+   ========================================================================== */
+
+.prompt:focus {
+	outline: none;
+	border: 2px solid rgb(var(--accent-rgb) / 70%);
+	padding: 11px 49px 11px 15px; /* 1px less, so the thicker border does not shift the text */
+}
+
+/* .send sets display, which would otherwise override the hidden attribute. */
+.send[hidden] {
+	display: none;
+}
+
+.send:hover,
+.send:focus-visible {
+	background: rgb(var(--accent-rgb) / 12%);
 }
 
 .send:disabled {
@@ -274,4 +294,24 @@ body {
 
 .send:disabled:hover {
 	background: none;
+}
+
+.output:empty {
+	display: none;
+}
+
+.output[data-state="busy"] {
+	color: var(--color-muted);
+	font-style: italic;
+}
+
+.output[data-state="error"] {
+	border-color: rgb(160 40 40 / 45%);
+	background: #fdf3f2;
+	color: #8a1f1f;
+}
+
+/* The report is built from elements, so source line breaks must not show. */
+.output[data-state="report"] {
+	white-space: normal;
 }
