@@ -14,6 +14,7 @@
 	--color-panel: #B2D5BA;
 	--color-canvas: #EFF3CD;
 	--color-card: #f7f9ec;
+	--color-highlight: #DCECE0;         /* white at 55% over the panel green: example hover, prompt bar */
 	--border-strong: 1px solid rgb(var(--muted-rgb) / 60%);
 	--border-faint: 1px solid rgb(var(--muted-rgb) / 20%);
 
@@ -156,7 +157,7 @@ body {
 	cursor: pointer;
 }
 
-/* Prompt bar: holds the prompt box. Invisible before the first prompt; a green
+/* Prompt bar: holds the prompt box. Invisible before the first prompt; a
    bar along the bottom of the canvas after it (see .is-started > .prompt-bar). */
 
 .prompt-bar {
@@ -412,7 +413,7 @@ body {
 
 /* The fill appears only under the pointer. */
 .example:hover {
-	background: rgb(255 255 255 / 55%);
+	background: var(--color-highlight);
 }
 
 .example:focus-visible {
@@ -429,12 +430,12 @@ body {
 	flex-grow: 1;
 }
 
-/* Same green, edge and shadow as the side panels, with the shadow cast upward. */
+/* Highlight color with the side panels' edge and shadow, the shadow cast upward. */
 .is-started > .prompt-bar {
 	padding-top: 16px;
 	padding-bottom: 16px;
 	border-top: var(--border-strong);
-	background: var(--color-panel);
+	background: var(--color-highlight);
 	box-shadow: 0 -2px 4px rgb(0 0 0 / 20%);
 }
 
