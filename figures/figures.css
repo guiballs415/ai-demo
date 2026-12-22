@@ -134,16 +134,14 @@ body {
 }
 
 .example-item {
-	padding: 4px 0; /* keeps the hover fill clear of the rules */
 	border-bottom: var(--border-faint);
 }
 
 .example {
 	display: block;
 	width: 100%;
-	padding: 10px 12px;
+	padding: 14px 12px; /* the hover fill reaches from rule to rule */
 	border: 0;
-	border-radius: var(--radius-md);
 	background: none;
 	color: var(--color-text);
 	font: inherit;
@@ -406,7 +404,7 @@ body {
 
 .example:focus-visible {
 	outline: 2px solid rgb(var(--accent-rgb) / 70%);
-	outline-offset: 1px;
+	outline-offset: -2px; /* inside the button, so the rules stay visible */
 }
 
 /* After the first prompt the thread fills the canvas and the prompt box sits at the bottom. */
