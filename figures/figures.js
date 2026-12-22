@@ -1,33 +1,106 @@
-const promptForm = document.querySelector('.prompt-form');
-const promptField = document.getElementById('prompt');
-const sendButton = promptForm.querySelector('.send');
-const output = document.getElementById('output');
-
-// Show the send button once the prompt contains at least one word.
-const updateSend = () => {
-	sendButton.hidden = !/[\p{L}\p{N}]/u.test(promptField.value);
+/** Elements the script reads and updates. */
+const ui = {
+	form: document.querySelector('.prompt-form'),
+	prompt: document.getElementById('prompt'),
+	send: document.querySelector('.prompt-form .send'),
+	output: document.getElementById('output'),
 };
-promptField.addEventListener('input', updateSend);
-updateSend();
 
-// Enter sends and Shift+Enter adds a new line. On touch devices Enter adds a new line.
+/** Endpoint that answers a prompt. */
+const CHAT_URL = '/api/chat';
+
+/** Values of the output's data-state attribute; figures.css styles each one. */
+const OUTPUT_STATE = { busy: 'busy', reply: 'reply', error: 'error', report: 'report' };
+
+/** Text the page shows in the output area. */
+const MESSAGES = {
+	thinking: 'Thinking…',
+	unreachable: 'Error: could not reach the server.',
+	planOnly: 'This is the plan only. Analysis and figures are not produced yet.',
+};
+
+/** Matches any letter or digit in any script: the prompt needs one before it can be sent. */
+const HAS_WORD = /[\p{L}\p{N}]/u;
+
+/** keyCode Safari reports while an input method is composing, instead of setting isComposing. */
+const IME_COMPOSING_KEYCODE = 229;
+
+/** Matches devices with only touch input, where Enter should add a new line. */
 const touchOnly = window.matchMedia('(hover: none) and (pointer: coarse)');
-promptField.addEventListener('keydown', (event) => {
-	if (event.key !== 'Enter' || event.shiftKey || touchOnly.matches) return;
-	// Enter is confirming a character choice (Japanese, Chinese, Korean input).
-	// Safari reports this as keyCode 229 rather than isComposing.
-	if (event.isComposing || event.keyCode === 229) return;
-	event.preventDefault();
-	if (!sendButton.hidden && !sendButton.disabled && !event.repeat) promptForm.requestSubmit(sendButton);
-});
 
-// Show text in the output area. textContent, never innerHTML: replies are not trusted markup.
-const show = (text, state) => {
-	output.textContent = text;
-	output.dataset.state = state;
+/** Display names of the figure kinds the agent can plan. */
+const FIGURE_LABELS = { table: 'Table', chart: 'Chart', map: 'Map', diagram: 'Diagram' };
+
+/** Label for a figure kind the page does not know. */
+const UNKNOWN_FIGURE_LABEL = 'Figure';
+
+/** Title used when a report arrives without one. */
+const DEFAULT_REPORT_TITLE = 'Report';
+
+/** Separator between source names in the prologue. */
+const SOURCE_SEPARATOR = ' · ';
+
+// ---------------------------------------------------------------------------
+// Prompt input
+// ---------------------------------------------------------------------------
+
+/**
+ * Shows the send button only once the prompt contains a word, so blank or
+ * punctuation-only prompts cannot be sent.
+ * @returns {void}
+ */
+const updateSendVisibility = () => {
+	ui.send.hidden = !HAS_WORD.test(ui.prompt.value);
 };
 
-// Build an element whose text is set with textContent. Children are appended in order.
+/**
+ * Sends on Enter; Shift+Enter, and Enter on touch-only devices, add a new line.
+ * @param {KeyboardEvent} event - keydown on the prompt.
+ * @returns {void}
+ */
+const handlePromptKeydown = (event) => {
+	if (event.key !== 'Enter' || event.shiftKey || touchOnly.matches) return;
+	// Enter here confirms a character choice in a Japanese, Chinese or Korean input method.
+	if (event.isComposing || event.keyCode === IME_COMPOSING_KEYCODE) return;
+	event.preventDefault();
+	if (!ui.send.hidden && !ui.send.disabled && !event.repeat) ui.form.requestSubmit(ui.send);
+};
+
+/**
+ * Sizes the prompt to its content, for browsers without CSS field-sizing.
+ * The height is reset to auto first so scrollHeight measures the content, not the old height.
+ * @returns {void}
+ */
+const fitPromptHeight = () => {
+	ui.prompt.style.setProperty('--prompt-height', 'auto');
+	const borders = ui.prompt.offsetHeight - ui.prompt.clientHeight;
+	ui.prompt.style.setProperty('--prompt-height', `${ui.prompt.scrollHeight + borders}px`);
+};
+
+// ---------------------------------------------------------------------------
+// Output
+// ---------------------------------------------------------------------------
+
+/**
+ * Replaces the output with text or nodes and sets its state for styling.
+ * Strings become text nodes, never markup: replies are not trusted HTML.
+ * @param {string} state - one of OUTPUT_STATE.
+ * @param {string|Node} content - what to show.
+ * @returns {void}
+ */
+const setOutput = (state, content) => {
+	ui.output.replaceChildren(content);
+	ui.output.dataset.state = state;
+};
+
+/**
+ * Creates an element with an optional class, text and children.
+ * @param {string} tag - element name.
+ * @param {string|null} className - class to set, or null for none.
+ * @param {string|null} text - text content, or null for none.
+ * @param {...Node} children - nodes appended after the text.
+ * @returns {HTMLElement}
+ */
 const el = (tag, className, text, ...children) => {
 	const node = document.createElement(tag);
 	if (className) node.className = className;
@@ -36,104 +109,185 @@ const el = (tag, className, text, ...children) => {
 	return node;
 };
 
-const strings = (value) => (Array.isArray(value) ? value.filter((item) => typeof item === 'string') : []);
-const objects = (value) => (Array.isArray(value) ? value.filter((item) => item && typeof item === 'object') : []);
+/**
+ * Turns a possibly missing value from the server into display text.
+ * @param {*} value - any JSON value.
+ * @returns {string} the value as a string, or '' for null and undefined.
+ */
+const text = (value) => String(value ?? '');
 
-const FIGURE_LABELS = { table: 'Table', chart: 'Chart', map: 'Map', diagram: 'Diagram' };
+/**
+ * Keeps the items of a server-supplied array that pass a check, so a malformed
+ * report renders what it can instead of throwing.
+ * @param {*} value - expected to be an array.
+ * @param {(item: *) => boolean} keep - check for each item.
+ * @returns {Array} the kept items, or [] when value is not an array.
+ */
+const itemsOf = (value, keep) => (Array.isArray(value) ? value.filter(keep) : []);
 
+/** @param {*} item @returns {boolean} whether item is a string. */
+const isString = (item) => typeof item === 'string';
+
+/** @param {*} item @returns {boolean} whether item is a non-null object. */
+const isObject = (item) => Boolean(item) && typeof item === 'object';
+
+// ---------------------------------------------------------------------------
+// Report prologue
+// ---------------------------------------------------------------------------
+
+/**
+ * Wraps prologue content in a titled section.
+ * @param {string} heading - section title.
+ * @param {...Node} content - section body.
+ * @returns {HTMLElement}
+ */
 const section = (heading, ...content) => el('section', 'prologue-section', null, el('h3', null, heading), ...content);
 
+/**
+ * @param {string[]} steps - the agent's planned steps.
+ * @returns {HTMLElement} a numbered list of the steps.
+ */
+const renderSteps = (steps) => section("What I'll do",
+	el('ol', 'prologue-steps', null, ...steps.map((step) => el('li', null, step))));
+
+/**
+ * @param {{kind: string, purpose: string}[]} figures - the planned figures.
+ * @returns {HTMLElement} one card per figure, labeled with its kind.
+ */
+const renderFigures = (figures) => section('Planned figures',
+	el('ul', 'prologue-figures', null, ...figures.map((figure) => el('li', 'figure-card', null,
+		el('span', 'figure-kind', FIGURE_LABELS[figure.kind] ?? UNKNOWN_FIGURE_LABEL),
+		el('span', 'figure-purpose', text(figure.purpose)),
+	))));
+
+/**
+ * @param {{about: string, assumption: string, reason: string}[]} assumptions - choices the agent made.
+ * @returns {HTMLElement} a description list of each assumption and its reason.
+ */
+const renderAssumptions = (assumptions) => section('Assumptions',
+	el('dl', 'prologue-assumptions', null, ...assumptions.map((item) => el('div', 'assumption', null,
+		el('dt', null, text(item.about)),
+		el('dd', 'assumption-value', text(item.assumption)),
+		el('dd', 'assumption-reason', text(item.reason)),
+	))));
+
+/**
+ * @param {string[]} sources - names of data sources.
+ * @returns {HTMLElement} the sources on one line.
+ */
+const renderSources = (sources) => section('Likely sources',
+	el('p', 'prologue-sources', sources.join(SOURCE_SEPARATOR)));
+
+/**
+ * Builds the prologue: what the agent will do and what it assumed.
+ * Sections with no items are left out.
+ * @param {object} prologue - report.prologue from the server.
+ * @returns {HTMLElement}
+ */
 const renderPrologue = (prologue) => {
-	const article = el('article', 'prologue');
-	article.append(el('h2', 'prologue-title', String(prologue.title ?? 'Report')));
-	if (prologue.restatement) article.append(el('p', 'prologue-restatement', String(prologue.restatement)));
+	const article = el('article', 'prologue', null, el('h2', 'prologue-title', text(prologue.title ?? DEFAULT_REPORT_TITLE)));
+	if (prologue.restatement) article.append(el('p', 'prologue-restatement', text(prologue.restatement)));
 
-	const steps = strings(prologue.approach);
-	if (steps.length) {
-		article.append(section("What I'll do", el('ol', 'prologue-steps', null, ...steps.map((step) => el('li', null, step)))));
+	const parts = [
+		[itemsOf(prologue.approach, isString), renderSteps],
+		[itemsOf(prologue.figures, isObject), renderFigures],
+		[itemsOf(prologue.assumptions, isObject), renderAssumptions],
+		[itemsOf(prologue.likely_sources, isString), renderSources],
+	];
+	for (const [items, render] of parts) {
+		if (items.length) article.append(render(items));
 	}
 
-	const figures = objects(prologue.figures);
-	if (figures.length) {
-		article.append(section('Planned figures', el('ul', 'prologue-figures', null, ...figures.map((figure) => {
-			const kind = FIGURE_LABELS[figure.kind] ?? 'Figure';
-			const card = el('li', 'figure-card', null, el('span', 'figure-kind', kind), el('span', 'figure-purpose', String(figure.purpose ?? '')));
-			card.dataset.kind = FIGURE_LABELS[figure.kind] ? figure.kind : 'other';
-			return card;
-		}))));
-	}
-
-	const assumptions = objects(prologue.assumptions);
-	if (assumptions.length) {
-		article.append(section('Assumptions', el('dl', 'prologue-assumptions', null, ...assumptions.map((item) => el('div', 'assumption', null,
-			el('dt', null, String(item.about ?? '')),
-			el('dd', 'assumption-value', String(item.assumption ?? '')),
-			el('dd', 'assumption-reason', String(item.reason ?? '')),
-		)))));
-	}
-
-	const sources = strings(prologue.likely_sources);
-	if (sources.length) article.append(section('Likely sources', el('p', 'prologue-sources', sources.join(' · '))));
-
-	article.append(el('p', 'prologue-note', 'This is the plan only. Analysis and figures are not produced yet.'));
+	article.append(el('p', 'prologue-note', MESSAGES.planOnly));
 	return article;
 };
 
-const showReport = (report) => {
-	output.replaceChildren(renderPrologue(report.prologue));
-	output.dataset.state = 'report';
+// ---------------------------------------------------------------------------
+// Sending a prompt
+// ---------------------------------------------------------------------------
+
+/**
+ * Posts the prompt to the server.
+ * @param {string} prompt - trimmed prompt text.
+ * @returns {Promise<Response>}
+ * @throws {TypeError} when the server cannot be reached.
+ */
+const postPrompt = (prompt) => fetch(CHAT_URL, {
+	method: 'POST',
+	headers: { 'Content-Type': 'application/json' },
+	body: JSON.stringify({ prompt }),
+});
+
+/**
+ * Reads a JSON body, tolerating responses that are not JSON (for example a proxy error page).
+ * @param {Response} response
+ * @returns {Promise<*>} the parsed body, or null.
+ */
+const readJson = async (response) => {
+	try {
+		return await response.json();
+	} catch {
+		return null;
+	}
 };
 
-promptForm.addEventListener('submit', async (event) => {
+/**
+ * Shows the server's answer: a report, a text reply, or the best error message available.
+ * @param {Response} response
+ * @param {*} data - parsed body, or null.
+ * @returns {void}
+ */
+const showAnswer = (response, data) => {
+	if (response.ok && data?.type === 'report' && isObject(data.report?.prologue)) {
+		setOutput(OUTPUT_STATE.report, renderPrologue(data.report.prologue));
+	} else if (response.ok && isString(data?.text)) {
+		setOutput(OUTPUT_STATE.reply, data.text);
+	} else if (isString(data?.error)) {
+		setOutput(OUTPUT_STATE.error, `Error: ${data.error}`);
+	} else {
+		setOutput(OUTPUT_STATE.error, `Error: the server answered with status ${response.status}.`);
+	}
+};
+
+/**
+ * Sends the prompt and shows the answer. The send button stays disabled
+ * meanwhile, so Enter and clicks cannot send a second request.
+ * @param {SubmitEvent} event
+ * @returns {Promise<void>}
+ */
+const handleSubmit = async (event) => {
 	event.preventDefault();
-	if (sendButton.disabled) return;
-	const prompt = promptField.value.trim();
+	if (ui.send.disabled) return;
+	const prompt = ui.prompt.value.trim();
 	if (!prompt) return;
 
-	sendButton.disabled = true;
-	show('Thinking…', 'busy');
+	ui.send.disabled = true;
+	setOutput(OUTPUT_STATE.busy, MESSAGES.thinking);
 	try {
 		let response;
 		try {
-			response = await fetch('/api/chat', {
-				method: 'POST',
-				headers: { 'Content-Type': 'application/json' },
-				body: JSON.stringify({ prompt }),
-			});
+			response = await postPrompt(prompt);
 		} catch {
-			show('Error: could not reach the server.', 'error');
+			setOutput(OUTPUT_STATE.error, MESSAGES.unreachable);
 			return;
 		}
-
-		let data = null;
-		try {
-			data = await response.json();
-		} catch {
-			// Not JSON, for example a proxy error page. Handled below.
-		}
-
-		if (response.ok && data?.type === 'report' && data.report?.prologue && typeof data.report.prologue === 'object') {
-			showReport(data.report);
-		} else if (response.ok && data && typeof data.text === 'string') {
-			show(data.text, 'reply');
-		} else if (data && typeof data.error === 'string') {
-			show(`Error: ${data.error}`, 'error');
-		} else {
-			show(`Error: the server answered with status ${response.status}.`, 'error');
-		}
+		showAnswer(response, await readJson(response));
 	} finally {
-		sendButton.disabled = false;
+		ui.send.disabled = false;
 	}
-});
+};
 
-// Grow the prompt with its content in browsers without CSS field-sizing.
+// ---------------------------------------------------------------------------
+// Wiring
+// ---------------------------------------------------------------------------
+
+ui.prompt.addEventListener('input', updateSendVisibility);
+ui.prompt.addEventListener('keydown', handlePromptKeydown);
+ui.form.addEventListener('submit', handleSubmit);
+updateSendVisibility();
+
 if (!CSS.supports('field-sizing', 'content')) {
-	const fit = () => {
-		promptField.style.setProperty('--prompt-height', 'auto');
-		const borders = promptField.offsetHeight - promptField.clientHeight;
-		promptField.style.setProperty('--prompt-height', `${promptField.scrollHeight + borders}px`);
-	};
-	promptField.addEventListener('input', fit);
-	window.addEventListener('resize', fit);
-	fit();
+	ui.prompt.addEventListener('input', fitPromptHeight);
+	window.addEventListener('resize', fitPromptHeight);
+	fitPromptHeight();
 }
