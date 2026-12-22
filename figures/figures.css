@@ -57,6 +57,7 @@ body {
 	font-size: 16px;
 	line-height: var(--line);
 	field-sizing: content;
+	height: var(--prompt-height, auto);
 	min-height: calc(var(--line) + var(--extra));
 	max-height: calc(var(--line) * 10 + var(--extra));
 	overflow-y: auto;

@@ -129,9 +129,9 @@ promptForm.addEventListener('submit', async (event) => {
 // Grow the prompt with its content in browsers without CSS field-sizing.
 if (!CSS.supports('field-sizing', 'content')) {
 	const fit = () => {
-		promptField.style.height = 'auto';
+		promptField.style.setProperty('--prompt-height', 'auto');
 		const borders = promptField.offsetHeight - promptField.clientHeight;
-		promptField.style.height = `${promptField.scrollHeight + borders}px`;
+		promptField.style.setProperty('--prompt-height', `${promptField.scrollHeight + borders}px`);
 	};
 	promptField.addEventListener('input', fit);
 	window.addEventListener('resize', fit);
