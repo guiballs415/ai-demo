@@ -20,7 +20,12 @@
 	--radius-lg: 12px;
 	--radius-md: 8px;
 	--content-width: 720px;             /* prompt and output column */
-	--left-panel-width: clamp(320px, 26vw, 460px);
+	--right-panel-width: clamp(18px, 2.6vw, 48px);
+	--canvas-gutter: 48px;              /* space each side of the content column on wide windows */
+	/* The left panel takes the width the canvas does not need for the content
+	   column and its gutters, so the canvas never has wide empty margins.
+	   It stays between a comfortable 320px and 520px. */
+	--left-panel-width: clamp(320px, 100vw - var(--content-width) - 2 * var(--canvas-gutter) - var(--right-panel-width), 520px);
 	--bubble-width: 680px;              /* longest a prompt bubble gets */
 	--logo-width: clamp(80px, 7vw, 128px);
 
@@ -42,7 +47,7 @@ body {
 	font-family: "Geist", system-ui, sans-serif;
 	height: 100vh;
 	display: grid;
-	grid-template-columns: var(--left-panel-width) minmax(0, 1fr) clamp(18px, 2.6vw, 48px);
+	grid-template-columns: var(--left-panel-width) minmax(0, 1fr) var(--right-panel-width);
 }
 
 .left-panel,
