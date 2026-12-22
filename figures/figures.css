@@ -101,6 +101,35 @@ body {
 	height: auto;
 }
 
+/* Examples list in the left panel, inset to line up with the logo. */
+
+.examples {
+	padding: 0 12px 24px;
+}
+
+.example-list {
+	display: grid;
+	gap: 6px;
+	margin: 0;
+	padding: 0;
+	list-style: none;
+}
+
+.example {
+	display: block;
+	width: 100%;
+	padding: 10px 12px;
+	border: 1px solid transparent; /* reserves space for the active border */
+	border-radius: var(--radius-md);
+	background: rgb(255 255 255 / 55%);
+	color: var(--color-text);
+	font: inherit;
+	font-size: var(--font-size-small);
+	line-height: 1.4;
+	text-align: left;
+	cursor: pointer;
+}
+
 /* Prompt box with the send button overlaid in its bottom-right corner. */
 
 .prompt-form {
@@ -183,7 +212,8 @@ body {
 	margin-top: 20px;
 }
 
-.prologue-section h3 {
+/* Small uppercase heading over a group: prologue sections and the examples list. */
+.section-label {
 	margin: 0 0 8px;
 	font-size: var(--font-size-label);
 	font-weight: 600;
@@ -294,6 +324,21 @@ body {
 
 .send:disabled:hover {
 	background: none;
+}
+
+.example:hover {
+	background: var(--color-surface);
+}
+
+.example:focus-visible {
+	outline: 2px solid rgb(var(--accent-rgb) / 70%);
+	outline-offset: 1px;
+}
+
+/* The example whose saved answer is showing. */
+.example[aria-current="true"] {
+	border-color: rgb(var(--accent-rgb) / 70%);
+	background: var(--color-surface);
 }
 
 .output:empty {

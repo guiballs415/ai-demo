@@ -4,10 +4,15 @@ const ui = {
 	prompt: document.getElementById('prompt'),
 	send: document.querySelector('.prompt-form .send'),
 	output: document.getElementById('output'),
+	examples: document.querySelector('.examples'),
+	exampleList: document.querySelector('.example-list'),
 };
 
 /** Endpoint that answers a prompt. */
 const CHAT_URL = '/api/chat';
+
+/** Endpoint that lists saved examples; append /<id> for one example's answer. */
+const EXAMPLES_URL = '/api/examples';
 
 /** Values of the output's data-state attribute; figures.css styles each one. */
 const OUTPUT_STATE = { busy: 'busy', reply: 'reply', error: 'error', report: 'report' };
@@ -15,6 +20,7 @@ const OUTPUT_STATE = { busy: 'busy', reply: 'reply', error: 'error', report: 're
 /** Text the page shows in the output area. */
 const MESSAGES = {
 	thinking: 'Thinking…',
+	loadingExample: 'Loading example…',
 	unreachable: 'Error: could not reach the server.',
 	planOnly: 'This is the plan only. Analysis and figures are not produced yet.',
 };
@@ -141,7 +147,7 @@ const isObject = (item) => Boolean(item) && typeof item === 'object';
  * @param {...Node} content - section body.
  * @returns {HTMLElement}
  */
-const section = (heading, ...content) => el('section', 'prologue-section', null, el('h3', null, heading), ...content);
+const section = (heading, ...content) => el('section', 'prologue-section', null, el('h3', 'section-label', heading), ...content);
 
 /**
  * @param {string[]} steps - the agent's planned steps.
@@ -250,23 +256,25 @@ const showAnswer = (response, data) => {
 };
 
 /**
- * Sends the prompt and shows the answer. The send button stays disabled
- * meanwhile, so Enter and clicks cannot send a second request.
- * @param {SubmitEvent} event
+ * Whether a request is running. The disabled send button doubles as the flag,
+ * so Enter, clicks on send and clicks on examples all respect it.
+ * @returns {boolean}
+ */
+const isBusy = () => ui.send.disabled;
+
+/**
+ * Runs one request while showing a busy message, then shows the answer.
+ * @param {string} busyMessage - text shown while waiting.
+ * @param {() => Promise<Response>} request - starts the fetch.
  * @returns {Promise<void>}
  */
-const handleSubmit = async (event) => {
-	event.preventDefault();
-	if (ui.send.disabled) return;
-	const prompt = ui.prompt.value.trim();
-	if (!prompt) return;
-
+const runRequest = async (busyMessage, request) => {
 	ui.send.disabled = true;
-	setOutput(OUTPUT_STATE.busy, MESSAGES.thinking);
+	setOutput(OUTPUT_STATE.busy, busyMessage);
 	try {
 		let response;
 		try {
-			response = await postPrompt(prompt);
+			response = await request();
 		} catch {
 			setOutput(OUTPUT_STATE.error, MESSAGES.unreachable);
 			return;
@@ -277,6 +285,82 @@ const handleSubmit = async (event) => {
 	}
 };
 
+/**
+ * Sends the typed prompt to the agent.
+ * @param {SubmitEvent} event
+ * @returns {Promise<void>}
+ */
+const handleSubmit = async (event) => {
+	event.preventDefault();
+	if (isBusy()) return;
+	const prompt = ui.prompt.value.trim();
+	if (!prompt) return;
+	markActiveExample(null);
+	await runRequest(MESSAGES.thinking, () => postPrompt(prompt));
+};
+
+// ---------------------------------------------------------------------------
+// Saved examples: real answers captured earlier, replayed without calling the model
+// ---------------------------------------------------------------------------
+
+/**
+ * @param {{id: string, prompt: string}} example - an entry from the examples list.
+ * @returns {HTMLLIElement} a list item holding a button that loads the example.
+ */
+const renderExample = (example) => {
+	const button = el('button', 'example', example.prompt);
+	button.type = 'button';
+	button.dataset.exampleId = example.id;
+	return el('li', null, null, button);
+};
+
+/**
+ * Fills the examples list in the left panel. The list stays hidden when there
+ * are no examples or the server cannot list them: it is a convenience, not an error.
+ * @returns {Promise<void>}
+ */
+const loadExampleList = async () => {
+	let data;
+	try {
+		const response = await fetch(EXAMPLES_URL);
+		if (!response.ok) return;
+		data = await readJson(response);
+	} catch {
+		return;
+	}
+	const examples = itemsOf(data?.examples, (item) => isObject(item) && isString(item.id) && isString(item.prompt));
+	if (!examples.length) return;
+	ui.exampleList.replaceChildren(...examples.map(renderExample));
+	ui.examples.hidden = false;
+};
+
+/**
+ * Highlights the example whose answer is showing, or none.
+ * @param {HTMLButtonElement|null} active - the example button to mark, or null to clear.
+ * @returns {void}
+ */
+const markActiveExample = (active) => {
+	for (const button of ui.exampleList.querySelectorAll('.example')) {
+		if (button === active) button.setAttribute('aria-current', 'true');
+		else button.removeAttribute('aria-current');
+	}
+};
+
+/**
+ * Loads a clicked example: puts its prompt in the box and shows its saved answer.
+ * @param {MouseEvent} event - click anywhere in the examples list.
+ * @returns {void}
+ */
+const handleExampleClick = (event) => {
+	const button = event.target.closest('.example');
+	if (!button || isBusy()) return;
+	ui.prompt.value = button.textContent;
+	// Setting value fires no input event; send one so the send button and prompt height update.
+	ui.prompt.dispatchEvent(new Event('input'));
+	markActiveExample(button);
+	runRequest(MESSAGES.loadingExample, () => fetch(`${EXAMPLES_URL}/${encodeURIComponent(button.dataset.exampleId)}`));
+};
+
 // ---------------------------------------------------------------------------
 // Wiring
 // ---------------------------------------------------------------------------
@@ -284,7 +368,9 @@ const handleSubmit = async (event) => {
 ui.prompt.addEventListener('input', updateSendVisibility);
 ui.prompt.addEventListener('keydown', handlePromptKeydown);
 ui.form.addEventListener('submit', handleSubmit);
+ui.exampleList.addEventListener('click', handleExampleClick);
 updateSendVisibility();
+loadExampleList();
 
 if (!CSS.supports('field-sizing', 'content')) {
 	ui.prompt.addEventListener('input', fitPromptHeight);
