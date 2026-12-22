@@ -14,7 +14,8 @@
 	--color-panel: #B2D5BA;
 	--color-canvas: #EFF3CD;
 	--color-card: #f7f9ec;
-	--color-highlight: #DCECE0;         /* white at 55% over the panel green: example hover, prompt bar */
+	--color-highlight: #DCECE0;         /* white at 55% over the panel green: example hover */
+	--color-prompt-bar: #61ADA0;        /* the bottom prompt bar */
 	--border-strong: 1px solid rgb(var(--muted-rgb) / 60%);
 	--border-faint: 1px solid rgb(var(--muted-rgb) / 20%);
 
@@ -430,12 +431,12 @@ body {
 	flex-grow: 1;
 }
 
-/* Highlight color with the side panels' edge and shadow, the shadow cast upward. */
+/* The side panels' edge and shadow, the shadow cast upward. */
 .is-started > .prompt-bar {
 	padding-top: 16px;
 	padding-bottom: 16px;
 	border-top: var(--border-strong);
-	background: var(--color-highlight);
+	background: var(--color-prompt-bar);
 	box-shadow: 0 -2px 4px rgb(0 0 0 / 20%);
 }
 
