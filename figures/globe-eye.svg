@@ -138,8 +138,8 @@
     <!-- Sclera -->
     <circle cx="81" cy="87" r="63.75" fill="url(#scleraGrad)" stroke="#605063" stroke-opacity="0.7" stroke-width="5" />
     <!-- Iris -->
-    <ellipse cx="90.92" cy="96.87" rx="38.22" ry="39.82" transform="rotate(44.86, 90.92, 96.87)" fill="url(#irisGrad)" />
+    <ellipse cx="90.92" cy="96.87" rx="42.04" ry="43.80" transform="rotate(44.86, 90.92, 96.87)" fill="url(#irisGrad)" />
     <!-- Pupil -->
-    <ellipse cx="93.22" cy="99.16" rx="16.72" ry="17.42" transform="rotate(44.86, 93.22, 99.16)" fill="#111111" />
+    <ellipse cx="93.22" cy="99.16" rx="24.24" ry="25.26" transform="rotate(44.86, 93.22, 99.16)" fill="#111111" />
   </g>
 </svg>
