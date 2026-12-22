@@ -44,7 +44,6 @@ body {
 }
 
 .left-panel,
-.canvas,
 .right-panel {
 	overflow: auto;
 }
@@ -68,9 +67,22 @@ body {
 	border-left: var(--border-strong);
 }
 
+/* Canvas: the thread scrolls above a prompt box that stays put. Before the first
+   prompt both sit in the vertical middle (see .canvas.is-started under States). */
 .canvas {
-	padding: 24px;
+	display: flex;
+	flex-direction: column;
+	justify-content: center;
+	overflow: hidden;
 	background: var(--color-canvas);
+}
+
+.thread {
+	display: flex;
+	flex-direction: column;
+	gap: 32px;
+	padding: 24px 24px 20px;
+	overflow-y: auto;
 }
 
 /* ==========================================================================
@@ -119,7 +131,7 @@ body {
 	display: block;
 	width: 100%;
 	padding: 10px 12px;
-	border: 1px solid transparent; /* reserves space for the active border */
+	border: 0;
 	border-radius: var(--radius-md);
 	background: rgb(255 255 255 / 55%);
 	color: var(--color-text);
@@ -134,8 +146,10 @@ body {
 
 .prompt-form {
 	position: relative;
-	max-width: var(--content-width);
-	margin: 0 auto;
+	flex: none;
+	/* Width, not padding, keeps the gutter: the send button is positioned against the form's edges. */
+	width: min(var(--content-width), 100% - 48px);
+	margin: 0 auto 24px;
 }
 
 .prompt {
@@ -177,11 +191,58 @@ body {
 	cursor: pointer;
 }
 
+/* Welcome header, shown until the first prompt. */
+
+.welcome {
+	max-width: var(--content-width);
+	margin: 0 auto;
+	text-align: center;
+}
+
+.welcome-title {
+	margin: 0 0 8px;
+	font-size: 32px;
+	font-weight: 600;
+	line-height: 1.2;
+	color: var(--color-text);
+}
+
+.welcome-text {
+	margin: 0;
+	font-size: 18px;
+	line-height: 1.5;
+	color: var(--color-muted);
+}
+
+/* Exchange: the prompt in a bubble on the right, its answer below. */
+
+.exchange {
+	display: flex;
+	flex-direction: column;
+	gap: 12px;
+	width: 100%;
+	max-width: var(--content-width);
+	margin: 0 auto;
+	scroll-margin-top: 24px; /* matches the thread's top padding when scrolled into view */
+}
+
+.prompt-bubble {
+	align-self: flex-end;
+	max-width: 85%;
+	margin: 0;
+	padding: 10px 16px;
+	border-radius: 18px 18px 4px 18px; /* square corner points at the sender's side */
+	background: rgb(var(--accent-rgb) / 14%);
+	color: var(--color-text);
+	font-size: var(--font-size-body);
+	line-height: 1.5;
+	white-space: pre-wrap; /* keep the prompt's line breaks */
+	overflow-wrap: anywhere;
+}
+
 /* Output: a text reply, a status message or a report. */
 
 .output {
-	max-width: var(--content-width);
-	margin: 20px auto 0;
 	padding: 16px 20px;
 	border: 1px solid rgb(var(--muted-rgb) / 25%);
 	border-radius: var(--radius-lg);
@@ -335,14 +396,13 @@ body {
 	outline-offset: 1px;
 }
 
-/* The example whose saved answer is showing. */
-.example[aria-current="true"] {
-	border-color: rgb(var(--accent-rgb) / 70%);
-	background: var(--color-surface);
+/* After the first prompt the thread fills the canvas and the prompt box sits at the bottom. */
+.canvas.is-started {
+	justify-content: flex-start;
 }
 
-.output:empty {
-	display: none;
+.is-started > .thread {
+	flex-grow: 1;
 }
 
 .output[data-state="busy"] {

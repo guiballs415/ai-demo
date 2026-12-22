@@ -3,7 +3,9 @@ const ui = {
 	form: document.querySelector('.prompt-form'),
 	prompt: document.getElementById('prompt'),
 	send: document.querySelector('.prompt-form .send'),
-	output: document.getElementById('output'),
+	canvas: document.querySelector('.canvas'),
+	thread: document.querySelector('.thread'),
+	welcome: document.querySelector('.welcome'),
 	examples: document.querySelector('.examples'),
 	exampleList: document.querySelector('.example-list'),
 };
@@ -14,10 +16,13 @@ const CHAT_URL = '/api/chat';
 /** Endpoint that lists saved examples; append /<id> for one example's answer. */
 const EXAMPLES_URL = '/api/examples';
 
-/** Values of the output's data-state attribute; figures.css styles each one. */
+/** Class on the canvas once the first exchange exists: it moves the prompt to the bottom. */
+const STARTED_CLASS = 'is-started';
+
+/** Values of each output's data-state attribute; figures.css styles each one. */
 const OUTPUT_STATE = { busy: 'busy', reply: 'reply', error: 'error', report: 'report' };
 
-/** Text the page shows in the output area. */
+/** Text the page shows in an answer. */
 const MESSAGES = {
 	thinking: 'Thinking…',
 	loadingExample: 'Loading example…',
@@ -88,15 +93,16 @@ const fitPromptHeight = () => {
 // ---------------------------------------------------------------------------
 
 /**
- * Replaces the output with text or nodes and sets its state for styling.
+ * Replaces an exchange's output with text or nodes and sets its state for styling.
  * Strings become text nodes, never markup: replies are not trusted HTML.
+ * @param {HTMLElement} output - the exchange's output element.
  * @param {string} state - one of OUTPUT_STATE.
  * @param {string|Node} content - what to show.
  * @returns {void}
  */
-const setOutput = (state, content) => {
-	ui.output.replaceChildren(content);
-	ui.output.dataset.state = state;
+const setOutput = (output, state, content) => {
+	output.replaceChildren(content);
+	output.dataset.state = state;
 };
 
 /**
@@ -239,20 +245,66 @@ const readJson = async (response) => {
 
 /**
  * Shows the server's answer: a report, a text reply, or the best error message available.
+ * @param {HTMLElement} output - the exchange's output element.
  * @param {Response} response
  * @param {*} data - parsed body, or null.
  * @returns {void}
  */
-const showAnswer = (response, data) => {
+const showAnswer = (output, response, data) => {
 	if (response.ok && data?.type === 'report' && isObject(data.report?.prologue)) {
-		setOutput(OUTPUT_STATE.report, renderPrologue(data.report.prologue));
+		setOutput(output, OUTPUT_STATE.report, renderPrologue(data.report.prologue));
 	} else if (response.ok && isString(data?.text)) {
-		setOutput(OUTPUT_STATE.reply, data.text);
+		setOutput(output, OUTPUT_STATE.reply, data.text);
 	} else if (isString(data?.error)) {
-		setOutput(OUTPUT_STATE.error, `Error: ${data.error}`);
+		setOutput(output, OUTPUT_STATE.error, `Error: ${data.error}`);
 	} else {
-		setOutput(OUTPUT_STATE.error, `Error: the server answered with status ${response.status}.`);
+		setOutput(output, OUTPUT_STATE.error, `Error: the server answered with status ${response.status}.`);
 	}
+};
+
+// ---------------------------------------------------------------------------
+// Thread: each prompt and its answer, oldest first
+// ---------------------------------------------------------------------------
+
+/**
+ * Adds an exchange (the prompt in a bubble, its answer below) to the end of the thread.
+ * The first exchange hides the welcome header and moves the prompt box to the bottom.
+ * @param {string} prompt - the prompt as sent.
+ * @param {string} busyMessage - shown in the output until the answer arrives.
+ * @returns {HTMLElement} the output element for the answer.
+ */
+const startExchange = (prompt, busyMessage) => {
+	const output = el('div', 'output');
+	// Fill the output before scrolling to it, so the scroll accounts for its full height.
+	setOutput(output, OUTPUT_STATE.busy, busyMessage);
+	const exchange = el('section', 'exchange', null, el('p', 'prompt-bubble', prompt), output);
+	ui.welcome.hidden = true;
+	ui.canvas.classList.add(STARTED_CLASS);
+	ui.thread.append(exchange);
+	revealExchange(output);
+	return output;
+};
+
+/**
+ * Scrolls the thread so an exchange's prompt is at the top and its answer reads from the start.
+ * Called again once the answer arrives: while it is only a busy message the
+ * thread may be too short to scroll that far.
+ * @param {HTMLElement} output - the exchange's output element.
+ * @returns {void}
+ */
+const revealExchange = (output) => {
+	output.parentElement.scrollIntoView({ block: 'start' });
+};
+
+/**
+ * Replaces the prompt box's text, firing input so the send button and height update
+ * (setting value alone fires no event).
+ * @param {string} value - new prompt text.
+ * @returns {void}
+ */
+const setPromptText = (value) => {
+	ui.prompt.value = value;
+	ui.prompt.dispatchEvent(new Event('input'));
 };
 
 /**
@@ -263,30 +315,32 @@ const showAnswer = (response, data) => {
 const isBusy = () => ui.send.disabled;
 
 /**
- * Runs one request while showing a busy message, then shows the answer.
+ * Adds an exchange for the prompt and fills it with the answer to one request.
+ * @param {string} prompt - text shown in the prompt bubble.
  * @param {string} busyMessage - text shown while waiting.
  * @param {() => Promise<Response>} request - starts the fetch.
  * @returns {Promise<void>}
  */
-const runRequest = async (busyMessage, request) => {
+const runRequest = async (prompt, busyMessage, request) => {
+	const output = startExchange(prompt, busyMessage);
 	ui.send.disabled = true;
-	setOutput(OUTPUT_STATE.busy, busyMessage);
 	try {
 		let response;
 		try {
 			response = await request();
 		} catch {
-			setOutput(OUTPUT_STATE.error, MESSAGES.unreachable);
+			setOutput(output, OUTPUT_STATE.error, MESSAGES.unreachable);
 			return;
 		}
-		showAnswer(response, await readJson(response));
+		showAnswer(output, response, await readJson(response));
 	} finally {
 		ui.send.disabled = false;
+		revealExchange(output);
 	}
 };
 
 /**
- * Sends the typed prompt to the agent.
+ * Sends the typed prompt to the agent and clears the box: the prompt now shows in its bubble.
  * @param {SubmitEvent} event
  * @returns {Promise<void>}
  */
@@ -295,8 +349,8 @@ const handleSubmit = async (event) => {
 	if (isBusy()) return;
 	const prompt = ui.prompt.value.trim();
 	if (!prompt) return;
-	markActiveExample(null);
-	await runRequest(MESSAGES.thinking, () => postPrompt(prompt));
+	setPromptText('');
+	await runRequest(prompt, MESSAGES.thinking, () => postPrompt(prompt));
 };
 
 // ---------------------------------------------------------------------------
@@ -335,30 +389,16 @@ const loadExampleList = async () => {
 };
 
 /**
- * Highlights the example whose answer is showing, or none.
- * @param {HTMLButtonElement|null} active - the example button to mark, or null to clear.
- * @returns {void}
- */
-const markActiveExample = (active) => {
-	for (const button of ui.exampleList.querySelectorAll('.example')) {
-		if (button === active) button.setAttribute('aria-current', 'true');
-		else button.removeAttribute('aria-current');
-	}
-};
-
-/**
- * Loads a clicked example: puts its prompt in the box and shows its saved answer.
+ * Adds a clicked example to the thread with its saved answer. The prompt box is
+ * left alone so a half-typed prompt survives.
  * @param {MouseEvent} event - click anywhere in the examples list.
  * @returns {void}
  */
 const handleExampleClick = (event) => {
 	const button = event.target.closest('.example');
 	if (!button || isBusy()) return;
-	ui.prompt.value = button.textContent;
-	// Setting value fires no input event; send one so the send button and prompt height update.
-	ui.prompt.dispatchEvent(new Event('input'));
-	markActiveExample(button);
-	runRequest(MESSAGES.loadingExample, () => fetch(`${EXAMPLES_URL}/${encodeURIComponent(button.dataset.exampleId)}`));
+	runRequest(button.textContent, MESSAGES.loadingExample,
+		() => fetch(`${EXAMPLES_URL}/${encodeURIComponent(button.dataset.exampleId)}`));
 };
 
 // ---------------------------------------------------------------------------
