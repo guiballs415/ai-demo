@@ -186,6 +186,22 @@ body {
 	cursor: pointer;
 }
 
+/* Icon button: a borderless square showing only an icon (send, New conversation). */
+
+.icon-button {
+	display: grid;
+	place-items: center;
+	flex: none;
+	width: 32px;
+	height: 32px;
+	padding: 0;
+	border: 0;
+	border-radius: var(--radius-md);
+	background: none;
+	color: var(--color-accent);
+	cursor: pointer;
+}
+
 /* Prompt bar: holds the prompt box. Invisible before the first prompt; a
    frosted bar along the bottom of the canvas after it (see .is-started .prompt-bar).
    Sticky rather than fixed: it keeps its own space at the end of the thread, so
@@ -231,20 +247,13 @@ body {
 	resize: none;
 }
 
+/* Send: an icon button overlaid in the prompt box's bottom-right corner. */
 .send {
 	position: absolute;
 	right: 8px;
 	bottom: 8px;
-	display: grid;
-	place-items: center;
 	width: 34px;
 	height: 34px;
-	padding: 0;
-	border: 0;
-	border-radius: var(--radius-md);
-	background: none;
-	color: var(--color-accent);
-	cursor: pointer;
 }
 
 /* Welcome header, shown until the first prompt. */
@@ -293,22 +302,6 @@ body {
 	line-height: 1.5;
 	white-space: pre-wrap; /* keep the prompt's line breaks */
 	overflow-wrap: anywhere;
-}
-
-/* Icon button in a side panel, such as New conversation. */
-
-.icon-button {
-	display: grid;
-	place-items: center;
-	flex: none;
-	width: 32px;
-	height: 32px;
-	padding: 0;
-	border: 0;
-	border-radius: var(--radius-md);
-	background: none;
-	color: var(--color-accent);
-	cursor: pointer;
 }
 
 /* Output: a text reply, a status message or a report. */
@@ -439,43 +432,29 @@ body {
 	padding: 11px 49px 11px 15px; /* 1px less, so the thicker border does not shift the text */
 }
 
-/* .send sets display, which would otherwise override the hidden attribute. */
-.send[hidden] {
-	display: none;
-}
-
-.send:hover,
-.send:focus-visible,
-.icon-button:hover,
-.icon-button:focus-visible {
-	background: rgb(var(--accent-rgb) / 12%);
-}
-
-.icon-button:focus-visible {
-	outline: 2px solid rgb(var(--accent-rgb) / 70%);
-	outline-offset: 1px;
-}
-
 /* .icon-button sets display, which would otherwise override the hidden attribute. */
 .icon-button[hidden] {
 	display: none;
 }
 
+.icon-button:hover,
+.icon-button:focus-visible {
+	background: rgb(var(--accent-rgb) / 12%);
+}
+
+/* Only New conversation has a custom ring; the send button keeps the browser's. */
+.new-conversation:focus-visible {
+	outline: 2px solid rgb(var(--accent-rgb) / 70%);
+	outline-offset: 1px;
+}
+
+/* Disabled while a request runs. */
 .icon-button:disabled {
 	opacity: 0.4;
 	cursor: wait;
 }
 
 .icon-button:disabled:hover {
-	background: none;
-}
-
-.send:disabled {
-	opacity: 0.4;
-	cursor: wait;
-}
-
-.send:disabled:hover {
 	background: none;
 }
 
