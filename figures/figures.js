@@ -14,6 +14,13 @@ const ui = {
 /** Endpoint that answers a prompt. */
 const CHAT_URL = '/api/chat';
 
+/** Header that carries the access code, and the status the server answers when it is missing or wrong. */
+const ACCESS_CODE_HEADER = 'X-Access-Code';
+const ACCESS_DENIED_STATUS = 401;
+
+/** Where the browser remembers the access code, so it is asked for only once. */
+const ACCESS_CODE_KEY = 'figures.accessCode';
+
 /** Endpoint that lists saved examples; append /<id> for one example's answer. */
 const EXAMPLES_URL = '/api/examples';
 
@@ -31,6 +38,8 @@ const MESSAGES = {
 	serverError: (error) => `Error: ${error}`,
 	badStatus: (status) => `Error: the server answered with status ${status}.`,
 	planOnly: 'This is the plan only. Analysis and figures are not produced yet.',
+	askAccessCode: 'Enter the access code to send prompts:',
+	retryAccessCode: 'That access code did not work. Enter the access code:',
 };
 
 /** Matches any letter or digit in any script: the prompt needs one before it can be sent. */
@@ -230,16 +239,48 @@ const renderPrologue = (prologue) => {
 // ---------------------------------------------------------------------------
 
 /**
- * Posts the prompt to the server.
+ * Reads or saves the remembered access code. Storage can be unavailable (for
+ * example in some private windows); the code is then asked for each time.
+ * @param {string} [code] - when given, the code to save.
+ * @returns {string} the remembered code, or ''.
+ */
+const accessCode = (code) => {
+	try {
+		if (code !== undefined) localStorage.setItem(ACCESS_CODE_KEY, code);
+		return localStorage.getItem(ACCESS_CODE_KEY) ?? '';
+	} catch {
+		return code ?? '';
+	}
+};
+
+/**
+ * Posts the prompt once, with the access code if there is one.
+ * @param {string} prompt - trimmed prompt text.
+ * @param {string} code - access code, or ''.
+ * @returns {Promise<Response>}
+ * @throws {TypeError} when the server cannot be reached.
+ */
+const sendPrompt = (prompt, code) => fetch(CHAT_URL, {
+	method: 'POST',
+	headers: { 'Content-Type': 'application/json', ...(code && { [ACCESS_CODE_HEADER]: code }) },
+	body: JSON.stringify({ prompt }),
+});
+
+/**
+ * Posts the prompt to the server. If the server needs an access code, asks for
+ * one and sends the prompt again; cancelling leaves the server's message as the answer.
  * @param {string} prompt - trimmed prompt text.
  * @returns {Promise<Response>}
  * @throws {TypeError} when the server cannot be reached.
  */
-const postPrompt = (prompt) => fetch(CHAT_URL, {
-	method: 'POST',
-	headers: { 'Content-Type': 'application/json' },
-	body: JSON.stringify({ prompt }),
-});
+const postPrompt = async (prompt) => {
+	const saved = accessCode();
+	const response = await sendPrompt(prompt, saved);
+	if (response.status !== ACCESS_DENIED_STATUS) return response;
+	const entered = window.prompt(saved ? MESSAGES.retryAccessCode : MESSAGES.askAccessCode)?.trim();
+	if (!entered) return response;
+	return sendPrompt(prompt, accessCode(entered));
+};
 
 /**
  * Reads a JSON body, tolerating responses that are not JSON (for example a proxy error page).

@@ -4,8 +4,10 @@ The OpenAI API key stays on this server. This server never runs code that an AI
 generates; code execution belongs in a separate, isolated service.
 
 Set FIGURES_FAKE_AGENT=1 to answer with canned results instead of calling OpenAI.
+Set FIGURES_ACCESS_CODE to require that code (in the X-Access-Code header) on /api/chat.
 """
 
+import hmac
 import json
 import logging
 import os
@@ -15,6 +17,9 @@ from pathlib import Path
 from fastapi import FastAPI, Request
 from fastapi.responses import JSONResponse, PlainTextResponse, RedirectResponse
 from fastapi.staticfiles import StaticFiles
+from limits import parse
+from limits.storage import MemoryStorage
+from limits.strategies import MovingWindowRateLimiter
 from openai import AsyncOpenAI
 from slowapi import Limiter
 from slowapi.errors import RateLimitExceeded
@@ -30,8 +35,14 @@ logger = logging.getLogger("figures")
 
 MAX_PROMPT_CHARS = 2000
 MAX_BODY_BYTES = 10 * 1024
-API_RATE_LIMIT = "10/minute"
+# Per visitor IP, on /api/chat. Requests with a wrong access code count too,
+# which also slows anyone guessing the code.
+API_RATE_LIMIT = "10/minute;100/day"
+# Across all visitors: prompts that passed the access code and may reach OpenAI.
+TOTAL_DAILY_LIMIT = parse("500/day")
 AI_FAILED = {"error": "The AI service failed. Try again."}
+DAILY_LIMIT_REACHED = {"error": "Figures has reached its limit for today. Try again tomorrow."}
+ACCESS_CODE_HEADER = "X-Access-Code"
 
 FIGURES_DIR = Path(__file__).resolve().parent.parent / "figures"
 
@@ -59,6 +70,10 @@ else:
     OPENAI_MODEL = _env["OPENAI_MODEL"]
     client = AsyncOpenAI(api_key=_env["OPENAI_API_KEY"], timeout=60.0)
     del _env
+
+ACCESS_CODE = os.environ.get("FIGURES_ACCESS_CODE", "").strip()
+if not ACCESS_CODE and not FAKE_AGENT:
+    logger.warning("FIGURES_ACCESS_CODE is not set: anyone can send prompts to OpenAI.")
 
 if not (FIGURES_DIR / "index.html").is_file():
     sys.exit(f"Cannot find the web page at {FIGURES_DIR / 'index.html'}.")
@@ -136,6 +151,22 @@ class BodySizeLimitMiddleware:
 limiter = Limiter(key_func=get_remote_address)
 api_limit = limiter.shared_limit(API_RATE_LIMIT, scope="api")
 
+# Kept in memory like the limiter above, so a restart or redeploy resets it.
+# The OpenAI project's budget is the hard cap; this keeps one bad day small.
+total_limiter = MovingWindowRateLimiter(MemoryStorage())
+
+
+def access_denied(request: Request):
+    """A 401 response when an access code is required and the request lacks the right one, else None."""
+    if not ACCESS_CODE:
+        return None
+    given = request.headers.get(ACCESS_CODE_HEADER, "").strip()
+    if not given:
+        return JSONResponse({"error": "Enter the access code to send prompts."}, status_code=401)
+    if not hmac.compare_digest(given.encode(), ACCESS_CODE.encode()):
+        return JSONResponse({"error": "That access code is not right."}, status_code=401)
+    return None
+
 app = FastAPI(docs_url=None, redoc_url=None, openapi_url=None)
 app.state.limiter = limiter
 app.add_middleware(BodySizeLimitMiddleware, max_bytes=MAX_BODY_BYTES)
@@ -143,16 +174,22 @@ app.add_middleware(BodySizeLimitMiddleware, max_bytes=MAX_BODY_BYTES)
 
 @app.exception_handler(RateLimitExceeded)
 async def rate_limit_exceeded(request: Request, exc: RateLimitExceeded):
+    window = exc.limit.limit.get_expiry()
+    wait = "a minute" if window <= 60 else "until tomorrow"
     return JSONResponse(
-        {"error": "Too many requests. Wait a minute and try again."},
+        {"error": f"Too many requests. Wait {wait} and try again."},
         status_code=429,
-        headers={"Retry-After": "60"},
+        headers={"Retry-After": str(min(window, 3600))},
     )
 
 
 @app.post("/api/chat")
 @api_limit
 async def chat(request: Request):
+    denied = access_denied(request)
+    if denied:
+        return denied
+
     try:
         data = await request.json()
     except ValueError:
@@ -165,6 +202,10 @@ async def chat(request: Request):
     prompt = prompt.strip()[:MAX_PROMPT_CHARS]
     if not prompt:
         return JSONResponse({"error": "The prompt is empty."}, status_code=400)
+
+    if not total_limiter.hit(TOTAL_DAILY_LIMIT, "chat"):
+        logger.warning("Total daily limit reached: refusing prompts until it resets.")
+        return JSONResponse(DAILY_LIMIT_REACHED, status_code=429, headers={"Retry-After": "3600"})
 
     if FAKE_AGENT:
         return to_response(fake_intake(prompt))

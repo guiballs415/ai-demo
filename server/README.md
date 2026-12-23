@@ -81,3 +81,14 @@ for later stages.
 Set `OPENAI_API_KEY` and `OPENAI_MODEL` in Render's **Environment** tab, never in the repo.
 Also set `PYTHON_VERSION` there (for example `3.13`): with Root Directory empty, Render
 looks for `.python-version` at the repo root, not in `server/`.
+
+## Limits against spam and cost
+
+- **Access code:** when `FIGURES_ACCESS_CODE` is set, `/api/chat` answers 401 unless the
+  request's `X-Access-Code` header matches it. The page asks for the code on the first
+  401 and remembers it in the browser. Examples and the page itself stay open.
+  Leave it unset locally; the server logs a warning if it is unset in live mode.
+- **Rate limits on `/api/chat`:** 10 a minute and 100 a day per visitor IP, and 500 a day
+  across everyone. They are kept in memory, so a restart or redeploy resets them.
+- **Output cap:** each OpenAI call is limited to `MAX_OUTPUT_TOKENS` in [intake.py](intake.py).
+- The OpenAI project's monthly budget is the only hard cap.

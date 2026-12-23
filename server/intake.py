@@ -13,6 +13,10 @@ from report import Intake
 PROMPT_PATH = Path(__file__).resolve().parent / "prompts" / "intake.md"
 INTAKE_INSTRUCTIONS = PROMPT_PATH.read_text(encoding="utf-8")
 
+# Ceiling on what one call can cost. It counts reasoning tokens too. The saved
+# examples used 600-1,200, so this leaves room without allowing a runaway answer.
+MAX_OUTPUT_TOKENS = 4000
+
 
 class IntakeFailed(Exception):
     """The model refused or returned nothing parseable."""
@@ -30,6 +34,7 @@ async def request_intake(client: AsyncOpenAI, model: str, prompt: str, instructi
         instructions=instructions_text,
         input=prompt,
         text_format=Intake,
+        max_output_tokens=MAX_OUTPUT_TOKENS,
     )
     if response.output_parsed is None:
         raise IntakeFailed("no parsed output")
