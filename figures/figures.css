@@ -9,6 +9,7 @@
 	--muted-rgb: 96 80 99;              /* plum: borders, labels, secondary text */
 	--color-accent: rgb(var(--accent-rgb));
 	--color-muted: rgb(var(--muted-rgb));
+	--color-brand: #17402A;             /* darkest green of the logo's globe: the Figures title */
 	--color-text: #2b2530;
 	--color-surface: #ffffff;
 	--color-panel: #B2D5BA;
@@ -144,7 +145,7 @@ body {
 	font-size: clamp(24px, 2vw, 36px);
 	font-weight: 600;
 	line-height: 1;
-	color: var(--color-accent); /* same as report titles */
+	color: var(--color-brand);
 }
 
 .logo {
