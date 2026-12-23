@@ -6,6 +6,7 @@ const ui = {
 	canvas: document.querySelector('.canvas'),
 	exchanges: document.querySelector('.exchanges'),
 	welcome: document.querySelector('.welcome'),
+	newConversation: document.querySelector('.new-conversation'),
 	examples: document.querySelector('.examples'),
 	exampleList: document.querySelector('.example-list'),
 };
@@ -279,6 +280,7 @@ const startExchange = (prompt, busyMessage) => {
 	setOutput(output, OUTPUT_STATE.busy, busyMessage);
 	const exchange = el('section', 'exchange', null, el('p', 'prompt-bubble', prompt), output);
 	ui.welcome.hidden = true;
+	ui.newConversation.hidden = false;
 	ui.canvas.classList.add(STARTED_CLASS);
 	ui.exchanges.append(exchange);
 	revealExchange(output);
@@ -323,7 +325,7 @@ const isBusy = () => ui.send.disabled;
  */
 const runRequest = async (prompt, busyMessage, request) => {
 	const output = startExchange(prompt, busyMessage);
-	ui.send.disabled = true;
+	setBusy(true);
 	try {
 		let response;
 		try {
@@ -334,9 +336,36 @@ const runRequest = async (prompt, busyMessage, request) => {
 		}
 		showAnswer(output, response, await readJson(response));
 	} finally {
-		ui.send.disabled = false;
+		setBusy(false);
 		revealExchange(output);
 	}
+};
+
+/**
+ * Marks a request as running or finished. Both buttons are disabled meanwhile:
+ * a second request would race the first, and clearing the thread would orphan its answer.
+ * @param {boolean} busy - whether a request is running.
+ * @returns {void}
+ */
+const setBusy = (busy) => {
+	ui.send.disabled = busy;
+	ui.newConversation.disabled = busy;
+};
+
+/**
+ * Starts over: clears the thread, brings back the welcome header and the centered
+ * prompt box, and empties the prompt box with the cursor in it.
+ * @returns {void}
+ */
+const handleNewConversation = () => {
+	if (isBusy()) return;
+	ui.exchanges.replaceChildren();
+	ui.welcome.hidden = false;
+	ui.canvas.classList.remove(STARTED_CLASS);
+	// Hiding the button drops its focus, so move focus to where the user will type next.
+	ui.newConversation.hidden = true;
+	setPromptText('');
+	ui.prompt.focus();
 };
 
 /**
@@ -409,6 +438,7 @@ ui.prompt.addEventListener('input', updateSendVisibility);
 ui.prompt.addEventListener('keydown', handlePromptKeydown);
 ui.form.addEventListener('submit', handleSubmit);
 ui.exampleList.addEventListener('click', handleExampleClick);
+ui.newConversation.addEventListener('click', handleNewConversation);
 updateSendVisibility();
 loadExampleList();
 

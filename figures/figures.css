@@ -22,7 +22,7 @@
 	--radius-lg: 12px;
 	--radius-md: 8px;
 	--content-width: 720px;             /* prompt and output column */
-	--right-panel-width: clamp(18px, 2.6vw, 48px);
+	--right-panel-width: clamp(40px, 2.6vw, 48px); /* at least room for the 32px New conversation button */
 	--canvas-gutter: 48px;              /* space each side of the content column on wide windows */
 	/* The left panel takes the width the canvas does not need for the content
 	   column and its gutters, so the canvas never has wide empty margins.
@@ -82,6 +82,10 @@ body {
 }
 
 .right-panel {
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	padding-top: 8px; /* level with the top of the logo */
 	border-left: var(--border-strong);
 }
 
@@ -290,6 +294,22 @@ body {
 	overflow-wrap: anywhere;
 }
 
+/* Icon button in a side panel, such as New conversation. */
+
+.icon-button {
+	display: grid;
+	place-items: center;
+	flex: none;
+	width: 32px;
+	height: 32px;
+	padding: 0;
+	border: 0;
+	border-radius: var(--radius-md);
+	background: none;
+	color: var(--color-accent);
+	cursor: pointer;
+}
+
 /* Output: a text reply, a status message or a report. */
 
 .output {
@@ -424,8 +444,29 @@ body {
 }
 
 .send:hover,
-.send:focus-visible {
+.send:focus-visible,
+.icon-button:hover,
+.icon-button:focus-visible {
 	background: rgb(var(--accent-rgb) / 12%);
+}
+
+.icon-button:focus-visible {
+	outline: 2px solid rgb(var(--accent-rgb) / 70%);
+	outline-offset: 1px;
+}
+
+/* .icon-button sets display, which would otherwise override the hidden attribute. */
+.icon-button[hidden] {
+	display: none;
+}
+
+.icon-button:disabled {
+	opacity: 0.4;
+	cursor: wait;
+}
+
+.icon-button:disabled:hover {
+	background: none;
 }
 
 .send:disabled {
