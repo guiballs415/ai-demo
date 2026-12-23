@@ -292,7 +292,8 @@ body {
 }
 
 .prompt-bubble {
-	margin: 0; /* stretches to the exchange's width, like the answer card */
+	align-self: flex-start; /* as wide as its text, up to the exchange's width */
+	margin: 0;
 	padding: 10px 16px;
 	border-radius: 18px;
 	background: var(--tint-accent);
