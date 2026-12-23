@@ -528,6 +528,15 @@ const closeDrawer = () => {
 };
 
 /**
+ * Closes the open drawer on Escape.
+ * @param {KeyboardEvent} event - keydown anywhere on the page.
+ * @returns {void}
+ */
+const handleDrawerKeydown = (event) => {
+	if (event.key === 'Escape' && document.body.classList.contains(DRAWER_OPEN_CLASS)) closeDrawer();
+};
+
+/**
  * Closes the drawer when the window widens past the breakpoint, where the left
  * panel is a column again and an inert canvas would block the page.
  * @returns {void}
@@ -563,6 +572,7 @@ ui.newConversation.addEventListener('click', handleNewConversation);
 ui.menu.addEventListener('click', openDrawer);
 ui.drawerClose.addEventListener('click', closeDrawer);
 ui.backdrop.addEventListener('click', closeDrawer);
+document.addEventListener('keydown', handleDrawerKeydown);
 narrowScreen.addEventListener('change', handleScreenChange);
 updateSendVisibility();
 loadExampleList();
