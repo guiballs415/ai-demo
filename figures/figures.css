@@ -19,11 +19,16 @@
 	--prompt-bar-rgb: 36 143 141;       /* #248F8D: the bottom prompt bar */
 	--border-strong: 1px solid rgb(var(--muted-rgb) / 60%);
 	--border-faint: 1px solid rgb(var(--muted-rgb) / 20%);
+	--focus-ring: 2px solid rgb(var(--accent-rgb) / 70%);
+	--tint-accent: rgb(var(--accent-rgb) / 14%);   /* pale green fill: prompt bubble, figure pill */
+	--tint-hover: rgb(var(--accent-rgb) / 12%);    /* icon button under the pointer */
+	--shadow-color: rgb(0 0 0 / 20%);
 
 	--radius-lg: 12px;
 	--radius-md: 8px;
 	--content-width: 720px;             /* prompt and output column */
 	--right-panel-width: clamp(40px, 2.6vw, 48px); /* at least room for the 32px New conversation button */
+	--thread-padding: 24px;             /* space around the thread's content inside the canvas */
 	--canvas-gutter: 48px;              /* space each side of the content column on wide windows */
 	/* The left panel takes the width the canvas does not need for the content
 	   column and its gutters, so the canvas never has wide empty margins.
@@ -52,18 +57,16 @@ body {
 	grid-template-columns: var(--left-panel-width) minmax(0, 1fr) var(--right-panel-width);
 }
 
-.left-panel,
-.right-panel {
-	overflow: auto;
-}
-
 /* Panels sit above the canvas so their shadows fall on it.
    4px blur + 2px spread fades from 20% at the panel edge to 0 at 4px. */
 .left-panel,
 .right-panel {
 	position: relative;
 	z-index: 1;
-	box-shadow: 0 0 4px 2px rgb(0 0 0 / 20%);
+	display: flex;
+	flex-direction: column;
+	overflow: auto;
+	box-shadow: 0 0 4px 2px var(--shadow-color);
 	background: var(--color-panel);
 }
 
@@ -71,8 +74,6 @@ body {
    share any spare height and shrink to nothing when the content is taller, so
    the panel still scrolls from the top (centering would cut the top off). */
 .left-panel {
-	display: flex;
-	flex-direction: column;
 	border-right: var(--border-strong);
 }
 
@@ -83,15 +84,13 @@ body {
 }
 
 .right-panel {
-	display: flex;
-	flex-direction: column;
 	align-items: center;
 	padding-top: 28px; /* above the New conversation button */
 	border-left: var(--border-strong);
 }
 
 /* Canvas: the thread scrolls above a prompt box that stays put. Before the first
-   prompt both sit in the vertical middle (see .canvas.is-started under States). */
+   prompt both sit in the vertical middle (see .is-started under States). */
 .canvas {
 	display: flex;
 	flex-direction: column;
@@ -106,7 +105,7 @@ body {
 	display: flex;
 	flex-direction: column;
 	gap: 20px;
-	padding: 24px 24px 0;
+	padding: var(--thread-padding) var(--thread-padding) 0;
 	overflow-y: auto;
 }
 
@@ -211,8 +210,8 @@ body {
 	position: sticky;
 	bottom: 0;
 	flex: none;
-	margin: 0 -24px; /* spans the thread's side padding: the full canvas width */
-	padding-bottom: 24px;
+	margin: 0 calc(-1 * var(--thread-padding)); /* spans the thread's side padding: the full canvas width */
+	padding-bottom: var(--thread-padding);
 }
 
 /* Prompt box with the send button overlaid in its bottom-right corner. */
@@ -220,7 +219,7 @@ body {
 .prompt-form {
 	position: relative;
 	/* Width, not padding, keeps the gutter: the send button is positioned against the form's edges. */
-	width: min(var(--content-width), 100% - 48px);
+	width: min(var(--content-width), 100% - 2 * var(--thread-padding));
 	margin: 0 auto;
 }
 
@@ -289,14 +288,14 @@ body {
 	width: 100%;
 	max-width: var(--content-width);
 	margin: 0 auto;
-	scroll-margin-top: 24px; /* matches the thread's top padding when scrolled into view */
+	scroll-margin-top: var(--thread-padding); /* matches the thread's top padding when scrolled into view */
 }
 
 .prompt-bubble {
 	margin: 0; /* stretches to the exchange's width, like the answer card */
 	padding: 10px 16px;
 	border-radius: 18px;
-	background: rgb(var(--accent-rgb) / 14%);
+	background: var(--tint-accent);
 	color: var(--color-text);
 	font-size: var(--font-size-body);
 	line-height: 1.5;
@@ -379,7 +378,7 @@ body {
 	min-width: 64px;
 	padding: 2px 8px;
 	border-radius: 999px; /* pill */
-	background: rgb(var(--accent-rgb) / 14%);
+	background: var(--tint-accent);
 	color: var(--color-accent);
 	font-size: var(--font-size-label);
 	font-weight: 600;
@@ -428,7 +427,7 @@ body {
 
 .prompt:focus {
 	outline: none;
-	border: 2px solid rgb(var(--accent-rgb) / 70%);
+	border: var(--focus-ring);
 	padding: 11px 49px 11px 15px; /* 1px less, so the thicker border does not shift the text */
 }
 
@@ -439,12 +438,12 @@ body {
 
 .icon-button:hover,
 .icon-button:focus-visible {
-	background: rgb(var(--accent-rgb) / 12%);
+	background: var(--tint-hover);
 }
 
 /* Only New conversation has a custom ring; the send button keeps the browser's. */
 .new-conversation:focus-visible {
-	outline: 2px solid rgb(var(--accent-rgb) / 70%);
+	outline: var(--focus-ring);
 	outline-offset: 1px;
 }
 
@@ -464,16 +463,16 @@ body {
 }
 
 .example:focus-visible {
-	outline: 2px solid rgb(var(--accent-rgb) / 70%);
+	outline: var(--focus-ring);
 	outline-offset: -2px; /* inside the button, so the rules stay visible */
 }
 
 /* After the first prompt the thread fills the canvas and the prompt box sits at the bottom. */
-.canvas.is-started {
+.is-started {
 	justify-content: flex-start;
 }
 
-.is-started > .thread {
+.is-started .thread {
 	flex-grow: 1;
 }
 
@@ -491,7 +490,7 @@ body {
 	background: rgb(var(--prompt-bar-rgb) / 40%);
 	-webkit-backdrop-filter: blur(12px); /* Safari before 18 */
 	backdrop-filter: blur(12px);
-	box-shadow: 0 -2px 4px rgb(0 0 0 / 20%);
+	box-shadow: 0 -2px 4px var(--shadow-color);
 }
 
 /* Without blur, see-through text behind the bar would be hard to read. */
