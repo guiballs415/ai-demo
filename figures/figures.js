@@ -379,12 +379,14 @@ const setPromptText = (value) => {
 const isBusy = () => ui.send.disabled;
 
 /**
- * Marks a request as running or finished. Both buttons are disabled meanwhile:
- * a second request would race the first, and clearing the thread would orphan its answer.
+ * Marks a request as running or finished. Meanwhile the prompt box is read-only
+ * and both buttons are disabled: a second request would race the first, and
+ * clearing the thread would orphan its answer.
  * @param {boolean} busy - whether a request is running.
  * @returns {void}
  */
 const setBusy = (busy) => {
+	ui.prompt.readOnly = busy;
 	ui.send.disabled = busy;
 	ui.newConversation.disabled = busy;
 };
