@@ -86,7 +86,7 @@ body {
 	display: flex;
 	flex-direction: column;
 	align-items: center;
-	padding-top: 32px; /* above the New conversation button */
+	padding-top: 28px; /* above the New conversation button */
 	border-left: var(--border-strong);
 }
 
