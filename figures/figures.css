@@ -9,7 +9,7 @@
 	--muted-rgb: 96 80 99;              /* plum: borders, labels, secondary text */
 	--color-accent: rgb(var(--accent-rgb));
 	--color-muted: rgb(var(--muted-rgb));
-	--color-brand: #17402A;             /* darkest green of the logo's globe: the Figures title */
+	--color-brand: #22563A;             /* between the logo globe's mid and darkest greens: the Figures title */
 	--color-text: #2b2530;
 	--color-surface: #ffffff;
 	--color-panel: #B2D5BA;
