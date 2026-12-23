@@ -53,6 +53,7 @@ body {
 	margin: 0;
 	font-family: "Geist", system-ui, sans-serif;
 	height: 100vh;
+	height: 100dvh; /* phones: excludes the browser's address bar, which 100vh does not */
 	display: grid;
 	grid-template-columns: var(--left-panel-width) minmax(0, 1fr) var(--right-panel-width);
 }
@@ -437,7 +438,6 @@ body {
 	display: none;
 }
 
-.icon-button:hover,
 .icon-button:focus-visible {
 	background: var(--tint-hover);
 }
@@ -458,9 +458,16 @@ body {
 	background: none;
 }
 
-/* The fill appears only under the pointer. */
-.example:hover {
-	background: var(--color-highlight);
+/* Only with a real pointer: after a tap, touch screens keep :hover until the next tap elsewhere. */
+@media (hover: hover) {
+	.icon-button:hover {
+		background: var(--tint-hover);
+	}
+
+	/* The fill appears only under the pointer. */
+	.example:hover {
+		background: var(--color-highlight);
+	}
 }
 
 .example:focus-visible {
@@ -515,4 +522,105 @@ body {
 /* The report is built from elements, so source line breaks must not show. */
 .output[data-state="report"] {
 	white-space: normal;
+}
+
+/* ==========================================================================
+   Small screens (phones, narrow windows)
+   The canvas takes the full width. The right panel becomes a top bar with a
+   menu button, and the left panel becomes a drawer that slides in over the
+   canvas. The 800px breakpoint is repeated in figures.js (narrowScreen).
+   ========================================================================== */
+
+/* Menu button, drawer close button and top-bar title exist only on small screens. */
+@media (width > 800px) {
+	.mobile-only,
+	.backdrop {
+		display: none;
+	}
+}
+
+@media (width <= 800px) {
+	:root {
+		--thread-padding: 16px;
+		--drawer-width: min(320px, 85vw);
+		--drawer-duration: 200ms;
+	}
+
+	body {
+		grid-template-columns: minmax(0, 1fr);
+		grid-template-rows: auto minmax(0, 1fr);
+	}
+
+	/* Top bar: menu, title, New conversation. */
+	.right-panel {
+		grid-row: 1;
+		flex-direction: row;
+		gap: 8px;
+		padding: 8px 12px;
+		border-left: 0;
+		border-bottom: var(--border-strong);
+	}
+
+	.canvas {
+		grid-row: 2;
+	}
+
+	.top-bar-title {
+		display: flex;
+		flex: 1;
+		align-items: center;
+		gap: 6px;
+		font-size: 20px;
+		font-weight: 600;
+		color: var(--color-brand);
+	}
+
+	.top-bar-logo {
+		width: 40px;
+		height: auto;
+	}
+
+	/* Drawer: off-screen to the left until opened. visibility keeps its
+	   buttons out of the tab order while closed; its change waits for the
+	   slide-out to finish. */
+	.left-panel {
+		position: fixed;
+		inset: 0 auto 0 0;
+		z-index: 3;
+		width: var(--drawer-width);
+		transform: translateX(-100%);
+		visibility: hidden;
+		transition: transform var(--drawer-duration) ease, visibility 0s var(--drawer-duration);
+	}
+
+	.drawer-close {
+		position: absolute;
+		top: 8px;
+		left: 8px;
+	}
+
+	/* Dims the canvas behind the open drawer; a tap on it closes the drawer. */
+	.backdrop {
+		position: fixed;
+		inset: 0;
+		z-index: 2;
+		background: var(--shadow-color);
+		opacity: 0;
+		visibility: hidden;
+		transition: opacity var(--drawer-duration) ease, visibility 0s var(--drawer-duration);
+	}
+
+	.is-drawer-open .left-panel,
+	.is-drawer-open .backdrop {
+		transform: none;
+		opacity: 1;
+		visibility: visible;
+		transition-delay: 0s;
+	}
+}
+
+@media (width <= 800px) and (prefers-reduced-motion: reduce) {
+	:root {
+		--drawer-duration: 0s;
+	}
 }

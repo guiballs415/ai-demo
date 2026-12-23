@@ -9,6 +9,11 @@ const ui = {
 	newConversation: document.querySelector('.new-conversation'),
 	examples: document.querySelector('.examples'),
 	exampleList: document.querySelector('.example-list'),
+	leftPanel: document.querySelector('.left-panel'),
+	rightPanel: document.querySelector('.right-panel'),
+	menu: document.querySelector('.menu'),
+	drawerClose: document.querySelector('.drawer-close'),
+	backdrop: document.querySelector('.backdrop'),
 };
 
 /** Endpoint that answers a prompt. */
@@ -70,6 +75,12 @@ const PROLOGUE_HEADINGS = {
 
 /** Separator between source names in the prologue. */
 const SOURCE_SEPARATOR = ' · ';
+
+/** Matches screens where the left panel is a drawer; the 800px must match figures.css. */
+const narrowScreen = window.matchMedia('(width <= 800px)');
+
+/** Class on the body while the drawer is open. */
+const DRAWER_OPEN_CLASS = 'is-drawer-open';
 
 // ---------------------------------------------------------------------------
 // Prompt input
@@ -479,15 +490,63 @@ const loadExampleList = async () => {
 	ui.examples.hidden = false;
 };
 
+// ---------------------------------------------------------------------------
+// Drawer: the left panel on small screens
+// ---------------------------------------------------------------------------
+
+/**
+ * Opens or closes the drawer. While it is open the rest of the page is inert,
+ * so keyboard and screen-reader users stay inside the drawer.
+ * @param {boolean} open - whether the drawer should be open.
+ * @returns {void}
+ */
+const setDrawerOpen = (open) => {
+	document.body.classList.toggle(DRAWER_OPEN_CLASS, open);
+	ui.menu.setAttribute('aria-expanded', String(open));
+	ui.canvas.inert = open;
+	ui.rightPanel.inert = open;
+};
+
+/**
+ * Opens the drawer and moves focus into it.
+ * @returns {void}
+ */
+const openDrawer = () => {
+	setDrawerOpen(true);
+	ui.drawerClose.focus();
+};
+
+/**
+ * Closes the drawer. Focus inside it would be lost once it hides, so it goes
+ * back to the menu button that opened it.
+ * @returns {void}
+ */
+const closeDrawer = () => {
+	const hadFocus = ui.leftPanel.contains(document.activeElement);
+	setDrawerOpen(false);
+	if (hadFocus) ui.menu.focus();
+};
+
+/**
+ * Closes the drawer when the window widens past the breakpoint, where the left
+ * panel is a column again and an inert canvas would block the page.
+ * @returns {void}
+ */
+const handleScreenChange = () => {
+	if (!narrowScreen.matches) setDrawerOpen(false);
+};
+
 /**
  * Adds a clicked example to the thread with its saved answer. The prompt box is
- * left alone so a half-typed prompt survives.
+ * left alone so a half-typed prompt survives. On small screens the drawer
+ * closes so the answer is visible.
  * @param {MouseEvent} event - click anywhere in the examples list.
  * @returns {void}
  */
 const handleExampleClick = (event) => {
 	const button = event.target.closest('.example');
 	if (!button || isBusy()) return;
+	if (narrowScreen.matches) closeDrawer();
 	runRequest(button.textContent, MESSAGES.loadingExample,
 		() => fetch(`${EXAMPLES_URL}/${encodeURIComponent(button.dataset.exampleId)}`));
 };
@@ -501,6 +560,10 @@ ui.prompt.addEventListener('keydown', handlePromptKeydown);
 ui.form.addEventListener('submit', handleSubmit);
 ui.exampleList.addEventListener('click', handleExampleClick);
 ui.newConversation.addEventListener('click', handleNewConversation);
+ui.menu.addEventListener('click', openDrawer);
+ui.drawerClose.addEventListener('click', closeDrawer);
+ui.backdrop.addEventListener('click', closeDrawer);
+narrowScreen.addEventListener('change', handleScreenChange);
 updateSendVisibility();
 loadExampleList();
 

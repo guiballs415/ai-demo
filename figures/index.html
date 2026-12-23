@@ -14,8 +14,11 @@
 		<script src="figures.js" defer></script>
 	</head>
 	<body>
-		<aside class="left-panel">
+		<aside class="left-panel" id="side-panel">
 			<header class="brand">
+				<button class="icon-button drawer-close mobile-only" type="button" aria-label="Close menu" title="Close menu">
+					<svg viewBox="0 0 24 24" width="24" height="24" fill="currentColor" aria-hidden="true"><path d="M6.4 5 5 6.4 10.6 12 5 17.6 6.4 19 12 13.4 17.6 19 19 17.6 13.4 12 19 6.4 17.6 5 12 10.6z"/></svg>
+				</button>
 				<img class="logo" src="globe-eye.svg" width="256" height="174" alt="Animated rotating gridded globe behind an eyeball">
 				<h1>Figures</h1>
 			</header>
@@ -42,9 +45,14 @@
 			</div>
 		</main>
 		<aside class="right-panel">
+			<button class="icon-button menu mobile-only" type="button" aria-label="Menu" title="Menu" aria-controls="side-panel" aria-expanded="false">
+				<svg viewBox="0 0 24 24" width="24" height="24" fill="currentColor" aria-hidden="true"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+			</button>
+			<span class="top-bar-title mobile-only"><img class="top-bar-logo" src="globe-eye.svg" width="256" height="174" alt="">Figures</span>
 			<button class="icon-button new-conversation" type="button" aria-label="New conversation" title="New conversation" hidden>
 				<svg viewBox="0 0 24 24" width="24" height="24" fill="currentColor" aria-hidden="true"><path d="M5 20.9996C4.45 20.9996 3.97917 20.8038 3.5875 20.4121C3.19583 20.0204 3 19.5496 3 18.9996V4.99961C3 4.44961 3.19583 3.97878 3.5875 3.58711C3.97917 3.19544 4.45 2.99961 5 2.99961H13.925L11.925 4.99961H5V18.9996H19V12.0496L21 10.0496V18.9996C21 19.5496 20.8042 20.0204 20.4125 20.4121C20.0208 20.8038 19.55 20.9996 19 20.9996H5ZM9 14.9996V10.7496L18.175 1.57461C18.375 1.37461 18.6 1.22461 18.85 1.12461C19.1 1.02461 19.35 0.974609 19.6 0.974609C19.8667 0.974609 20.1208 1.02461 20.3625 1.12461C20.6042 1.22461 20.825 1.37461 21.025 1.57461L22.425 2.99961C22.6083 3.19961 22.75 3.42044 22.85 3.66211C22.95 3.90378 23 4.14961 23 4.39961C23 4.64961 22.9542 4.89544 22.8625 5.13711C22.7708 5.37878 22.625 5.59961 22.425 5.79961L13.25 14.9996H9ZM11 12.9996H12.4L18.2 7.19961L17.5 6.49961L16.775 5.79961L11 11.5746V12.9996Z"/></svg>
 			</button>
 		</aside>
+		<div class="backdrop"></div>
 	</body>
 </html>
