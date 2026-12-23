@@ -576,8 +576,8 @@ body {
 	}
 
 	.top-bar-logo {
-		width: 40px;
-		height: auto;
+		width: auto;
+		height: 32px; /* same as the icon buttons */
 	}
 
 	/* Drawer: off-screen to the left until opened. visibility keeps its
