@@ -2,7 +2,7 @@
 const ui = {
 	form: document.querySelector('.prompt-form'),
 	prompt: document.getElementById('prompt'),
-	send: document.querySelector('.prompt-form .send'),
+	send: document.querySelector('.send'),
 	canvas: document.querySelector('.canvas'),
 	exchanges: document.querySelector('.exchanges'),
 	welcome: document.querySelector('.welcome'),
@@ -28,6 +28,8 @@ const MESSAGES = {
 	thinking: 'Thinking…',
 	loadingExample: 'Loading example…',
 	unreachable: 'Error: could not reach the server.',
+	serverError: (error) => `Error: ${error}`,
+	badStatus: (status) => `Error: the server answered with status ${status}.`,
 	planOnly: 'This is the plan only. Analysis and figures are not produced yet.',
 };
 
@@ -48,6 +50,14 @@ const UNKNOWN_FIGURE_LABEL = 'Figure';
 
 /** Title used when a report arrives without one. */
 const DEFAULT_REPORT_TITLE = 'Report';
+
+/** Headings of the prologue's sections. */
+const PROLOGUE_HEADINGS = {
+	steps: "What I'll do",
+	figures: 'Planned figures',
+	assumptions: 'Assumptions',
+	sources: 'Likely sources',
+};
 
 /** Separator between source names in the prologue. */
 const SOURCE_SEPARATOR = ' · ';
@@ -127,7 +137,7 @@ const el = (tag, className, text, ...children) => {
  * @param {*} value - any JSON value.
  * @returns {string} the value as a string, or '' for null and undefined.
  */
-const text = (value) => String(value ?? '');
+const displayText = (value) => String(value ?? '');
 
 /**
  * Keeps the items of a server-supplied array that pass a check, so a malformed
@@ -160,35 +170,35 @@ const section = (heading, ...content) => el('section', 'prologue-section', null,
  * @param {string[]} steps - the agent's planned steps.
  * @returns {HTMLElement} a numbered list of the steps.
  */
-const renderSteps = (steps) => section("What I'll do",
+const renderSteps = (steps) => section(PROLOGUE_HEADINGS.steps,
 	el('ol', 'prologue-steps', null, ...steps.map((step) => el('li', null, step))));
 
 /**
  * @param {{kind: string, purpose: string}[]} figures - the planned figures.
  * @returns {HTMLElement} one card per figure, labeled with its kind.
  */
-const renderFigures = (figures) => section('Planned figures',
+const renderFigures = (figures) => section(PROLOGUE_HEADINGS.figures,
 	el('ul', 'prologue-figures', null, ...figures.map((figure) => el('li', 'figure-card', null,
 		el('span', 'figure-kind', FIGURE_LABELS[figure.kind] ?? UNKNOWN_FIGURE_LABEL),
-		el('span', 'figure-purpose', text(figure.purpose)),
+		el('span', 'figure-purpose', displayText(figure.purpose)),
 	))));
 
 /**
  * @param {{about: string, assumption: string, reason: string}[]} assumptions - choices the agent made.
  * @returns {HTMLElement} a description list of each assumption and its reason.
  */
-const renderAssumptions = (assumptions) => section('Assumptions',
+const renderAssumptions = (assumptions) => section(PROLOGUE_HEADINGS.assumptions,
 	el('dl', 'prologue-assumptions', null, ...assumptions.map((item) => el('div', 'assumption', null,
-		el('dt', null, text(item.about)),
-		el('dd', 'assumption-value', text(item.assumption)),
-		el('dd', 'assumption-reason', text(item.reason)),
+		el('dt', null, displayText(item.about)),
+		el('dd', 'assumption-value', displayText(item.assumption)),
+		el('dd', 'assumption-reason', displayText(item.reason)),
 	))));
 
 /**
  * @param {string[]} sources - names of data sources.
  * @returns {HTMLElement} the sources on one line.
  */
-const renderSources = (sources) => section('Likely sources',
+const renderSources = (sources) => section(PROLOGUE_HEADINGS.sources,
 	el('p', 'prologue-sources', sources.join(SOURCE_SEPARATOR)));
 
 /**
@@ -198,8 +208,8 @@ const renderSources = (sources) => section('Likely sources',
  * @returns {HTMLElement}
  */
 const renderPrologue = (prologue) => {
-	const article = el('article', 'prologue', null, el('h2', 'prologue-title', text(prologue.title ?? DEFAULT_REPORT_TITLE)));
-	if (prologue.restatement) article.append(el('p', 'prologue-restatement', text(prologue.restatement)));
+	const article = el('article', 'prologue', null, el('h2', 'prologue-title', displayText(prologue.title ?? DEFAULT_REPORT_TITLE)));
+	if (prologue.restatement) article.append(el('p', 'prologue-restatement', displayText(prologue.restatement)));
 
 	const parts = [
 		[itemsOf(prologue.approach, isString), renderSteps],
@@ -257,15 +267,39 @@ const showAnswer = (output, response, data) => {
 	} else if (response.ok && isString(data?.text)) {
 		setOutput(output, OUTPUT_STATE.reply, data.text);
 	} else if (isString(data?.error)) {
-		setOutput(output, OUTPUT_STATE.error, `Error: ${data.error}`);
+		setOutput(output, OUTPUT_STATE.error, MESSAGES.serverError(data.error));
 	} else {
-		setOutput(output, OUTPUT_STATE.error, `Error: the server answered with status ${response.status}.`);
+		setOutput(output, OUTPUT_STATE.error, MESSAGES.badStatus(response.status));
 	}
 };
 
 // ---------------------------------------------------------------------------
 // Thread: each prompt and its answer, oldest first
 // ---------------------------------------------------------------------------
+
+/**
+ * Switches the page between its two layouts: before the first prompt (welcome
+ * header, centered prompt box) and after it (thread, prompt bar at the bottom,
+ * New conversation button).
+ * @param {boolean} started - whether the thread has exchanges.
+ * @returns {void}
+ */
+const setStarted = (started) => {
+	ui.welcome.hidden = started;
+	ui.canvas.classList.toggle(STARTED_CLASS, started);
+	ui.newConversation.hidden = !started;
+};
+
+/**
+ * Scrolls the thread so an exchange's prompt is at the top and its answer reads from the start.
+ * Called again once the answer arrives: while it is only a busy message the
+ * thread may be too short to scroll that far.
+ * @param {HTMLElement} output - the exchange's output element.
+ * @returns {void}
+ */
+const revealExchange = (output) => {
+	output.parentElement.scrollIntoView({ block: 'start' });
+};
 
 /**
  * Adds an exchange (the prompt in a bubble, its answer below) to the end of the thread.
@@ -279,23 +313,10 @@ const startExchange = (prompt, busyMessage) => {
 	// Fill the output before scrolling to it, so the scroll accounts for its full height.
 	setOutput(output, OUTPUT_STATE.busy, busyMessage);
 	const exchange = el('section', 'exchange', null, el('p', 'prompt-bubble', prompt), output);
-	ui.welcome.hidden = true;
-	ui.newConversation.hidden = false;
-	ui.canvas.classList.add(STARTED_CLASS);
+	setStarted(true);
 	ui.exchanges.append(exchange);
 	revealExchange(output);
 	return output;
-};
-
-/**
- * Scrolls the thread so an exchange's prompt is at the top and its answer reads from the start.
- * Called again once the answer arrives: while it is only a busy message the
- * thread may be too short to scroll that far.
- * @param {HTMLElement} output - the exchange's output element.
- * @returns {void}
- */
-const revealExchange = (output) => {
-	output.parentElement.scrollIntoView({ block: 'start' });
 };
 
 /**
@@ -315,6 +336,17 @@ const setPromptText = (value) => {
  * @returns {boolean}
  */
 const isBusy = () => ui.send.disabled;
+
+/**
+ * Marks a request as running or finished. Both buttons are disabled meanwhile:
+ * a second request would race the first, and clearing the thread would orphan its answer.
+ * @param {boolean} busy - whether a request is running.
+ * @returns {void}
+ */
+const setBusy = (busy) => {
+	ui.send.disabled = busy;
+	ui.newConversation.disabled = busy;
+};
 
 /**
  * Adds an exchange for the prompt and fills it with the answer to one request.
@@ -342,17 +374,6 @@ const runRequest = async (prompt, busyMessage, request) => {
 };
 
 /**
- * Marks a request as running or finished. Both buttons are disabled meanwhile:
- * a second request would race the first, and clearing the thread would orphan its answer.
- * @param {boolean} busy - whether a request is running.
- * @returns {void}
- */
-const setBusy = (busy) => {
-	ui.send.disabled = busy;
-	ui.newConversation.disabled = busy;
-};
-
-/**
  * Starts over: clears the thread, brings back the welcome header and the centered
  * prompt box, and empties the prompt box with the cursor in it.
  * @returns {void}
@@ -360,10 +381,8 @@ const setBusy = (busy) => {
 const handleNewConversation = () => {
 	if (isBusy()) return;
 	ui.exchanges.replaceChildren();
-	ui.welcome.hidden = false;
-	ui.canvas.classList.remove(STARTED_CLASS);
-	// Hiding the button drops its focus, so move focus to where the user will type next.
-	ui.newConversation.hidden = true;
+	// Hiding the New conversation button drops its focus, so focus moves below to where the user types next.
+	setStarted(false);
 	setPromptText('');
 	ui.prompt.focus();
 };
