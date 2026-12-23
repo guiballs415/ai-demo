@@ -556,7 +556,7 @@ body {
 		grid-row: 1;
 		flex-direction: row;
 		gap: 8px;
-		padding: 8px 12px;
+		padding: 7px 12px;
 		border-left: 0;
 		border-bottom: var(--border-strong);
 	}
