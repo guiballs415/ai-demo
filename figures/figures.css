@@ -246,8 +246,8 @@ body {
 	resize: none;
 }
 
-/* Send: an icon button overlaid in the prompt box's bottom-right corner. */
-.send {
+/* Send, or Stop while a response is in progress: overlaid in the prompt box's bottom-right corner. */
+.prompt-action {
 	position: absolute;
 	right: 8px;
 	bottom: 8px;
@@ -501,7 +501,8 @@ body {
 	}
 }
 
-.output[data-state="busy"] {
+.output[data-state="busy"],
+.output[data-state="cancelled"] {
 	color: var(--color-muted);
 	font-style: italic;
 }

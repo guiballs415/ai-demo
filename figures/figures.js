@@ -3,6 +3,7 @@ const ui = {
 	form: document.querySelector('.prompt-form'),
 	prompt: document.getElementById('prompt'),
 	send: document.querySelector('.send'),
+	stop: document.querySelector('.stop'),
 	canvas: document.querySelector('.canvas'),
 	exchanges: document.querySelector('.exchanges'),
 	welcome: document.querySelector('.welcome'),
@@ -28,13 +29,14 @@ const EXAMPLES_URL = '/api/examples';
 const STARTED_CLASS = 'is-started';
 
 /** Values of each output's data-state attribute; figures.css styles each one. */
-const OUTPUT_STATE = { busy: 'busy', reply: 'reply', error: 'error', report: 'report' };
+const OUTPUT_STATE = { busy: 'busy', reply: 'reply', error: 'error', report: 'report', cancelled: 'cancelled' };
 
 /** Text the page shows in an answer. */
 const MESSAGES = {
 	thinking: 'Thinking…',
 	loadingExample: 'Loading example…',
 	unreachable: 'Error: could not reach the server.',
+	cancelled: 'Response cancelled.',
 	serverError: (error) => `Error: ${error}`,
 	badStatus: (status) => `Error: the server answered with status ${status}.`,
 	planOnly: 'This is the plan only. Analysis and figures are not produced yet.',
@@ -77,11 +79,12 @@ const SOURCE_SEPARATOR = ' · ';
 
 /**
  * Shows the send button only once the prompt contains a word, so blank or
- * punctuation-only prompts cannot be sent.
+ * punctuation-only prompts cannot be sent, and never while a response is in
+ * progress (the stop button takes its place).
  * @returns {void}
  */
 const updateSendVisibility = () => {
-	ui.send.hidden = !HAS_WORD.test(ui.prompt.value);
+	ui.send.hidden = isBusy() || !HAS_WORD.test(ui.prompt.value);
 };
 
 /**
@@ -94,7 +97,7 @@ const handlePromptKeydown = (event) => {
 	// Enter here confirms a character choice in a Japanese, Chinese or Korean input method.
 	if (event.isComposing || event.keyCode === IME_COMPOSING_KEYCODE) return;
 	event.preventDefault();
-	if (!ui.send.hidden && !ui.send.disabled && !event.repeat) ui.form.requestSubmit(ui.send);
+	if (!ui.send.hidden && !event.repeat) ui.form.requestSubmit(ui.send);
 };
 
 /**
@@ -257,29 +260,34 @@ const accessCode = (code) => {
  * Posts the prompt once, with the access code if there is one.
  * @param {string} prompt - trimmed prompt text.
  * @param {string} code - access code, or ''.
+ * @param {AbortSignal} signal - aborts the request when the user stops it.
  * @returns {Promise<Response>}
  * @throws {TypeError} when the server cannot be reached.
+ * @throws {DOMException} AbortError when stopped.
  */
-const sendPrompt = (prompt, code) => fetch(CHAT_URL, {
+const sendPrompt = (prompt, code, signal) => fetch(CHAT_URL, {
 	method: 'POST',
 	headers: { 'Content-Type': 'application/json', ...(code && { [ACCESS_CODE_HEADER]: code }) },
 	body: JSON.stringify({ prompt }),
+	signal,
 });
 
 /**
  * Posts the prompt to the server. If the server needs an access code, asks for
  * one and sends the prompt again; cancelling leaves the server's message as the answer.
  * @param {string} prompt - trimmed prompt text.
+ * @param {AbortSignal} signal - aborts the request when the user stops it.
  * @returns {Promise<Response>}
  * @throws {TypeError} when the server cannot be reached.
+ * @throws {DOMException} AbortError when stopped.
  */
-const postPrompt = async (prompt) => {
+const postPrompt = async (prompt, signal) => {
 	const saved = accessCode();
-	const response = await sendPrompt(prompt, saved);
+	const response = await sendPrompt(prompt, saved, signal);
 	if (response.status !== ACCESS_DENIED_STATUS) return response;
 	const entered = window.prompt(saved ? MESSAGES.retryAccessCode : MESSAGES.askAccessCode)?.trim();
 	if (!entered) return response;
-	return sendPrompt(prompt, accessCode(entered));
+	return sendPrompt(prompt, accessCode(entered), signal);
 };
 
 /**
@@ -371,47 +379,74 @@ const setPromptText = (value) => {
 	ui.prompt.dispatchEvent(new Event('input'));
 };
 
-/**
- * Whether a request is running. The disabled send button doubles as the flag,
- * so Enter, clicks on send and clicks on examples all respect it.
- * @returns {boolean}
- */
-const isBusy = () => ui.send.disabled;
+/** Aborts the running request; null when none is running. */
+let activeRequest = null;
 
 /**
- * Marks a request as running or finished. Both buttons are disabled meanwhile:
- * a second request would race the first, and clearing the thread would orphan its answer.
- * @param {boolean} busy - whether a request is running.
+ * Whether a request is running. Enter, send, examples and New conversation all check it.
+ * @returns {boolean}
+ */
+const isBusy = () => activeRequest !== null;
+
+/**
+ * Shows the page as busy or idle. While busy the prompt box is read-only, the
+ * stop button replaces send, and New conversation is disabled: a second request
+ * would race the first, and clearing the thread would orphan its answer.
  * @returns {void}
  */
-const setBusy = (busy) => {
-	ui.send.disabled = busy;
+const updateBusyState = () => {
+	const busy = isBusy();
+	// Hiding a focused stop button would drop focus to the page; keep it where the user types.
+	if (!busy && document.activeElement === ui.stop) ui.prompt.focus();
+	ui.prompt.readOnly = busy;
+	ui.stop.hidden = !busy;
 	ui.newConversation.disabled = busy;
+	updateSendVisibility();
 };
 
 /**
- * Adds an exchange for the prompt and fills it with the answer to one request.
+ * Adds an exchange for the prompt and fills it with the answer to one request,
+ * or with a short note if the user stops it first.
  * @param {string} prompt - text shown in the prompt bubble.
  * @param {string} busyMessage - text shown while waiting.
- * @param {() => Promise<Response>} request - starts the fetch.
+ * @param {(signal: AbortSignal) => Promise<Response>} request - starts the fetch.
  * @returns {Promise<void>}
  */
 const runRequest = async (prompt, busyMessage, request) => {
 	const output = startExchange(prompt, busyMessage);
-	setBusy(true);
+	const controller = new AbortController();
+	activeRequest = controller;
+	updateBusyState();
 	try {
 		let response;
 		try {
-			response = await request();
+			response = await request(controller.signal);
 		} catch {
-			setOutput(output, OUTPUT_STATE.error, MESSAGES.unreachable);
+			setOutput(output, ...(controller.signal.aborted
+				? [OUTPUT_STATE.cancelled, MESSAGES.cancelled]
+				: [OUTPUT_STATE.error, MESSAGES.unreachable]));
 			return;
 		}
-		showAnswer(output, response, await readJson(response));
+		const data = await readJson(response);
+		// Stopping while the body downloads makes readJson return null, not throw.
+		if (controller.signal.aborted) {
+			setOutput(output, OUTPUT_STATE.cancelled, MESSAGES.cancelled);
+		} else {
+			showAnswer(output, response, data);
+		}
 	} finally {
-		setBusy(false);
+		activeRequest = null;
+		updateBusyState();
 		revealExchange(output);
 	}
+};
+
+/**
+ * Stops the running request; runRequest then shows it as cancelled.
+ * @returns {void}
+ */
+const handleStop = () => {
+	activeRequest?.abort();
 };
 
 /**
@@ -439,7 +474,7 @@ const handleSubmit = async (event) => {
 	const prompt = ui.prompt.value.trim();
 	if (!prompt) return;
 	setPromptText('');
-	await runRequest(prompt, MESSAGES.thinking, () => postPrompt(prompt));
+	await runRequest(prompt, MESSAGES.thinking, (signal) => postPrompt(prompt, signal));
 };
 
 // ---------------------------------------------------------------------------
@@ -487,7 +522,7 @@ const handleExampleClick = (event) => {
 	const button = event.target.closest('.example');
 	if (!button || isBusy()) return;
 	runRequest(button.textContent, MESSAGES.loadingExample,
-		() => fetch(`${EXAMPLES_URL}/${encodeURIComponent(button.dataset.exampleId)}`));
+		(signal) => fetch(`${EXAMPLES_URL}/${encodeURIComponent(button.dataset.exampleId)}`, { signal }));
 };
 
 // ---------------------------------------------------------------------------
@@ -499,6 +534,7 @@ ui.prompt.addEventListener('keydown', handlePromptKeydown);
 ui.form.addEventListener('submit', handleSubmit);
 ui.exampleList.addEventListener('click', handleExampleClick);
 ui.newConversation.addEventListener('click', handleNewConversation);
+ui.stop.addEventListener('click', handleStop);
 updateSendVisibility();
 loadExampleList();
 
