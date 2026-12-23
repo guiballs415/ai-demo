@@ -464,7 +464,7 @@ body {
 /* Frosted: answers scroll behind it, blurred. The side panels' edge and shadow,
    the shadow cast upward. */
 .is-started .prompt-bar {
-	padding-top: 16px;
+	padding-top: 12px;
 	padding-bottom: 16px;
 	border-top: var(--border-strong);
 	background: rgb(var(--prompt-bar-rgb) / 40%);
