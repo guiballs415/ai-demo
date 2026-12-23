@@ -577,8 +577,8 @@ body {
 
 	.top-bar-logo {
 		width: auto;
-		height: 40px;
-		margin-block: -3px; /* reaches into the bar's padding, so the bar stays 49px tall */
+		height: 36px;
+		margin-block: -1px; /* reaches into the bar's padding, so the bar stays 49px tall */
 	}
 
 	/* Drawer: off-screen to the left until opened. visibility keeps its
